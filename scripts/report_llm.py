@@ -87,6 +87,9 @@ def template_report(d):
             zh_name(dt), where, sev, crit or "—", pq or "—")
         risk = {"轻": "低", "中": "中", "重": "高", "严重": "高"}.get(sev, "中")
     acts = ACTIONS.get(dt, ["结合现场与气象资料复核"]) if det else ["保持例行监测"]
+    src = d.get("severity_source")
+    if src:
+        summary += "（判定来源：%s）" % src
     return {
         "summary": summary,
         "risk": risk,
@@ -144,13 +147,14 @@ def report(d, backend="template"):
 def _agg_prompt(items, loc):
     lines = []
     for p in items:
-        lines.append("- %s（%s）：检出=%s，等级=%s，物理量=%s，判据=%s" % (
+        lines.append("- %s（%s）：检出=%s，等级=%s，物理量=%s，判据=%s，判定来源=%s" % (
             ZH.get(p.get("disaster_type"), p.get("disaster_type") or p.get("element") or "未知"),
             p.get("element", ""),
             "是" if p.get("detected") else "否",
             p.get("severity", "—"),
             p.get("physical_quantity", "—"),
-            p.get("criterion", "—")))
+            p.get("criterion", "—"),
+            p.get("severity_source", "—")))
     where = ""
     if loc and loc.get("province"):
         where = "位置约在%s%s。" % (loc["province"], ("·" + loc["city"]) if loc.get("city") else "")
