@@ -48,6 +48,18 @@
   "source": "probe"
  },
  {
+  "element": "ground_subsidence",
+  "status": "ok",
+  "severity": "stable",
+  "source": null
+ },
+ {
+  "element": "groundwater_overuse",
+  "status": "ok",
+  "severity": "stable",
+  "source": null
+ },
+ {
   "element": "haze",
   "status": "ok",
   "severity": "clear",
