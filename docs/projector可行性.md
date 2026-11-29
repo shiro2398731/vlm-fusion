@@ -47,3 +47,15 @@
 结论：嵌入级融合机制**可跑通**；要做成可用版本需
 （1）把图像像素也接入（或确认只用 CLIP 特征即可），
 （2）扩大训练样本与步数，（3）与决策级融合做同分布/外部对比。
+
+## 扩展训练结果（2026-11-29 上午）
+
+- 训练 40 个 coral 样本（文本教师强制 + CLIP→projector→4 软 token）
+- loss：step10 1.544 → step20 1.350 → step30 1.129，权重保存 `outputs/projector_coral.pt`
+- hold 生成评估：8 张全部输出空文本，severity 解析 0/8
+
+结论：**只靠 CLIP 向量软 token、不传图像像素，生成阶段不可用**。
+原因推断：训练时只做文本教师强制，模型没有从图像 token 学到“看图”，
+生成时也没有 pixel_values，Qwen 视觉通路未激活。
+下一步必须把图像像素一起接入（processor 的 pixel_values 与 inputs_embeds 合并），
+或改为在语言模型 embedding 层拼接视觉 token，而不是完全绕开视觉塔。
