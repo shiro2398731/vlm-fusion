@@ -59,3 +59,18 @@
 生成时也没有 pixel_values，Qwen 视觉通路未激活。
 下一步必须把图像像素一起接入（processor 的 pixel_values 与 inputs_embeds 合并），
 或改为在语言模型 embedding 层拼接视觉 token，而不是完全绕开视觉塔。
+
+## 接图像像素的尝试（2026-11-29 中午，失败）
+
+思路：在输入序列前插 K=4 个占位 token，用 embedding forward hook 换成 CLIP 投影向量，
+这样视觉塔仍走 pixel_values 正常通道。
+
+两次尝试：
+1. 直接文本拼 `<image>`：processor 未生成图像 token → `tokens: 0, features: 144`
+2. 改 chat template（image content）：图像 token 出现了，但 forward 报
+   `mask [331] 与 indexed tensor [327] 形状不一致`
+
+结论：**前缀占位 token 注入与 Qwen3-VL 内部视觉 token 合并逻辑冲突**；
+要接图像像素，必须修改模型 forward / 直接构造 inputs_embeds 并在视觉合并后插入，
+属于模型级改动，当前仓库不走这条（超出“特征作为信息输入”的范围）。
+复现脚本：`scripts/projector_vision.py`。
