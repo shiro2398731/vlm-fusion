@@ -1,5 +1,11 @@
 [
  {
+  "element": "bloom_chla",
+  "status": "ok",
+  "severity": "moderate",
+  "source": "stack"
+ },
+ {
   "element": "coastal_nt",
   "status": "ok",
   "severity": "normal",
@@ -15,7 +21,7 @@
   "element": "coral_dhw",
   "status": "ok",
   "severity": "alert1",
-  "source": "probe"
+  "source": "stack"
  },
  {
   "element": "earthquake_def",
@@ -33,7 +39,7 @@
   "element": "flood_water",
   "status": "ok",
   "severity": "water",
-  "source": "probe"
+  "source": "stack"
  },
  {
   "element": "geomagnetic",
@@ -63,7 +69,7 @@
   "element": "haze",
   "status": "ok",
   "severity": "clear",
-  "source": "probe"
+  "source": "stack"
  },
  {
   "element": "heatwave_lst",
@@ -93,7 +99,7 @@
   "element": "sea_ice_amsr2",
   "status": "ok",
   "severity": "heavy",
-  "source": "probe"
+  "source": "stack"
  },
  {
   "element": "sea_ice_s2_arctic",
@@ -111,7 +117,7 @@
   "element": "uvai_dust",
   "status": "ok",
   "severity": "heavy",
-  "source": "probe"
+  "source": "stack"
  },
  {
   "element": "volcano_so2",
@@ -135,13 +141,13 @@
   "element": "wave",
   "status": "ok",
   "severity": "red",
-  "source": "probe"
+  "source": "stack"
  },
  {
   "element": "wildfire",
   "status": "ok",
   "severity": "active_fire",
-  "source": "probe"
+  "source": "stack"
  },
  {
   "element": "wildfire_smoke",
@@ -153,6 +159,6 @@
   "element": "wind_gale",
   "status": "ok",
   "severity": "gale",
-  "source": "probe"
+  "source": "stack"
  }
 ]
