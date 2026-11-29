@@ -14,7 +14,10 @@ def main():
     ap.add_argument("--stat-name", default="median_mm")
     ap.add_argument("--api", default="http://127.0.0.1:8078")
     ap.add_argument("--out", default=r"C:\vlm-fusion\docs\raw_fusion_eval.json")
+    ap.add_argument("--label-map", default=None, help="真值标签别名映射 json 文件")
     a = ap.parse_args()
+
+    lmap = json.load(open(a.label_map, encoding="utf-8")) if a.label_map else {}
 
     rows = json.load(open(a.rows, encoding="utf-8"))
     pipes = {}
@@ -30,7 +33,7 @@ def main():
         out = pipes[el].run(img, a.api, el, stats)
         pred = out["prediction"]
         label = pred.get("severity")
-        truth = r.get("truth_label")
+        truth = lmap.get(r.get("truth_label"), r.get("truth_label"))
         res.setdefault(el, {"n": 0, "ok": 0, "rows": []})
         res[el]["n"] += 1
         res[el]["ok"] += (label == truth)

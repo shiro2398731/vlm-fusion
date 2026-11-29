@@ -1,0 +1,62 @@
+{
+ "ground_subsidence": {
+  "n": 4,
+  "ok": 4,
+  "rows": [
+   {
+    "image": "gro_henshui_pair01_1152_3072.png",
+    "truth": "subsidence",
+    "final": "subsidence",
+    "src": "rule"
+   },
+   {
+    "image": "gro_henshui_pair01_3264_4544.png",
+    "truth": "stable",
+    "final": "stable",
+    "src": "rule"
+   },
+   {
+    "image": "gro_henshui_6month_1088_2752.png",
+    "truth": "subsidence",
+    "final": "subsidence",
+    "src": "rule"
+   },
+   {
+    "image": "gro_henshui_6month_3264_4544.png",
+    "truth": "stable",
+    "final": "stable",
+    "src": "rule"
+   }
+  ]
+ },
+ "groundwater_overuse": {
+  "n": 4,
+  "ok": 4,
+  "rows": [
+   {
+    "image": "gro_henshui_pair01_320_1728.png",
+    "truth": "stable",
+    "final": "stable",
+    "src": "rule"
+   },
+   {
+    "image": "gro_henshui_pair01_3264_4544.png",
+    "truth": "stable",
+    "final": "stable",
+    "src": "rule"
+   },
+   {
+    "image": "gro_henshui_6month_320_1728.png",
+    "truth": "stable",
+    "final": "stable",
+    "src": "rule"
+   },
+   {
+    "image": "gro_henshui_6month_3264_4544.png",
+    "truth": "stable",
+    "final": "stable",
+    "src": "rule"
+   }
+  ]
+ }
+}
