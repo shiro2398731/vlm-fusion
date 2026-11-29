@@ -1,0 +1,15 @@
+{
+ "element": "wildfire",
+ "train_n": 7758,
+ "val_n": 60,
+ "stacking_acc": 100.0,
+ "stacking_ok": 60,
+ "baseline_sev": 100.0,
+ "decision": {
+  "element": "wildfire",
+  "tau": 0.7,
+  "source": "semantic",
+  "n": 4,
+  "sev_ok": 4
+ }
+}

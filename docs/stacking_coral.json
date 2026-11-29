@@ -1,0 +1,14 @@
+{
+ "element": "coral_dhw",
+ "train_n": 532,
+ "val_n": 88,
+ "stacking_acc": 97.73,
+ "stacking_ok": 86,
+ "decision_file": {
+  "element": "coral_dhw",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 6
+ }
+}

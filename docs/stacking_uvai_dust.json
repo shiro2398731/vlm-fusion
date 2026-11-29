@@ -1,0 +1,15 @@
+{
+ "element": "uvai_dust",
+ "train_n": 815,
+ "val_n": 97,
+ "stacking_acc": 98.97,
+ "stacking_ok": 96,
+ "baseline_sev": 74.2,
+ "decision": {
+  "element": "uvai_dust",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 8,
+  "sev_ok": 6
+ }
+}

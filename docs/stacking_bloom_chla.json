@@ -1,0 +1,15 @@
+{
+ "element": "bloom_chla",
+ "train_n": 898,
+ "val_n": 62,
+ "stacking_acc": 96.77,
+ "stacking_ok": 60,
+ "baseline_sev": 90.3,
+ "decision": {
+  "element": "bloom_chla",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 4
+ }
+}

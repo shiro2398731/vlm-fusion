@@ -1,0 +1,15 @@
+{
+ "element": "haze",
+ "train_n": 1727,
+ "val_n": 235,
+ "stacking_acc": 92.77,
+ "stacking_ok": 218,
+ "baseline_sev": 79.5,
+ "decision": {
+  "element": "haze",
+  "tau": 0.7,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 6
+ }
+}

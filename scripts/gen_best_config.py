@@ -15,6 +15,10 @@ FORCE_RULES = {
                             '{label: obvious_subsidence}]}'),
 }
 
+# 特征层堆叠元素：三路探针分数 → 逻辑回归
+STACK_ELS = ["coral_dhw", "bloom_chla", "sea_ice_amsr2", "wildfire", "uvai_dust",
+             "wave", "haze", "wind_gale", "flood_water"]
+
 base = {}
 for f in glob.glob(os.path.join(D, "*_baseline.json")):
     el = os.path.basename(f)[:-len("_baseline.json")]
@@ -47,6 +51,14 @@ for el in sorted(base):
     if el in ("wind_gale", "wave", "hurricane_opt"):
         src = "semantic"   # 原始链路外部复核：DINOv2 高置信误判，改回 CLIP
     lines.append("%s:" % el)
+    if el in STACK_ELS:
+        n_enabled += 1
+        lines.append("  enabled: true")
+        lines.append("  fusion:")
+        lines.append("    mode: [stack]")
+        lines.append("    stacker: outputs/stackers/%s_stack.joblib" % el)
+        lines.append("")
+        continue
     if el in FORCE_RULES:
         n_enabled += 1
         lines.append("  enabled: true")

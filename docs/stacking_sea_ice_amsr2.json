@@ -1,0 +1,15 @@
+{
+ "element": "sea_ice_amsr2",
+ "train_n": 509,
+ "val_n": 132,
+ "stacking_acc": 94.7,
+ "stacking_ok": 125,
+ "baseline_sev": 65.9,
+ "decision": {
+  "element": "sea_ice_amsr2",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 8,
+  "sev_ok": 6
+ }
+}

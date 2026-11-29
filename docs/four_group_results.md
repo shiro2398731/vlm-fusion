@@ -681,3 +681,13 @@ haze：2025-09-15、2024-09-15 均返回 `AOD grid valid frac 0.00`，
 结论：haze 在真实训练集外日期上 baseline 很弱（5/24，clear 被误判成 haze），
 探针融合翻倍到 10/24；该元素保持启用，探针用 DINOv2。
 渲染脚本：`vlmdisaster/scripts/render_haze_external.py`（本地 HDF，不依赖 OPeNDAP）。
+
+## 第四十六次：特征层门控堆叠（stacking）
+
+三路探针分数 → 逻辑回归，9 个元素全部 ≥ baseline：
+coral 97.7%（79.5）、sea_ice 94.7%（65.9）、uvai 99.0%（74.2）、
+wind_gale 83.3%（48.7）、wave 75.0%（53.6）、haze 92.8%（79.5）、
+flood_water 100%（81.0）、bloom 96.8%（90.3）、wildfire 100%（100）。
+
+完整表：[stacking_results.md](stacking_results.md)
+已接成 pipeline 的 `fusion.mode: [stack]`，配置启用 27/38。

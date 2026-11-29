@@ -2,7 +2,10 @@
 # 默认 tau 0.6；enabled=false 表示保持 baseline
 
 bloom_chla:
-  enabled: false
+  enabled: true
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/bloom_chla_stack.joblib
 
 coastal_nt:
   enabled: true
@@ -16,8 +19,9 @@ coastal_sla:
 
 coral_dhw:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/coral_dhw_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/coral_dhw_stack.joblib
 
 drought_grace:
   enabled: false
@@ -46,8 +50,9 @@ flood_precip_global:
 
 flood_water:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/flood_water_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/flood_water_stack.joblib
 
 geomagnetic:
   enabled: true
@@ -79,8 +84,9 @@ groundwater_overuse:
 
 haze:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/haze_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/haze_stack.joblib
 
 heatwave_lst:
   enabled: true
@@ -110,8 +116,9 @@ sanddust:
 
 sea_ice_amsr2:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/sea_ice_amsr2_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/sea_ice_amsr2_stack.joblib
 
 sea_ice_s2_arctic:
   enabled: true
@@ -131,8 +138,9 @@ snowstorm:
 
 uvai_dust:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/uvai_dust_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/uvai_dust_stack.joblib
 
 volcano_so2:
   enabled: true
@@ -151,13 +159,15 @@ waterlogging_pct:
 
 wave:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: semantic}
-  semantic: {extractor: clip_probe, probe_path: outputs/probes/wave_clip_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/wave_stack.joblib
 
 wildfire:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/wildfire_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/wildfire_stack.joblib
 
 wildfire_smoke:
   enabled: true
@@ -166,7 +176,8 @@ wildfire_smoke:
 
 wind_gale:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: semantic}
-  semantic: {extractor: clip_probe, probe_path: outputs/probes/wind_gale_clip_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/wind_gale_stack.joblib
 
-# enabled: 26 / 38
+# enabled: 27 / 38

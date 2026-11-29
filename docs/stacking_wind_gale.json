@@ -1,0 +1,15 @@
+{
+ "element": "wind_gale",
+ "train_n": 640,
+ "val_n": 78,
+ "stacking_acc": 83.33,
+ "stacking_ok": 65,
+ "baseline_sev": 48.7,
+ "decision": {
+  "element": "wind_gale",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 4
+ }
+}
