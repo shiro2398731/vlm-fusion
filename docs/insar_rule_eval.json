@@ -1,0 +1,12 @@
+{
+ "ground_subsidence": {
+  "n": 4,
+  "rule_ok": 2,
+  "baseline_ok": 2
+ },
+ "groundwater_overuse": {
+  "n": 4,
+  "rule_ok": 4,
+  "baseline_ok": 2
+ }
+}

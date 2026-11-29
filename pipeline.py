@@ -102,12 +102,39 @@ class ElementPipeline:
                 return {"prediction": {}, "raw": txt}
         return self._predict_local(api, element, image, extra_text)
 
+    def _rule_label(self, stats):
+        """数值规则：直接从物理统计量判等级（如 InSAR |median_mm|>=5）。"""
+        fc = dict(self.cfg.get("fusion") or {})
+        rule = fc.get("rule")
+        if not rule or not stats:
+            return None, None
+        v = stats.get(rule.get("field"))
+        if v is None:
+            return None, None
+        try:
+            v = float(v)
+        except Exception:
+            return None, None
+        if rule.get("abs"):
+            v = abs(v)
+        bands = rule.get("bands")
+        if bands:
+            for b in bands:
+                hi = b.get("max")
+                if hi is None or v <= float(hi):
+                    return b.get("label"), v
+            return bands[-1].get("label"), v
+        thr = float(rule.get("threshold", 0))
+        hit = v >= thr if rule.get("op", ">=") == ">=" else v < thr
+        return (rule.get("high") if hit else rule.get("low")), v
+
     def run(self, image_path: str, api: str, element: str, stats=None) -> Dict[str, Any]:
         bundle = FeatureBundle(element=element, image_path=image_path,
                                physical_stats=stats or {})
         bundle = self.numeric.extract(bundle)
         bundle = self.visual.extract(bundle)
         bundle = self.semantic.extract(bundle, labels=self.labels)
+        rule_label, rule_value = self._rule_label(stats or {})
 
         if getattr(self.fusion, "mode", "") == "decision":
             pred = self._predict(api, element, image_path, "")
@@ -116,7 +143,12 @@ class ElementPipeline:
             tau = float(fc.get("tau", 0.8))
             src = fc.get("source", "semantic")
             scores = bundle.semantic_scores if src == "semantic" else bundle.visual_scores
-            if scores:
+            if rule_label is not None:
+                base["base_severity"] = base.get("severity")
+                base["severity"] = rule_label
+                base["severity_source"] = "rule"
+                base["rule_value"] = rule_value
+            elif scores:
                 top = max(scores, key=scores.get)
                 if scores[top] >= tau:
                     base["base_severity"] = base.get("severity")
@@ -131,6 +163,13 @@ class ElementPipeline:
         fused = self.fusion.compose(bundle)
         img = _composite(fused.images)
         pred = self._predict(api, element, img, fused.text)
+        if rule_label is not None:
+            inner = pred.get("prediction") if isinstance(pred, dict) and "prediction" in pred else pred
+            if isinstance(inner, dict):
+                inner["base_severity"] = inner.get("severity")
+                inner["severity"] = rule_label
+                inner["severity_source"] = "rule"
+                inner["rule_value"] = rule_value
         return {"fusion": fused.text, "meta": bundle.meta, "prediction": pred}
 
     def _predict_local(self, api, element, image, extra_text):

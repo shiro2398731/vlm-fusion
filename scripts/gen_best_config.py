@@ -7,6 +7,14 @@ D = r"C:\vlm-fusion\outputs\four_groups"
 P = r"C:\vlm-fusion\outputs\probes"
 OUT = r"C:\vlm-fusion\configs\fusion_best.yaml"
 
+# 数值规则元素：不走探针，直接用物理统计量判级
+FORCE_RULES = {
+    "ground_subsidence": '{field: median_mm, abs: true, bands: [{max: 5.0, label: stable}, {label: subsidence}]}',
+    "groundwater_overuse": ('{field: median_mm, abs: true, bands: '
+                            '[{max: 5.0, label: stable}, {max: 10.0, label: slight_subsidence}, '
+                            '{label: obvious_subsidence}]}'),
+}
+
 base = {}
 for f in glob.glob(os.path.join(D, "*_baseline.json")):
     el = os.path.basename(f)[:-len("_baseline.json")]
@@ -39,6 +47,14 @@ for el in sorted(base):
     if el in ("wind_gale", "wave", "hurricane_opt"):
         src = "semantic"   # 原始链路外部复核：DINOv2 高置信误判，改回 CLIP
     lines.append("%s:" % el)
+    if el in FORCE_RULES:
+        n_enabled += 1
+        lines.append("  enabled: true")
+        lines.append("  fusion:")
+        lines.append("    mode: [decision]")
+        lines.append("    rule: " + FORCE_RULES[el])
+        lines.append("")
+        continue
     if not enabled:
         lines.append("  enabled: false")
     else:
