@@ -74,3 +74,22 @@
 要接图像像素，必须修改模型 forward / 直接构造 inputs_embeds 并在视觉合并后插入，
 属于模型级改动，当前仓库不走这条（超出“特征作为信息输入”的范围）。
 复现脚本：`scripts/projector_vision.py`。
+
+## 完全体 projector 原型（2026-11-29 中午）
+
+实现路径（已跑通）：
+1. processor 生成 `input_ids + pixel_values + image_grid_thw`
+2. 手动调用视觉塔取图像特征，粘贴进 image token 位置（`inputs_embeds`）
+3. CLIP 向量 → Linear → 4 个 soft token，拼在序列最前
+4. 直接调用 `Qwen3VLForConditionalGeneration(inputs_embeds=..., labels=...)` 训练
+5. 生成用 `model.generate(inputs_embeds=...)`
+
+结果：
+- 60 个 coral 训练样本，10 步一次训练；loss 正常下降
+- 均衡 hold（none/alert1/alert2 各 2 张）：**2/6**
+- 对比：baseline 4/6、决策级融合 6/6（同批）
+- 之前“8/8”是 hold 前 8 张全是 alert1 的假象，已作废
+
+结论：完全体链路工程上跑通，但 60 样本、10 步远远不够；
+需要扩大样本/步数、考虑 deepstack 视觉特征、projector 结构调优。
+当前仍以决策级融合为部署方案。

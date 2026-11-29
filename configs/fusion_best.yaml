@@ -63,13 +63,19 @@ green_tide:
   enabled: false
 
 ground_subsidence:
-  enabled: false
+  enabled: true
+  fusion:
+    mode: [decision]
+    rule: {field: median_mm, abs: true, bands: [{max: 5.0, label: stable}, {label: subsidence}]}
 
 groundwater_grace:
   enabled: false
 
 groundwater_overuse:
-  enabled: false
+  enabled: true
+  fusion:
+    mode: [decision]
+    rule: {field: median_mm, abs: true, bands: [{max: 5.0, label: stable}, {max: 10.0, label: slight_subsidence}, {label: obvious_subsidence}]}
 
 haze:
   enabled: true
@@ -163,4 +169,4 @@ wind_gale:
   fusion: {mode: [decision], tau: 0.6, source: semantic}
   semantic: {extractor: clip_probe, probe_path: outputs/probes/wind_gale_clip_probe.joblib}
 
-# enabled: 24 / 38
+# enabled: 26 / 38
