@@ -666,3 +666,18 @@ haze：2025-09-15、2024-09-15 均返回 `AOD grid valid frac 0.00`，
 
 合计：baseline 4/4，最终配置融合 4/4（gpm_nt 启用、DINOv2 探针覆盖后等级不变）。
 两个训练集外日期（2025-09-10/11）均为真实 IMERG 数据。
+
+## 第四十五次：haze 训练集外日期（2025-09-14，本地 MOD08）
+
+用 LAADS 直链下载 MOD08_D3（2025-09-14，194MB），本地 HDF 渲染 24 个窗口
+（绕过失效的 OPeNDAP 取数），真值分布 clear 21 / severe_haze 3。
+
+| 方式 | sev |
+|---|--:|
+| baseline | **5/24** |
+| + DINOv2 探针决策 | **10/24** |
+| + CLIP 探针决策 | 9/24 |
+
+结论：haze 在真实训练集外日期上 baseline 很弱（5/24，clear 被误判成 haze），
+探针融合翻倍到 10/24；该元素保持启用，探针用 DINOv2。
+渲染脚本：`vlmdisaster/scripts/render_haze_external.py`（本地 HDF，不依赖 OPeNDAP）。
