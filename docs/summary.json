@@ -268,7 +268,7 @@
   "deploy_n": null,
   "hold_baseline": null,
   "hold_fused": null,
-  "fusion_enabled": false,
+  "fusion_enabled": true,
   "fusion_source": null
  },
  "groundwater_grace": {
@@ -302,7 +302,7 @@
   "deploy_n": null,
   "hold_baseline": null,
   "hold_fused": null,
-  "fusion_enabled": false,
+  "fusion_enabled": true,
   "fusion_source": null
  },
  "haze": {
