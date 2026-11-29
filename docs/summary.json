@@ -13,7 +13,7 @@
   "deploy_n": null,
   "hold_baseline": null,
   "hold_fused": null,
-  "fusion_enabled": false,
+  "fusion_enabled": true,
   "fusion_source": null
  },
  "coastal_nt": {
@@ -65,7 +65,7 @@
   "hold_baseline": 4,
   "hold_fused": 6,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "drought_grace": {
   "baseline_det": 100.0,
@@ -201,7 +201,7 @@
   "hold_baseline": 3,
   "hold_fused": 4,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "geomagnetic": {
   "baseline_det": 82.9,
@@ -320,7 +320,7 @@
   "hold_baseline": 3,
   "hold_fused": 6,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "heatwave_lst": {
   "baseline_det": 81.2,
@@ -439,7 +439,7 @@
   "hold_baseline": 3,
   "hold_fused": 8,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "sea_ice_s2_arctic": {
   "baseline_det": 81.5,
@@ -524,7 +524,7 @@
   "hold_baseline": 5,
   "hold_fused": 8,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "volcano_so2": {
   "baseline_det": 84.2,
@@ -592,7 +592,7 @@
   "hold_baseline": null,
   "hold_fused": null,
   "fusion_enabled": true,
-  "fusion_source": "semantic"
+  "fusion_source": null
  },
  "wildfire": {
   "baseline_det": 100.0,
@@ -609,7 +609,7 @@
   "hold_baseline": 0,
   "hold_fused": 4,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "wildfire_smoke": {
   "baseline_det": 87.8,
@@ -643,6 +643,6 @@
   "hold_baseline": 3,
   "hold_fused": 4,
   "fusion_enabled": true,
-  "fusion_source": "semantic"
+  "fusion_source": null
  }
 }
