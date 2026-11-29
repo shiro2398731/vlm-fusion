@@ -499,3 +499,6 @@ $env:VEC="1"; python scripts/eval_four_groups_element.py coral_dhw
 ```
 
 基线（vlm）完全未改动，所有结果与旧版本可比。
+
+- 训练集外验证汇总：[docs/训练集外验证汇总.md](docs/训练集外验证汇总.md)
+  （GPM 2025-09 两天 4/4；haze 2025-09-14 5/24→10/24；wave/earthquake/flare 增益）
