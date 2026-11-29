@@ -691,3 +691,16 @@ flood_water 100%（81.0）、bloom 96.8%（90.3）、wildfire 100%（100）。
 
 完整表：[stacking_results.md](stacking_results.md)
 已接成 pipeline 的 `fusion.mode: [stack]`，配置启用 27/38。
+
+## 第四十七次：stacking 上线后的部署口径
+
+27 个启用元素（2 张/类，169 张）：
+
+| 口径 | 结果 |
+|---|--:|
+| baseline | **88/169** |
+| 最终配置（含 9 个 stack 元素 + 2 个 InSAR 规则） | **139/169** |
+
+逐元素提升（示例）：wildfire 0/4→4/4、haze 2/6→6/6、sea_ice 3/8→6/8、
+coral 5/6→6/6、wind_gale 3/6→4/6、flare 2/8→6/8。
+配置回归 27/27 通过。

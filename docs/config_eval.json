@@ -1,5 +1,9 @@
 {
  "elements": {
+  "bloom_chla": {
+   "n": 6,
+   "ok": 4
+  },
   "coastal_nt": {
    "n": 6,
    "ok": 6
@@ -31,6 +35,14 @@
   "gpm_nt": {
    "n": 6,
    "ok": 6
+  },
+  "ground_subsidence": {
+   "n": 4,
+   "ok": 4
+  },
+  "groundwater_overuse": {
+   "n": 6,
+   "ok": 4
   },
   "haze": {
    "n": 6,
@@ -66,7 +78,7 @@
   },
   "uvai_dust": {
    "n": 8,
-   "ok": 7
+   "ok": 8
   },
   "volcano_so2": {
    "n": 8,
@@ -82,7 +94,7 @@
   },
   "wave": {
    "n": 8,
-   "ok": 3
+   "ok": 4
   },
   "wildfire": {
    "n": 4,
@@ -97,6 +109,6 @@
    "ok": 4
   }
  },
- "total_ok": 125,
- "total_n": 153
+ "total_ok": 139,
+ "total_n": 169
 }
