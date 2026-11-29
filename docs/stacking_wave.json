@@ -1,0 +1,15 @@
+{
+ "element": "wave",
+ "train_n": 212,
+ "val_n": 28,
+ "stacking_acc": 75.0,
+ "stacking_ok": 21,
+ "baseline_sev": 53.6,
+ "decision": {
+  "element": "wave",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 8,
+  "sev_ok": 3
+ }
+}

@@ -75,8 +75,13 @@ class ElementPipeline:
         if sem_name == "clip_probe":
             sem.setdefault("element", self.element)
         self.semantic = FE.build(sem_name, labels=self.labels, **sem)
-        self.fusion = FL.build(cfg.get("fusion", {}).get("mode", ["text+image"]),
-                               **dict(cfg.get("fusion") or {}))
+        modes = cfg.get("fusion", {}).get("mode", ["text+image"]) or []
+        if "stack" in modes:
+            class _StackFusion:
+                mode = "stack"
+            self.fusion = _StackFusion()
+        else:
+            self.fusion = FL.build(modes, **dict(cfg.get("fusion") or {}))
         # 判读 LLM：local（本机 serve）| api（OpenAI 兼容视觉接口）
         self.llm_cfg = dict(cfg.get("llm") or {})
         self.llm = None
@@ -136,6 +141,9 @@ class ElementPipeline:
         bundle = self.semantic.extract(bundle, labels=self.labels)
         rule_label, rule_value = self._rule_label(stats or {})
 
+        if getattr(self.fusion, "mode", "") == "stack":
+            return self._run_stack(api, element, image_path, bundle)
+
         if getattr(self.fusion, "mode", "") == "decision":
             pred = self._predict(api, element, image_path, "")
             base = dict(pred.get("prediction") or pred)
@@ -171,6 +179,53 @@ class ElementPipeline:
                 inner["severity_source"] = "rule"
                 inner["rule_value"] = rule_value
         return {"fusion": fused.text, "meta": bundle.meta, "prediction": pred}
+
+    def _run_stack(self, api, element, image_path, bundle):
+        """特征层堆叠：三路探针分数 → 逻辑回归，置信度够则覆盖 Qwen。"""
+        import joblib
+        from features.base import FeatureBundle
+        from features.extractors import (ClipProbeExtractor, DinoProbeExtractor,
+                                         ResNetProbeExtractor)
+        fc = dict(self.cfg.get("fusion") or {})
+        st = joblib.load(fc["stacker"])
+        labels = [str(x) for x in st["labels"]]
+        model = st["model"]
+        paths = st.get("paths") or {}
+        cache = getattr(self, "_stack_extractors", None)
+        if cache is None:
+            cache = {}
+            for name, path in paths.items():
+                if name == "clip":
+                    ex = ClipProbeExtractor(probe_path=path)
+                elif name == "dino":
+                    ex = DinoProbeExtractor(probe_path=path)
+                else:
+                    ex = ResNetProbeExtractor(probe_path=path)
+                ex.load()
+                cache[name] = ex
+            self._stack_extractors = cache
+        vec = []
+        for name in paths:
+            ex = cache[name]
+            b = ex.extract(FeatureBundle(element=element, image_path=image_path),
+                           labels=ex.labels_probe)
+            sc = b.semantic_scores if name == "clip" else b.visual_scores
+            vec.extend([float((sc or {}).get(str(l), 0.0)) for l in ex.labels_probe])
+        proba = model.predict_proba([vec])[0]
+        idx = int(proba.argmax())
+        top = labels[idx]
+        conf = float(proba[idx])
+        pred = self._predict(api, element, image_path, "")
+        base = dict(pred.get("prediction") or pred)
+        tau = float(fc.get("tau", 0.0))
+        base["stack_conf"] = round(conf, 3)
+        if conf >= tau:
+            base["base_severity"] = base.get("severity")
+            base["severity"] = top
+            base["severity_source"] = "stack"
+        else:
+            base["severity_source"] = "qwen"
+        return {"fusion": "", "meta": bundle.meta, "prediction": base}
 
     def _predict_local(self, api, element, image, extra_text):
         import requests

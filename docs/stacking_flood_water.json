@@ -1,0 +1,15 @@
+{
+ "element": "flood_water",
+ "train_n": 463,
+ "val_n": 63,
+ "stacking_acc": 100.0,
+ "stacking_ok": 63,
+ "baseline_sev": 81.0,
+ "decision": {
+  "element": "flood_water",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 4,
+  "sev_ok": 4
+ }
+}
