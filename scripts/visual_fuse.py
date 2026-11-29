@@ -33,7 +33,7 @@ try:
     embed = model.get_input_embeddings()
     clip = ClipExtractor(); clip.load()
     proj = nn.Linear(512, H).to("cuda")
-    gate = nn.Parameter(torch.zeros(1))
+    gate = nn.Parameter(torch.zeros(1, device="cuda"))
     opt = torch.optim.AdamW(list(proj.parameters()) + [gate], lr=1e-3)
 
     def vec_of(img):
@@ -55,10 +55,10 @@ try:
             emb = embed(ids)
             io = model.model.get_image_features(p["pixel_values"], p["image_grid_thw"], return_dict=True)
             ie = torch.cat(io.pooler_output, dim=0).to(emb.device, emb.dtype)
-            if feat_bias is not None:
-                ie = ie + feat_bias[0].to(ie.dtype)
-            mask = (ids == img_tok).unsqueeze(-1).expand_as(emb)
-            emb = emb.masked_scatter(mask, ie)
+        if feat_bias is not None:
+            ie = ie + feat_bias[0].to(ie.dtype)
+        mask = (ids == img_tok).unsqueeze(-1).expand_as(emb)
+        emb = emb.masked_scatter(mask, ie)
         mask_len = None
         if answer is not None:
             pt = proc(text=[tmpl], images=[Image.open(img_path).convert("RGB")], return_tensors="pt")
