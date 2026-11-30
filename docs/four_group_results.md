@@ -728,3 +728,8 @@ gpm_nt 65.5→100、snowstorm 62.5→95.5、coastal_nt 89.5→99.9、wildfire_sm
 
 全量 stacking 表：[stacking_all.md](stacking_all.md)；
 三路 LoRA 结论见 [三路条件LoRA设计.md](三路条件LoRA设计.md)（带特征 2/6，无特征对照 4/6）。
+
+## hold 集复核（新配置）
+
+14 个启用元素：**12 升、2 平、0 降**（与旧决策配置持平，无回退）。
+wildfire 0/4→4/4、wind_gale 3/6→6/6、hurricane_rain 2/8→7/8 等。

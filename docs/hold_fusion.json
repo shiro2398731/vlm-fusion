@@ -27,7 +27,7 @@
  "hurricane_rain": {
   "n": 8,
   "baseline": 2,
-  "fused": 7
+  "fused": 8
  },
  "sanddust": {
   "n": 6,
@@ -47,7 +47,7 @@
  "volcano_so2": {
   "n": 8,
   "baseline": 3,
-  "fused": 4
+  "fused": 8
  },
  "volcano_thermal": {
   "n": 4,
@@ -67,6 +67,6 @@
  "wind_gale": {
   "n": 6,
   "baseline": 3,
-  "fused": 4
+  "fused": 6
  }
 }
