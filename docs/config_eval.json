@@ -10,11 +10,15 @@
   },
   "coastal_sla": {
    "n": 8,
-   "ok": 5
+   "ok": 6
   },
   "coral_dhw": {
    "n": 6,
    "ok": 6
+  },
+  "drought_ndvi_clim": {
+   "n": 4,
+   "ok": 4
   },
   "earthquake_def": {
    "n": 6,
@@ -23,6 +27,10 @@
   "flare": {
    "n": 8,
    "ok": 6
+  },
+  "flood_precip_global": {
+   "n": 8,
+   "ok": 7
   },
   "flood_water": {
    "n": 4,
@@ -37,6 +45,10 @@
    "ok": 6
   },
   "ground_subsidence": {
+   "n": 4,
+   "ok": 4
+  },
+  "groundwater_grace": {
    "n": 4,
    "ok": 4
   },
@@ -58,11 +70,11 @@
   },
   "hurricane_rain": {
    "n": 8,
-   "ok": 7
+   "ok": 6
   },
   "sanddust": {
    "n": 6,
-   "ok": 6
+   "ok": 5
   },
   "sea_ice_amsr2": {
    "n": 8,
@@ -72,9 +84,17 @@
    "n": 4,
    "ok": 4
   },
+  "snow_fsc": {
+   "n": 5,
+   "ok": 4
+  },
   "snow_swe": {
    "n": 8,
    "ok": 5
+  },
+  "snowstorm": {
+   "n": 8,
+   "ok": 7
   },
   "uvai_dust": {
    "n": 8,
@@ -82,7 +102,7 @@
   },
   "volcano_so2": {
    "n": 8,
-   "ok": 6
+   "ok": 5
   },
   "volcano_thermal": {
    "n": 4,
@@ -102,13 +122,13 @@
   },
   "wildfire_smoke": {
    "n": 8,
-   "ok": 6
+   "ok": 7
   },
   "wind_gale": {
    "n": 6,
    "ok": 4
   }
  },
- "total_ok": 139,
- "total_n": 169
+ "total_ok": 164,
+ "total_n": 198
 }

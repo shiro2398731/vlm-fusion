@@ -715,3 +715,16 @@ gpm_nt 65.5→100、snowstorm 62.5→95.5、coastal_nt 89.5→99.9、wildfire_sm
 
 自动筛选后配置 **32/38**：29 个 stack 元素 + 2 个 InSAR 规则 + 1 个其他；
 配置回归 **32/32** 通过。snow_fsc 外部日期 stack 实测 8/10（优于决策 6/8）。
+
+## 第四十九次：全量 stacking 部署口径（32 元素）
+
+| 口径 | 结果 |
+|---|--:|
+| baseline | **107/198** |
+| 最终配置（29 stack + 2 InSAR 规则等） | **164/198** |
+
+外部复核（新配置）：GPM 2025-09 两天 4/4；haze 2025-09-14 10/24
+（与决策级持平，未再提升）；snow_fsc 外部 stack 8/10（优于决策 6/8）。
+
+全量 stacking 表：[stacking_all.md](stacking_all.md)；
+三路 LoRA 结论见 [三路条件LoRA设计.md](三路条件LoRA设计.md)（带特征 2/6，无特征对照 4/6）。

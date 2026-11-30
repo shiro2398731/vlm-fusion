@@ -9,8 +9,8 @@
   },
   "decision_sev_ok": 4,
   "decision_n": 6,
-  "deploy_ok": null,
-  "deploy_n": null,
+  "deploy_ok": 4,
+  "deploy_n": 6,
   "hold_baseline": null,
   "hold_fused": null,
   "fusion_enabled": true,
@@ -31,7 +31,7 @@
   "hold_baseline": 6,
   "hold_fused": 6,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "coastal_sla": {
   "baseline_det": 98.9,
@@ -43,12 +43,12 @@
   },
   "decision_sev_ok": 5,
   "decision_n": 8,
-  "deploy_ok": 5,
+  "deploy_ok": 6,
   "deploy_n": 8,
   "hold_baseline": null,
   "hold_fused": null,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "coral_dhw": {
   "baseline_det": 98.9,
@@ -94,11 +94,11 @@
   },
   "decision_sev_ok": 4,
   "decision_n": 4,
-  "deploy_ok": null,
-  "deploy_n": null,
+  "deploy_ok": 4,
+  "deploy_n": 4,
   "hold_baseline": null,
   "hold_fused": null,
-  "fusion_enabled": false,
+  "fusion_enabled": true,
   "fusion_source": null
  },
  "earthquake_def": {
@@ -116,7 +116,7 @@
   "hold_baseline": null,
   "hold_fused": null,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "enso": {
   "baseline_det": 98.5,
@@ -179,11 +179,11 @@
   },
   "decision_sev_ok": 7,
   "decision_n": 8,
-  "deploy_ok": null,
-  "deploy_n": null,
+  "deploy_ok": 7,
+  "deploy_n": 8,
   "hold_baseline": null,
   "hold_fused": null,
-  "fusion_enabled": false,
+  "fusion_enabled": true,
   "fusion_source": null
  },
  "flood_water": {
@@ -218,7 +218,7 @@
   "hold_baseline": null,
   "hold_fused": null,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "gpm_nt": {
   "baseline_det": 95.5,
@@ -235,7 +235,7 @@
   "hold_baseline": 3,
   "hold_fused": 6,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "green_tide": {
   "baseline_det": 98.0,
@@ -264,8 +264,8 @@
   },
   "decision_sev_ok": 4,
   "decision_n": 4,
-  "deploy_ok": null,
-  "deploy_n": null,
+  "deploy_ok": 4,
+  "deploy_n": 4,
   "hold_baseline": null,
   "hold_fused": null,
   "fusion_enabled": true,
@@ -281,11 +281,11 @@
   },
   "decision_sev_ok": 4,
   "decision_n": 4,
-  "deploy_ok": null,
-  "deploy_n": null,
+  "deploy_ok": 4,
+  "deploy_n": 4,
   "hold_baseline": null,
   "hold_fused": null,
-  "fusion_enabled": false,
+  "fusion_enabled": true,
   "fusion_source": null
  },
  "groundwater_overuse": {
@@ -298,8 +298,8 @@
   },
   "decision_sev_ok": 4,
   "decision_n": 6,
-  "deploy_ok": null,
-  "deploy_n": null,
+  "deploy_ok": 4,
+  "deploy_n": 6,
   "hold_baseline": null,
   "hold_fused": null,
   "fusion_enabled": true,
@@ -337,7 +337,7 @@
   "hold_baseline": null,
   "hold_fused": null,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "hurricane_opt": {
   "baseline_det": 80.0,
@@ -354,7 +354,7 @@
   "hold_baseline": null,
   "hold_fused": null,
   "fusion_enabled": true,
-  "fusion_source": "semantic"
+  "fusion_source": null
  },
  "hurricane_rain": {
   "baseline_det": 82.0,
@@ -366,12 +366,12 @@
   },
   "decision_sev_ok": 7,
   "decision_n": 8,
-  "deploy_ok": 7,
+  "deploy_ok": 6,
   "deploy_n": 8,
   "hold_baseline": 2,
   "hold_fused": 7,
   "fusion_enabled": true,
-  "fusion_source": "semantic"
+  "fusion_source": null
  },
  "iod": {
   "baseline_det": 99.5,
@@ -417,12 +417,12 @@
   },
   "decision_sev_ok": 6,
   "decision_n": 6,
-  "deploy_ok": 6,
+  "deploy_ok": 5,
   "deploy_n": 6,
   "hold_baseline": 5,
   "hold_fused": 6,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "sea_ice_amsr2": {
   "baseline_det": 88.6,
@@ -456,7 +456,7 @@
   "hold_baseline": null,
   "hold_fused": null,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "snow_fsc": {
   "baseline_det": 96.6,
@@ -468,11 +468,11 @@
   },
   "decision_sev_ok": 5,
   "decision_n": 5,
-  "deploy_ok": null,
-  "deploy_n": null,
+  "deploy_ok": 4,
+  "deploy_n": 5,
   "hold_baseline": null,
   "hold_fused": null,
-  "fusion_enabled": false,
+  "fusion_enabled": true,
   "fusion_source": null
  },
  "snow_swe": {
@@ -490,7 +490,7 @@
   "hold_baseline": null,
   "hold_fused": null,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "snowstorm": {
   "baseline_det": 70.0,
@@ -502,11 +502,11 @@
   },
   "decision_sev_ok": 7,
   "decision_n": 8,
-  "deploy_ok": null,
-  "deploy_n": null,
+  "deploy_ok": 7,
+  "deploy_n": 8,
   "hold_baseline": null,
   "hold_fused": null,
-  "fusion_enabled": false,
+  "fusion_enabled": true,
   "fusion_source": null
  },
  "uvai_dust": {
@@ -519,7 +519,7 @@
   },
   "decision_sev_ok": 7,
   "decision_n": 8,
-  "deploy_ok": 7,
+  "deploy_ok": 8,
   "deploy_n": 8,
   "hold_baseline": 5,
   "hold_fused": 8,
@@ -536,12 +536,12 @@
   },
   "decision_sev_ok": 6,
   "decision_n": 8,
-  "deploy_ok": 6,
+  "deploy_ok": 5,
   "deploy_n": 8,
   "hold_baseline": 3,
   "hold_fused": 4,
   "fusion_enabled": true,
-  "fusion_source": "semantic"
+  "fusion_source": null
  },
  "volcano_thermal": {
   "baseline_det": 88.0,
@@ -558,7 +558,7 @@
   "hold_baseline": 4,
   "hold_fused": 4,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "waterlogging_pct": {
   "baseline_det": 96.2,
@@ -575,7 +575,7 @@
   "hold_baseline": 5,
   "hold_fused": 6,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "wave": {
   "baseline_det": 85.7,
@@ -587,7 +587,7 @@
   },
   "decision_sev_ok": 4,
   "decision_n": 8,
-  "deploy_ok": 3,
+  "deploy_ok": 4,
   "deploy_n": 8,
   "hold_baseline": null,
   "hold_fused": null,
@@ -621,12 +621,12 @@
   },
   "decision_sev_ok": 6,
   "decision_n": 8,
-  "deploy_ok": 6,
+  "deploy_ok": 7,
   "deploy_n": 8,
   "hold_baseline": null,
   "hold_fused": null,
   "fusion_enabled": true,
-  "fusion_source": "visual"
+  "fusion_source": null
  },
  "wind_gale": {
   "baseline_det": 65.4,
