@@ -39,3 +39,8 @@
 | waterlogging_pct | 75.0% | 81.2% | 66.7% |
 
 共 35 个元素训练了深度融合网络。
+## deep 配置外部复核
+
+日期干净 7 元素：flare 0/6→5/6、earthquake 4/6→6/6、wave 2/8→4/8、
+groundwater 3/6→6/6；enso/iod/marine 持平（未启用 deep/stack）。
+合计 4 升 3 平 0 降，无回退。
