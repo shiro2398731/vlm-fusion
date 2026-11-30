@@ -1,0 +1,15 @@
+{
+ "element": "snowstorm",
+ "train_n": 1200,
+ "val_n": 1216,
+ "stacking_acc": 95.48,
+ "stacking_ok": 1161,
+ "baseline_sev": 62.5,
+ "decision": {
+  "element": "snowstorm",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 8,
+  "sev_ok": 7
+ }
+}

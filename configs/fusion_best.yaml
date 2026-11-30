@@ -9,13 +9,15 @@ bloom_chla:
 
 coastal_nt:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/coastal_nt_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/coastal_nt_stack.joblib
 
 coastal_sla:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/coastal_sla_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/coastal_sla_stack.joblib
 
 coral_dhw:
   enabled: true
@@ -27,12 +29,16 @@ drought_grace:
   enabled: false
 
 drought_ndvi_clim:
-  enabled: false
+  enabled: true
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/drought_ndvi_clim_stack.joblib
 
 earthquake_def:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/earthquake_def_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/earthquake_def_stack.joblib
 
 enso:
   enabled: false
@@ -46,7 +52,10 @@ flood_opt:
   enabled: false
 
 flood_precip_global:
-  enabled: false
+  enabled: true
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/flood_precip_global_stack.joblib
 
 flood_water:
   enabled: true
@@ -56,13 +65,15 @@ flood_water:
 
 geomagnetic:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/geomagnetic_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/geomagnetic_stack.joblib
 
 gpm_nt:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/gpm_nt_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/gpm_nt_stack.joblib
 
 green_tide:
   enabled: false
@@ -74,7 +85,10 @@ ground_subsidence:
     rule: {field: median_mm, abs: true, bands: [{max: 5.0, label: stable}, {label: subsidence}]}
 
 groundwater_grace:
-  enabled: false
+  enabled: true
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/groundwater_grace_stack.joblib
 
 groundwater_overuse:
   enabled: true
@@ -90,18 +104,21 @@ haze:
 
 heatwave_lst:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/heatwave_lst_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/heatwave_lst_stack.joblib
 
 hurricane_opt:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: semantic}
-  semantic: {extractor: clip_probe, probe_path: outputs/probes/hurricane_opt_clip_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/hurricane_opt_stack.joblib
 
 hurricane_rain:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: semantic}
-  semantic: {extractor: clip_probe, probe_path: outputs/probes/hurricane_rain_clip_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/hurricane_rain_stack.joblib
 
 iod:
   enabled: false
@@ -111,8 +128,9 @@ marine_heatwave:
 
 sanddust:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/sanddust_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/sanddust_stack.joblib
 
 sea_ice_amsr2:
   enabled: true
@@ -122,19 +140,27 @@ sea_ice_amsr2:
 
 sea_ice_s2_arctic:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/sea_ice_s2_arctic_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/sea_ice_s2_arctic_stack.joblib
 
 snow_fsc:
-  enabled: false
+  enabled: true
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/snow_fsc_stack.joblib
 
 snow_swe:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/snow_swe_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/snow_swe_stack.joblib
 
 snowstorm:
-  enabled: false
+  enabled: true
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/snowstorm_stack.joblib
 
 uvai_dust:
   enabled: true
@@ -144,18 +170,21 @@ uvai_dust:
 
 volcano_so2:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: semantic}
-  semantic: {extractor: clip_probe, probe_path: outputs/probes/volcano_so2_clip_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/volcano_so2_stack.joblib
 
 volcano_thermal:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/volcano_thermal_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/volcano_thermal_stack.joblib
 
 waterlogging_pct:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/waterlogging_pct_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/waterlogging_pct_stack.joblib
 
 wave:
   enabled: true
@@ -171,8 +200,9 @@ wildfire:
 
 wildfire_smoke:
   enabled: true
-  fusion: {mode: [decision], tau: 0.6, source: visual}
-  visual: {extractor: dinov2_probe, probe_path: outputs/probes/wildfire_smoke_dinov2_probe.joblib}
+  fusion:
+    mode: [stack]
+    stacker: outputs/stackers/wildfire_smoke_stack.joblib
 
 wind_gale:
   enabled: true
@@ -180,4 +210,4 @@ wind_gale:
     mode: [stack]
     stacker: outputs/stackers/wind_gale_stack.joblib
 
-# enabled: 27 / 38
+# enabled: 32 / 38

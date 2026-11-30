@@ -18,6 +18,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 
 EL = sys.argv[1]
+MAX_PER_CLASS = int(sys.argv[2]) if len(sys.argv) > 2 else 400
 
 def main():
     encs = {
@@ -39,10 +40,21 @@ def main():
     def load(split):
         p = os.path.join(VAL_DIR, "train_%s_json%s.json" % (EL, split))
         rows = json.load(open(p, encoding="utf-8"))
-        rows = [r for r in rows if os.path.exists(r.get("image", ""))]
+        rows = [r for r in rows
+                if os.path.exists(r.get("image") or (r.get("images") or [""])[0])]
+        cap = {}
+        keep = []
+        for r in rows:
+            lab = r.get("label")
+            if cap.get(lab, 0) >= MAX_PER_CLASS:
+                continue
+            cap[lab] = cap.get(lab, 0) + 1
+            keep.append(r)
+        rows = keep
         X, y = [], []
         for r in rows:
-            X.append(feats(r["image"])); y.append(r.get("label"))
+            img = r.get("image") or r["images"][0]
+            X.append(feats(img)); y.append(r.get("label"))
         return np.array(X), y
 
     Xtr, ytr = load("")

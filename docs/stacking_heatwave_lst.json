@@ -1,0 +1,15 @@
+{
+ "element": "heatwave_lst",
+ "train_n": 275,
+ "val_n": 69,
+ "stacking_acc": 100.0,
+ "stacking_ok": 69,
+ "baseline_sev": 81.2,
+ "decision": {
+  "element": "heatwave_lst",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 4,
+  "sev_ok": 4
+ }
+}

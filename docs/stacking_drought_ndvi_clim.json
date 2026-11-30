@@ -1,0 +1,15 @@
+{
+ "element": "drought_ndvi_clim",
+ "train_n": 600,
+ "val_n": 120,
+ "stacking_acc": 100.0,
+ "stacking_ok": 120,
+ "baseline_sev": 99.2,
+ "decision": {
+  "element": "drought_ndvi_clim",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 4,
+  "sev_ok": 4
+ }
+}

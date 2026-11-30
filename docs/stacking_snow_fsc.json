@@ -1,0 +1,15 @@
+{
+ "element": "snow_fsc",
+ "train_n": 213,
+ "val_n": 29,
+ "stacking_acc": 96.55,
+ "stacking_ok": 28,
+ "baseline_sev": 58.6,
+ "decision": {
+  "element": "snow_fsc",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 5,
+  "sev_ok": 5
+ }
+}

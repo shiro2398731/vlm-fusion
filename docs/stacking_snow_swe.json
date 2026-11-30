@@ -1,0 +1,15 @@
+{
+ "element": "snow_swe",
+ "train_n": 587,
+ "val_n": 75,
+ "stacking_acc": 92.0,
+ "stacking_ok": 69,
+ "baseline_sev": 78.7,
+ "decision": {
+  "element": "snow_swe",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 8,
+  "sev_ok": 5
+ }
+}

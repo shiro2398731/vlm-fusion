@@ -1,0 +1,15 @@
+{
+ "element": "iod",
+ "train_n": 1608,
+ "val_n": 219,
+ "stacking_acc": 96.35,
+ "stacking_ok": 211,
+ "baseline_sev": 99.5,
+ "decision": {
+  "element": "iod",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 6
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "element": "wildfire_smoke",
+ "train_n": 739,
+ "val_n": 82,
+ "stacking_acc": 96.34,
+ "stacking_ok": 79,
+ "baseline_sev": 67.1,
+ "decision": {
+  "element": "wildfire_smoke",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 8,
+  "sev_ok": 6
+ }
+}

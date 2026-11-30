@@ -1,0 +1,15 @@
+{
+ "element": "earthquake_def",
+ "train_n": 378,
+ "val_n": 108,
+ "stacking_acc": 92.59,
+ "stacking_ok": 100,
+ "baseline_sev": 67.6,
+ "decision": {
+  "element": "earthquake_def",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 6
+ }
+}

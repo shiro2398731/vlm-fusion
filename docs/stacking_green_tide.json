@@ -1,0 +1,15 @@
+{
+ "element": "green_tide",
+ "train_n": 365,
+ "val_n": 49,
+ "stacking_acc": 79.59,
+ "stacking_ok": 39,
+ "baseline_sev": 79.6,
+ "decision": {
+  "element": "green_tide",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 4
+ }
+}

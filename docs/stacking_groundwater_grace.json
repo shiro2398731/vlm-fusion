@@ -1,0 +1,15 @@
+{
+ "element": "groundwater_grace",
+ "train_n": 679,
+ "val_n": 160,
+ "stacking_acc": 100.0,
+ "stacking_ok": 160,
+ "baseline_sev": 95.0,
+ "decision": {
+  "element": "groundwater_grace",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 4,
+  "sev_ok": 4
+ }
+}

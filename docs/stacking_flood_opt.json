@@ -1,0 +1,15 @@
+{
+ "element": "flood_opt",
+ "train_n": 1133,
+ "val_n": 253,
+ "stacking_acc": 97.63,
+ "stacking_ok": 247,
+ "baseline_sev": 100.0,
+ "decision": {
+  "element": "flood_opt",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 6
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "element": "drought_grace",
+ "train_n": 581,
+ "val_n": 140,
+ "stacking_acc": 100.0,
+ "stacking_ok": 140,
+ "baseline_sev": 100.0,
+ "decision": {
+  "element": "drought_grace",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 4,
+  "sev_ok": 4
+ }
+}

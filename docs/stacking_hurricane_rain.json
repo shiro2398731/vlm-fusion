@@ -1,0 +1,15 @@
+{
+ "element": "hurricane_rain",
+ "train_n": 1594,
+ "val_n": 217,
+ "stacking_acc": 91.71,
+ "stacking_ok": 199,
+ "baseline_sev": 84.5,
+ "decision": {
+  "element": "hurricane_rain",
+  "tau": 0.7,
+  "source": "semantic",
+  "n": 8,
+  "sev_ok": 7
+ }
+}

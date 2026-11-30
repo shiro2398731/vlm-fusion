@@ -1,0 +1,15 @@
+{
+ "element": "coastal_nt",
+ "train_n": 9000,
+ "val_n": 1500,
+ "stacking_acc": 99.87,
+ "stacking_ok": 1498,
+ "baseline_sev": 89.5,
+ "decision": {
+  "element": "coastal_nt",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 6
+ }
+}

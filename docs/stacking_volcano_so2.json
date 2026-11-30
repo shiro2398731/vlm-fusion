@@ -1,0 +1,15 @@
+{
+ "element": "volcano_so2",
+ "train_n": 723,
+ "val_n": 76,
+ "stacking_acc": 86.84,
+ "stacking_ok": 66,
+ "baseline_sev": 65.8,
+ "decision": {
+  "element": "volcano_so2",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 8,
+  "sev_ok": 6
+ }
+}

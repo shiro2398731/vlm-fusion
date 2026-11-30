@@ -1,0 +1,15 @@
+{
+ "element": "flood_precip_global",
+ "train_n": 215,
+ "val_n": 64,
+ "stacking_acc": 93.75,
+ "stacking_ok": 60,
+ "baseline_sev": 92.2,
+ "decision": {
+  "element": "flood_precip_global",
+  "tau": 0.7,
+  "source": "semantic",
+  "n": 8,
+  "sev_ok": 7
+ }
+}

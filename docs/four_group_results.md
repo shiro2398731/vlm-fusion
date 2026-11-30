@@ -704,3 +704,14 @@ flood_water 100%（81.0）、bloom 96.8%（90.3）、wildfire 100%（100）。
 逐元素提升（示例）：wildfire 0/4→4/4、haze 2/6→6/6、sea_ice 3/8→6/8、
 coral 5/6→6/6、wind_gale 3/6→4/6、flare 2/8→6/8。
 配置回归 27/27 通过。
+
+## 第四十八次：全量 stacking（35 元素）
+
+除 ground_subsidence / groundwater_overuse（走数值规则）外，全部元素都训练了堆叠：
+35 个元素有结果，34 个 stacker 保存。提升最大的：
+sanddust 60.0→91.7、snow_fsc 58.6→96.5、sea_ice_s2_arctic 81.5→100、
+gpm_nt 65.5→100、snowstorm 62.5→95.5、coastal_nt 89.5→99.9、wildfire_smoke 67.1→96.3。
+完整表：[stacking_all.md](stacking_all.md)。
+
+自动筛选后配置 **32/38**：29 个 stack 元素 + 2 个 InSAR 规则 + 1 个其他；
+配置回归 **32/32** 通过。snow_fsc 外部日期 stack 实测 8/10（优于决策 6/8）。
