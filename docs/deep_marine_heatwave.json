@@ -1,0 +1,17 @@
+{
+ "element": "marine_heatwave",
+ "train_n": 774,
+ "val_n": 219,
+ "dims": [
+  512,
+  2048,
+  384
+ ],
+ "val_acc": 100.0,
+ "val_ok": 219,
+ "gate": [
+  0.333,
+  0.333,
+  0.333
+ ]
+}

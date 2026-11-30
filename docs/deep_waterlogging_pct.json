@@ -1,0 +1,17 @@
+{
+ "element": "waterlogging_pct",
+ "train_n": 604,
+ "val_n": 80,
+ "dims": [
+  512,
+  2048,
+  384
+ ],
+ "val_acc": 75.0,
+ "val_ok": 60,
+ "gate": [
+  0.333,
+  0.333,
+  0.333
+ ]
+}

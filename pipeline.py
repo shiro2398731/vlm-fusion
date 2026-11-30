@@ -87,6 +87,10 @@ class ElementPipeline:
             class _StackFusion:
                 mode = "stack"
             self.fusion = _StackFusion()
+        elif "deep" in modes:
+            class _DeepFusionMode:
+                mode = "deep"
+            self.fusion = _DeepFusionMode()
         else:
             self.fusion = FL.build(modes, **dict(cfg.get("fusion") or {}))
         # 判读 LLM：local（本机 serve）| api（OpenAI 兼容视觉接口）
@@ -151,6 +155,9 @@ class ElementPipeline:
         if getattr(self.fusion, "mode", "") == "stack":
             return self._run_stack(api, element, image_path, bundle)
 
+        if getattr(self.fusion, "mode", "") == "deep":
+            return self._run_deep(api, element, image_path, bundle)
+
         if getattr(self.fusion, "mode", "") == "decision":
             pred = self._predict(api, element, image_path, "")
             base = dict(pred.get("prediction") or pred)
@@ -186,6 +193,61 @@ class ElementPipeline:
                 inner["severity_source"] = "rule"
                 inner["rule_value"] = rule_value
         return {"fusion": fused.text, "meta": bundle.meta, "prediction": pred}
+
+    def _run_deep(self, api, element, image_path, bundle):
+        """深度融合网络：三路嵌入 → DeepFusion → 分数给 Qwen 协同判读。"""
+        import joblib  # noqa: F401
+        import numpy as np
+        import torch
+        from fusion.net import DeepFusion
+        from features.base import FeatureBundle
+        from features.extractors import (ClipProbeExtractor, ResNetProbeExtractor,
+                                         DinoProbeExtractor)
+        fc = dict(self.cfg.get("fusion") or {})
+        ck = torch.load(fc["net"], map_location="cpu")
+        labels = [str(x) for x in ck["labels"]]
+        dims = ck["dims"]
+        paths = ck.get("paths") or {}
+        cache = getattr(self, "_deep_encoders", None)
+        if cache is None:
+            cache = {}
+            for name, path in paths.items():
+                if not path:
+                    continue
+                if name == "clip":
+                    ex = ClipProbeExtractor(probe_path=path)
+                elif name == "resnet":
+                    ex = ResNetProbeExtractor(probe_path=path)
+                else:
+                    ex = DinoProbeExtractor(probe_path=path)
+                ex.load()
+                cache[name] = ex
+            self._deep_encoders = cache
+        xs = []
+        for name in ("clip", "resnet", "dino"):
+            ex = cache[name]
+            b = ex.extract(FeatureBundle(element=element, image_path=image_path))
+            v = b.semantic_vector if name == "clip" else b.visual_vector
+            xs.append(torch.tensor(np.asarray(v, dtype=np.float32)).reshape(1, -1))
+        net = DeepFusion(dims, len(labels))
+        net.load_state_dict(ck["state"])
+        net.eval()
+        with torch.no_grad():
+            probs = net.predict_proba(xs)[0].tolist()
+        pairs = sorted(zip(labels, probs), key=lambda p: -p[1])
+        top, conf = pairs[0]
+        extra = "Deep fusion scores: " + ", ".join("%s=%.3f" % p for p in pairs)
+        pred = self._predict(api, element, image_path, extra)
+        base = dict(pred.get("prediction") or pred)
+        base["deep_conf"] = round(float(conf), 3)
+        tau = float(fc.get("tau", 0.6))
+        if conf >= tau:
+            base["base_severity"] = base.get("severity")
+            base["severity"] = top
+            base["severity_source"] = "deep"
+        else:
+            base["severity_source"] = "qwen"
+        return {"fusion": extra, "meta": bundle.meta, "prediction": base}
 
     def _run_stack(self, api, element, image_path, bundle):
         """特征层堆叠：三路探针分数 → 逻辑回归，置信度够则覆盖 Qwen。"""

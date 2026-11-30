@@ -16,8 +16,9 @@ coastal_nt:
 coastal_sla:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/coastal_sla_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/coastal_sla_deep.pt
+    tau: 0.6
 
 coral_dhw:
   enabled: true
@@ -54,29 +55,37 @@ flood_opt:
 flood_precip_global:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/flood_precip_global_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/flood_precip_global_deep.pt
+    tau: 0.6
 
 flood_water:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/flood_water_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/flood_water_deep.pt
+    tau: 0.6
 
 geomagnetic:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/geomagnetic_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/geomagnetic_deep.pt
+    tau: 0.6
 
 gpm_nt:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/gpm_nt_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/gpm_nt_deep.pt
+    tau: 0.6
 
 green_tide:
-  enabled: false
+  enabled: true
+  fusion:
+    mode: [deep]
+    net: outputs/fusion_nets/green_tide_deep.pt
+    tau: 0.6
 
 ground_subsidence:
   enabled: true
@@ -105,14 +114,16 @@ haze:
 heatwave_lst:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/heatwave_lst_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/heatwave_lst_deep.pt
+    tau: 0.6
 
 hurricane_opt:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/hurricane_opt_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/hurricane_opt_deep.pt
+    tau: 0.6
 
 hurricane_rain:
   enabled: true
@@ -129,8 +140,9 @@ marine_heatwave:
 sanddust:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/sanddust_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/sanddust_deep.pt
+    tau: 0.6
 
 sea_ice_amsr2:
   enabled: true
@@ -141,8 +153,9 @@ sea_ice_amsr2:
 sea_ice_s2_arctic:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/sea_ice_s2_arctic_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/sea_ice_s2_arctic_deep.pt
+    tau: 0.6
 
 snow_fsc:
   enabled: true
@@ -153,26 +166,30 @@ snow_fsc:
 snow_swe:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/snow_swe_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/snow_swe_deep.pt
+    tau: 0.6
 
 snowstorm:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/snowstorm_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/snowstorm_deep.pt
+    tau: 0.6
 
 uvai_dust:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/uvai_dust_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/uvai_dust_deep.pt
+    tau: 0.6
 
 volcano_so2:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/volcano_so2_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/volcano_so2_deep.pt
+    tau: 0.6
 
 volcano_thermal:
   enabled: true
@@ -189,14 +206,16 @@ waterlogging_pct:
 wave:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/wave_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/wave_deep.pt
+    tau: 0.6
 
 wildfire:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/wildfire_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/wildfire_deep.pt
+    tau: 0.6
 
 wildfire_smoke:
   enabled: true
@@ -210,4 +229,4 @@ wind_gale:
     mode: [stack]
     stacker: outputs/stackers/wind_gale_stack.joblib
 
-# enabled: 32 / 38
+# enabled: 33 / 38
