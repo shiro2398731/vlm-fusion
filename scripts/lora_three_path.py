@@ -13,6 +13,10 @@ TRAIN = r"C:\vlmdisaster\LLaMA-Factory\data\train_coral_dhw_json.json"
 HOLD = r"C:\vlmdisaster\LLaMA-Factory\data\train_coral_dhw_hold_json_val.json"
 OUT_DIR = r"C:\vlm-fusion\outputs\lora_three_path_coral"
 OUT_LOG = r"C:\vlm-fusion\outputs\lora_three_path_log.json"
+SUFFIX = os.environ.get("SUFFIX", "")
+if SUFFIX:
+    OUT_DIR += "_" + SUFFIX
+    OUT_LOG = OUT_LOG[:-5] + "_" + SUFFIX + ".json"
 K = 4
 PER_CLASS = 80
 EPOCHS = 2
