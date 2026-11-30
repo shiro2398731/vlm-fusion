@@ -15,7 +15,7 @@
   "element": "coastal_sla",
   "status": "ok",
   "severity": "light",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "coral_dhw",
@@ -45,25 +45,31 @@
   "element": "flood_precip_global",
   "status": "ok",
   "severity": "heavy",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "flood_water",
   "status": "ok",
   "severity": "water",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "geomagnetic",
   "status": "ok",
   "severity": "weak_storm",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "gpm_nt",
   "status": "ok",
   "severity": "heavy_rain",
-  "source": "stack"
+  "source": "deep"
+ },
+ {
+  "element": "green_tide",
+  "status": "ok",
+  "severity": "green_tide",
+  "source": "deep"
  },
  {
   "element": "ground_subsidence",
@@ -93,13 +99,13 @@
   "element": "heatwave_lst",
   "status": "ok",
   "severity": "heatwave",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "hurricane_opt",
   "status": "ok",
   "severity": "weak",
-  "source": "stack"
+  "source": "qwen"
  },
  {
   "element": "hurricane_rain",
@@ -111,7 +117,7 @@
   "element": "sanddust",
   "status": "ok",
   "severity": "clear",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "sea_ice_amsr2",
@@ -123,7 +129,7 @@
   "element": "sea_ice_s2_arctic",
   "status": "ok",
   "severity": "open_water",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "snow_fsc",
@@ -135,25 +141,25 @@
   "element": "snow_swe",
   "status": "ok",
   "severity": "moderate",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "snowstorm",
   "status": "ok",
   "severity": "moderate",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "uvai_dust",
   "status": "ok",
   "severity": "heavy",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "volcano_so2",
   "status": "ok",
-  "severity": "moderate",
-  "source": "stack"
+  "severity": "heavy",
+  "source": "qwen"
  },
  {
   "element": "volcano_thermal",
@@ -171,13 +177,13 @@
   "element": "wave",
   "status": "ok",
   "severity": "red",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "wildfire",
   "status": "ok",
   "severity": "active_fire",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "wildfire_smoke",
