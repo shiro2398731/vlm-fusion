@@ -61,6 +61,13 @@ class ElementPipeline:
         return cls(cfg)
 
     def __init__(self, cfg: Dict[str, Any]) -> None:
+        cfg = dict(cfg)
+        if cfg.get("enabled") is False:
+            cfg = {"element": cfg.get("element"),
+                   "numeric": {"extractor": "none"},
+                   "visual": {"extractor": "none"},
+                   "semantic": {"extractor": "none"},
+                   "fusion": {"mode": ["text", "image"]}}
         self.cfg = cfg
         self.element = cfg.get("element")
         num = cfg.get("numeric") or {}

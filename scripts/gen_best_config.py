@@ -22,6 +22,9 @@ STACK_ELS = {"coral_dhw", "bloom_chla", "sea_ice_amsr2", "wildfire", "uvai_dust"
 STACK_DIR = r"C:\vlm-fusion\outputs\stackers"
 DOCS = r"C:\vlm-fusion\docs"
 
+# 外部日期复核明显回退：禁用 stack（enso/iod/marine 的 hold 日期上 stack 全错）
+FORCE_NO_STACK = {"enso", "iod", "marine_heatwave"}
+
 for f in glob.glob(os.path.join(DOCS, "stacking_*.json")):
     try:
         j = json.load(open(f, encoding="utf-8"))
@@ -63,13 +66,15 @@ for el in sorted(base):
     enabled = bool(best and best["json"]["sev_ok"] > b["sev_ok"])
     if el in ("snow_fsc", "flood_precip_global"):
         enabled = False   # 外部/原始链路复核：融合会拉低
+    if el in FORCE_NO_STACK:
+        enabled = False   # 外部日期 stack 严重回退，保持 baseline
     src = best["src"] if best else "semantic"
     # 外部日期/原始链路证据优先：wind_gale 的 DINOv2 在外部 storm 上高置信误判，
     # CLIP 探针 4/4，改为 semanitic。
     if el in ("wind_gale", "wave", "hurricane_opt"):
         src = "semantic"   # 原始链路外部复核：DINOv2 高置信误判，改回 CLIP
     lines.append("%s:" % el)
-    if el in STACK_ELS:
+    if el in STACK_ELS and el not in FORCE_NO_STACK:
         n_enabled += 1
         lines.append("  enabled: true")
         lines.append("  fusion:")

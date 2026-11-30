@@ -733,3 +733,18 @@ gpm_nt 65.5→100、snowstorm 62.5→95.5、coastal_nt 89.5→99.9、wildfire_sm
 
 14 个启用元素：**12 升、2 平、0 降**（与旧决策配置持平，无回退）。
 wildfire 0/4→4/4、wind_gale 3/6→6/6、hurricane_rain 2/8→7/8 等。
+
+## 第五十次：日期干净元素外部复核（修脚本后）
+
+| 元素 | baseline | 配置 | 变化 |
+|---|--:|--:|--:|
+| flare | 0/6 | **5/6** | +5 |
+| groundwater_overuse | 3/6 | **6/6** | +3（规则） |
+| earthquake_def | 4/6 | **6/6** | +2 |
+| wave | 2/8 | **4/8** | +2 |
+| enso | 6/6 | 6/6 | 0（关闭 stack，走 baseline） |
+| iod | 5/6 | 5/6 | 0 |
+| marine_heatwave | 4/4 | 4/4 | 0 |
+
+合计：**4 升 3 平 0 降**。
+外部复核脚本首次跑出的 0/6 是脚本没拆 prediction 包（误报），已修复并重跑。
