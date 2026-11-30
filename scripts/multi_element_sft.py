@@ -1,0 +1,173 @@
+# -*- coding: utf-8 -*-
+"""多元素联合训练：元素标签 + 图 + 深度融合分数 → 单个 LoRA。"""
+import gc, json, os, sys, traceback
+sys.path.insert(0, r"C:\vlm-fusion")
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+import numpy as np
+import torch
+
+MODEL = os.environ.get(
+    "VLM_MODEL",
+    r"C:\vlmdisaster\models\Qwen3-VL-4B\models\Qwen--Qwen3-VL-4B-Instruct\snapshots\master")
+VAL_DIR = r"C:\vlmdisaster\LLaMA-Factory\data"
+PROBES = r"C:\vlm-fusion\outputs\probes"
+NET_DIR = r"C:\vlm-fusion\outputs\fusion_nets"
+OUT_DIR = r"C:\vlm-fusion\outputs\lora_multi_element"
+OUT_LOG = r"C:\vlm-fusion\outputs\lora_multi_element_log.json"
+
+ELEMENTS = {
+    "coral_dhw": 80,
+    "sea_ice_amsr2": 40,
+    "uvai_dust": 40,
+    "haze": 60,
+    "wind_gale": 40,
+}
+EPOCHS = 1
+LR = 2e-4
+
+try:
+    from features.base import FeatureBundle
+    from features.extractors import (ClipProbeExtractor, ResNetProbeExtractor,
+                                     DinoProbeExtractor)
+    from fusion.net import DeepFusion
+
+    def rows_of(el, split, cap):
+        p = os.path.join(VAL_DIR, "train_%s_json%s.json" % (el, split))
+        if not os.path.exists(p):
+            return []
+        rows = json.load(open(p, encoding="utf-8"))
+        rows = [r for r in rows
+                if os.path.exists(r.get("image") or (r.get("images") or [""])[0])]
+        seen = {}
+        keep = []
+        for r in rows:
+            lab = r.get("label")
+            if seen.get(lab, 0) >= cap:
+                continue
+            seen[lab] = seen.get(lab, 0) + 1
+            keep.append(r)
+        return keep
+
+    train_items = []
+    eval_sets = {}
+    for el, cap in ELEMENTS.items():
+        net_path = os.path.join(NET_DIR, el + "_deep.pt")
+        ck = torch.load(net_path, map_location="cpu")
+        labels = [str(x) for x in ck["labels"]]
+        net = DeepFusion(ck["dims"], len(labels))
+        net.load_state_dict(ck["state"]); net.eval()
+        encs = {
+            "clip": ClipProbeExtractor(probe_path=os.path.join(PROBES, el + "_clip_probe.joblib")),
+            "resnet": ResNetProbeExtractor(probe_path=os.path.join(PROBES, el + "_resnet_probe.joblib")),
+            "dino": DinoProbeExtractor(probe_path=os.path.join(PROBES, el + "_dinov2_probe.joblib")),
+        }
+        for e in encs.values():
+            e.load()
+
+        def fusion_text(img):
+            xs = []
+            for name, ex in encs.items():
+                b = ex.extract(FeatureBundle(element=el, image_path=img))
+                v = b.semantic_vector if name == "clip" else b.visual_vector
+                xs.append(torch.tensor(np.asarray(v, dtype=np.float32)).reshape(1, -1))
+            with torch.no_grad():
+                probs = net.predict_proba(xs)[0].tolist()
+            pairs = sorted(zip(labels, probs), key=lambda p: -p[1])
+            return "Fusion scores: " + ", ".join("%s=%.3f" % p for p in pairs)
+
+        tr = rows_of(el, "", cap)
+        for r in tr:
+            r["_el"] = el
+            r["_ft"] = fusion_text(r.get("image") or r["images"][0])
+        train_items += tr
+        ev = rows_of(el, "_val", 2)
+        for r in ev:
+            r["_el"] = el
+            r["_ft"] = fusion_text(r.get("image") or r["images"][0])
+        eval_sets[el] = ev
+        print("%-16s train %d eval %d" % (el, len(tr), len(ev)), flush=True)
+        del encs, net, ck
+        gc.collect(); torch.cuda.empty_cache()
+
+    import random
+    random.shuffle(train_items)
+    print("total train", len(train_items), flush=True)
+
+    from transformers import AutoProcessor, BitsAndBytesConfig, Qwen3VLForConditionalGeneration
+    from peft import LoraConfig, get_peft_model
+    from PIL import Image
+
+    qc = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16,
+                            bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True)
+    base = Qwen3VLForConditionalGeneration.from_pretrained(
+        MODEL, quantization_config=qc, torch_dtype=torch.bfloat16, device_map={"": 0})
+    proc = AutoProcessor.from_pretrained(MODEL)
+    tok = proc.tokenizer
+    model = get_peft_model(base, LoraConfig(r=8, lora_alpha=16, lora_dropout=0.05,
+                                            target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+                                            bias="none", task_type="CAUSAL_LM"))
+    model.print_trainable_parameters()
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=LR)
+
+    def build(img, text):
+        tmpl = proc.apply_chat_template(
+            [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": text}]}],
+            tokenize=False, add_generation_prompt=True)
+        p = proc(text=[tmpl], images=[Image.open(img).convert("RGB")], return_tensors="pt")
+        return {k: (v.to(0) if hasattr(v, "to") else v) for k, v in p.items()}, tmpl
+
+    log = []
+    step = 0
+    for ep in range(EPOCHS):
+        for r in train_items:
+            img = r.get("image") or r["images"][0]
+            prompt = "[element: %s] " % r["_el"] + \
+                     r["conversations"][0]["value"].replace("<image>", "").strip()
+            answer = r["conversations"][1]["value"]
+            p0, tmpl = build(img, prompt + "\n" + r["_ft"] + "\n" + answer)
+            labels = torch.full((1, p0["input_ids"].shape[1]), -100, dtype=torch.long, device=0)
+            pt, _ = build(img, prompt + "\n" + r["_ft"])
+            ml = pt["input_ids"].shape[1]
+            labels[0, ml:] = p0["input_ids"][0, ml:]
+            p0["labels"] = labels
+            out = model(**p0)
+            out.loss.backward(); opt.step(); opt.zero_grad()
+            if step % 100 == 0:
+                log.append({"step": step, "element": r["_el"], "loss": float(out.loss)})
+                print("step %d %-16s loss %.3f" % (step, r["_el"], float(out.loss)), flush=True)
+            step += 1
+    model.save_pretrained(OUT_DIR)
+
+    def evaluate(el, use_fusion):
+        ok = 0
+        for r in eval_sets[el]:
+            img = r.get("image") or r["images"][0]
+            prompt = "[element: %s] " % el + \
+                     r["conversations"][0]["value"].replace("<image>", "").strip()
+            text = prompt + ("\n" + r["_ft"] if use_fusion else "")
+            p, _ = build(img, text)
+            with torch.no_grad():
+                gen = model.generate(**p, max_new_tokens=260, do_sample=False,
+                                     eos_token_id=tok.eos_token_id, pad_token_id=tok.pad_token_id)
+            txt = tok.decode(gen[0], skip_special_tokens=True)
+            try:
+                pred = json.loads(txt[txt.find("{"):txt.rfind("}") + 1]).get("severity")
+            except Exception:
+                pred = None
+            ok += pred == r.get("label")
+        return ok
+
+    res = {}
+    for el in ELEMENTS:
+        on = evaluate(el, True)
+        off = evaluate(el, False)
+        res[el] = {"n": len(eval_sets[el]), "fusion_on": on, "fusion_off": off}
+        print("%-16s fusion_on %d/%d  fusion_off %d/%d" % (
+            el, on, len(eval_sets[el]), off, len(eval_sets[el])), flush=True)
+    json.dump({"train_n": len(train_items), "steps": step, "log": log, "eval": res},
+              open(OUT_LOG, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("saved", OUT_DIR)
+except Exception as e:
+    print("MULTI FAILED:", type(e).__name__, str(e)[:300])
+    traceback.print_exc(limit=2)
+print("free GB end: %.2f" % (torch.cuda.mem_get_info()[0] / 1e9))
