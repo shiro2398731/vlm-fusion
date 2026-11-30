@@ -1,0 +1,44 @@
+{
+ "enso": {
+  "file": "train_enso_hold_json_val.json",
+  "n": 6,
+  "baseline": 6,
+  "config": 6
+ },
+ "iod": {
+  "file": "train_iod_hold_json_val.json",
+  "n": 6,
+  "baseline": 5,
+  "config": 5
+ },
+ "marine_heatwave": {
+  "file": "train_marine_heatwave_hold_json_val.json",
+  "n": 4,
+  "baseline": 4,
+  "config": 4
+ },
+ "flare": {
+  "file": "train_flare_hold_json_val.json",
+  "n": 6,
+  "baseline": 0,
+  "config": 5
+ },
+ "earthquake_def": {
+  "file": "train_earthquake_def_json_val.json",
+  "n": 6,
+  "baseline": 4,
+  "config": 6
+ },
+ "wave": {
+  "file": "train_wave_json_val.json",
+  "n": 8,
+  "baseline": 2,
+  "config": 4
+ },
+ "groundwater_overuse": {
+  "file": "train_groundwater_overuse_json_val.json",
+  "n": 6,
+  "baseline": 3,
+  "config": 6
+ }
+}
