@@ -14,6 +14,7 @@ PROBES = r"C:\vlm-fusion\outputs\probes"
 NET_DIR = r"C:\vlm-fusion\outputs\fusion_nets"
 OUT_DIR = r"C:\vlm-fusion\outputs\lora_multi_element"
 OUT_LOG = r"C:\vlm-fusion\outputs\lora_multi_element_log.json"
+CACHE = r"C:\vlm-fusion\outputs\fusion_text_cache.json"
 
 ELEMENTS = {
     "coral_dhw": 80,
@@ -56,6 +57,7 @@ try:
 
     train_items = []
     eval_sets = {}
+    cache = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
     for el, cap in ELEMENTS.items():
         net_path = os.path.join(NET_DIR, el + "_deep.pt")
         ck = torch.load(net_path, map_location="cpu")
@@ -84,13 +86,22 @@ try:
         tr = rows_of(el, "", cap)
         for r in tr:
             r["_el"] = el
-            r["_ft"] = fusion_text(r.get("image") or r["images"][0])
+            _img = r.get("image") or r["images"][0]
+            _k = "%s|%s" % (el, _img)
+            if _k not in cache:
+                cache[_k] = fusion_text(_img)
+            r["_ft"] = cache[_k]
         train_items += tr
         ev = rows_of(el, "_val", 2)
         for r in ev:
             r["_el"] = el
-            r["_ft"] = fusion_text(r.get("image") or r["images"][0])
+            _img = r.get("image") or r["images"][0]
+            _k = "%s|%s" % (el, _img)
+            if _k not in cache:
+                cache[_k] = fusion_text(_img)
+            r["_ft"] = cache[_k]
         eval_sets[el] = ev
+        json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False)
         print("%-16s train %d eval %d" % (el, len(tr), len(ev)), flush=True)
         del encs, net, ck
         gc.collect(); torch.cuda.empty_cache()
@@ -131,17 +142,17 @@ try:
                      r["conversations"][0]["value"].replace("<image>", "").strip()
             answer = r["conversations"][1]["value"]
             p0, tmpl = build(img, prompt + "\n" + r["_ft"] + "\n" + answer)
+            ans_ids = tok(answer, add_special_tokens=False).input_ids
             labels = torch.full((1, p0["input_ids"].shape[1]), -100, dtype=torch.long, device=0)
-            pt, _ = build(img, prompt + "\n" + r["_ft"])
-            ml = pt["input_ids"].shape[1]
-            labels[0, ml:] = p0["input_ids"][0, ml:]
+            if ans_ids:
+                labels[0, -len(ans_ids):] = p0["input_ids"][0, -len(ans_ids):]
             p0["labels"] = labels
             out = model(**p0)
             out.loss.backward(); opt.step(); opt.zero_grad()
-            if step % 100 == 0:
+            if step % 25 == 0:
                 log.append({"step": step, "element": r["_el"], "loss": float(out.loss)})
                 print("step %d %-16s loss %.3f" % (step, r["_el"], float(out.loss)), flush=True)
-            if step and step % 250 == 0:
+            if step and step % 200 == 0:
                 model.save_pretrained(OUT_DIR + "_ckpt")
                 json.dump({"step": step, "log": log},
                           open(OUT_LOG + ".partial", "w", encoding="utf-8"),
