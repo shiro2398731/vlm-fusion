@@ -22,6 +22,12 @@ ELEMENTS = {
     "haze": 60,
     "wind_gale": 40,
 }
+CAP = int(os.environ.get("CAP", "20"))
+if os.environ.get("ALL_ELEMENTS", "0") == "1":
+    import yaml
+    _cfg = yaml.safe_load(open(r"C:\vlm-fusion\configs\fusion_best.yaml", encoding="utf-8"))
+    ELEMENTS = {el: CAP for el in _cfg
+                if os.path.exists(os.path.join(NET_DIR, el + "_deep.pt"))}
 EPOCHS = 1
 LR = 2e-4
 
@@ -135,6 +141,11 @@ try:
             if step % 100 == 0:
                 log.append({"step": step, "element": r["_el"], "loss": float(out.loss)})
                 print("step %d %-16s loss %.3f" % (step, r["_el"], float(out.loss)), flush=True)
+            if step and step % 250 == 0:
+                model.save_pretrained(OUT_DIR + "_ckpt")
+                json.dump({"step": step, "log": log},
+                          open(OUT_LOG + ".partial", "w", encoding="utf-8"),
+                          ensure_ascii=False, indent=1)
             step += 1
     model.save_pretrained(OUT_DIR)
 
