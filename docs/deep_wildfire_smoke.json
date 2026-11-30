@@ -1,0 +1,17 @@
+{
+ "element": "wildfire_smoke",
+ "train_n": 719,
+ "val_n": 82,
+ "dims": [
+  512,
+  2048,
+  384
+ ],
+ "val_acc": 95.12,
+ "val_ok": 78,
+ "gate": [
+  0.333,
+  0.333,
+  0.333
+ ]
+}

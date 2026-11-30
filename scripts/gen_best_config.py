@@ -20,7 +20,28 @@ FORCE_RULES = {
 STACK_ELS = {"coral_dhw", "bloom_chla", "sea_ice_amsr2", "wildfire", "uvai_dust",
              "wave", "haze", "wind_gale", "flood_water"}
 STACK_DIR = r"C:\vlm-fusion\outputs\stackers"
+NET_DIR = r"C:\vlm-fusion\outputs\fusion_nets"
 DOCS = r"C:\vlm-fusion\docs"
+
+# 深度融合网络元素：按 deep val 与 stack val 择优
+STACK_ACC = {}
+for f in glob.glob(os.path.join(DOCS, "stacking_*.json")):
+    try:
+        j = json.load(open(f, encoding="utf-8"))
+    except Exception:
+        continue
+    if j.get("element") and j.get("stacking_acc") is not None:
+        STACK_ACC[j["element"]] = float(j["stacking_acc"])
+DEEP_ACC = {}
+for f in glob.glob(os.path.join(DOCS, "deep_*.json")):
+    try:
+        j = json.load(open(f, encoding="utf-8"))
+    except Exception:
+        continue
+    el = j.get("element")
+    acc = j.get("val_acc")
+    if el and acc is not None and os.path.exists(os.path.join(NET_DIR, el + "_deep.pt")):
+        DEEP_ACC[el] = float(acc)
 
 # 外部日期复核明显回退：禁用 stack（enso/iod/marine 的 hold 日期上 stack 全错）
 FORCE_NO_STACK = {"enso", "iod", "marine_heatwave"}
@@ -56,6 +77,16 @@ for f in glob.glob(os.path.join(D, "*_decision_*.json")):
     if cur is None or j["sev_ok"] > cur["json"]["sev_ok"]:
         dec[el] = {"src": src, "json": j}
 
+DEEP_ELS = set()
+for el, acc in DEEP_ACC.items():
+    b = base.get(el) or {}
+    n = b.get("n") or 0
+    if not n:
+        continue
+    bl = 100.0 * b.get("sev_ok", 0) / n
+    if acc > bl + 0.05 and acc >= STACK_ACC.get(el, -1) - 0.05:
+        DEEP_ELS.add(el)
+
 lines = ["# 逐元素最优探针配置（由实测自动生成）",
          "# 默认 tau 0.6；enabled=false 表示保持 baseline",
          ""]
@@ -74,6 +105,15 @@ for el in sorted(base):
     if el in ("wind_gale", "wave", "hurricane_opt"):
         src = "semantic"   # 原始链路外部复核：DINOv2 高置信误判，改回 CLIP
     lines.append("%s:" % el)
+    if el in DEEP_ELS and el not in FORCE_NO_STACK:
+        n_enabled += 1
+        lines.append("  enabled: true")
+        lines.append("  fusion:")
+        lines.append("    mode: [deep]")
+        lines.append("    net: outputs/fusion_nets/%s_deep.pt" % el)
+        lines.append("    tau: 0.6")
+        lines.append("")
+        continue
     if el in STACK_ELS and el not in FORCE_NO_STACK:
         n_enabled += 1
         lines.append("  enabled: true")

@@ -1,0 +1,17 @@
+{
+ "element": "groundwater_grace",
+ "train_n": 679,
+ "val_n": 160,
+ "dims": [
+  512,
+  2048,
+  384
+ ],
+ "val_acc": 100.0,
+ "val_ok": 160,
+ "gate": [
+  0.333,
+  0.333,
+  0.333
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "element": "drought_ndvi_clim",
+ "train_n": 600,
+ "val_n": 120,
+ "dims": [
+  512,
+  2048,
+  384
+ ],
+ "val_acc": 99.17,
+ "val_ok": 119,
+ "gate": [
+  0.333,
+  0.333,
+  0.333
+ ]
+}

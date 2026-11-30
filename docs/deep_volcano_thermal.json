@@ -1,0 +1,17 @@
+{
+ "element": "volcano_thermal",
+ "train_n": 555,
+ "val_n": 75,
+ "dims": [
+  512,
+  2048,
+  384
+ ],
+ "val_acc": 96.0,
+ "val_ok": 72,
+ "gate": [
+  0.333,
+  0.333,
+  0.333
+ ]
+}

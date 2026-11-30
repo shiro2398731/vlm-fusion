@@ -1,0 +1,17 @@
+{
+ "element": "flood_precip_global",
+ "train_n": 215,
+ "val_n": 64,
+ "dims": [
+  512,
+  2048,
+  384
+ ],
+ "val_acc": 95.31,
+ "val_ok": 61,
+ "gate": [
+  0.333,
+  0.333,
+  0.333
+ ]
+}

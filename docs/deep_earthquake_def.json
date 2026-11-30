@@ -1,0 +1,17 @@
+{
+ "element": "earthquake_def",
+ "train_n": 378,
+ "val_n": 108,
+ "dims": [
+  512,
+  2048,
+  384
+ ],
+ "val_acc": 91.67,
+ "val_ok": 99,
+ "gate": [
+  0.333,
+  0.333,
+  0.333
+ ]
+}

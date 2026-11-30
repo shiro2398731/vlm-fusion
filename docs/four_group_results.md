@@ -748,3 +748,15 @@ wildfire 0/4→4/4、wind_gale 3/6→6/6、hurricane_rain 2/8→7/8 等。
 
 合计：**4 升 3 平 0 降**。
 外部复核脚本首次跑出的 0/6 是脚本没拆 prediction 包（误报），已修复并重跑。
+
+## 第五十一次：深度融合层（三路深度网络 → 融合 → LLM）
+
+结构落地：
+- `fusion/net.py`：CLIP/ResNet/DINOv2 三路嵌入 → 各自投影 → 门控加权 → MLP 分类头
+- `scripts/train_fusion_net.py <el>`：逐元素训练 30 epoch，保存 `outputs/fusion_nets/<el>_deep.pt`
+- pipeline 新增 `fusion.mode: [deep]`：深度融合分数以文本+图像交给 Qwen，tau≥0.6 时覆盖并标 `deep`
+- 36 个可训练元素全部训完（另 2 个走 InSAR 规则）
+
+配置按 deep/stack 验证准确率择优：**33/38**
+- 16 个 deep、14 个 stack、2 个规则、1 个其他
+- 对比表：[deep_results.md](deep_results.md)
