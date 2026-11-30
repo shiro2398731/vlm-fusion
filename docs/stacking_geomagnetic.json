@@ -1,0 +1,15 @@
+{
+ "element": "geomagnetic",
+ "train_n": 261,
+ "val_n": 35,
+ "stacking_acc": 91.43,
+ "stacking_ok": 32,
+ "baseline_sev": 74.3,
+ "decision": {
+  "element": "geomagnetic",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 7,
+  "sev_ok": 4
+ }
+}

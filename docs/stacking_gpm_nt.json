@@ -1,0 +1,15 @@
+{
+ "element": "gpm_nt",
+ "train_n": 1769,
+ "val_n": 241,
+ "stacking_acc": 100.0,
+ "stacking_ok": 241,
+ "baseline_sev": 65.5,
+ "decision": {
+  "element": "gpm_nt",
+  "tau": 0.7,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 6
+ }
+}

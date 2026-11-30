@@ -1,0 +1,15 @@
+{
+ "element": "flare",
+ "train_n": 1920,
+ "val_n": 251,
+ "stacking_acc": 87.65,
+ "stacking_ok": 220,
+ "baseline_sev": 97.0,
+ "decision": {
+  "element": "flare",
+  "tau": 0.7,
+  "source": "semantic",
+  "n": 8,
+  "sev_ok": 4
+ }
+}

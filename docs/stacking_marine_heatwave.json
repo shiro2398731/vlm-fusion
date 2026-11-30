@@ -1,0 +1,15 @@
+{
+ "element": "marine_heatwave",
+ "train_n": 1608,
+ "val_n": 219,
+ "stacking_acc": 99.54,
+ "stacking_ok": 218,
+ "baseline_sev": 100.0,
+ "decision": {
+  "element": "marine_heatwave",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 4,
+  "sev_ok": 4
+ }
+}

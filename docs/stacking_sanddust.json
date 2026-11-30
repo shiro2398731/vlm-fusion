@@ -1,0 +1,15 @@
+{
+ "element": "sanddust",
+ "train_n": 444,
+ "val_n": 60,
+ "stacking_acc": 91.67,
+ "stacking_ok": 55,
+ "baseline_sev": 60.0,
+ "decision": {
+  "element": "sanddust",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 5
+ }
+}

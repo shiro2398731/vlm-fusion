@@ -1,0 +1,15 @@
+{
+ "element": "waterlogging_pct",
+ "train_n": 604,
+ "val_n": 80,
+ "stacking_acc": 81.25,
+ "stacking_ok": 65,
+ "baseline_sev": 70.0,
+ "decision": {
+  "element": "waterlogging_pct",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 4
+ }
+}

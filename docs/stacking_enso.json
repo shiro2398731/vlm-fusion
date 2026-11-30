@@ -1,0 +1,15 @@
+{
+ "element": "enso",
+ "train_n": 1608,
+ "val_n": 219,
+ "stacking_acc": 98.17,
+ "stacking_ok": 215,
+ "baseline_sev": 100.0,
+ "decision": {
+  "element": "enso",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 6,
+  "sev_ok": 6
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "element": "volcano_thermal",
+ "train_n": 555,
+ "val_n": 75,
+ "stacking_acc": 97.33,
+ "stacking_ok": 73,
+ "baseline_sev": 93.3,
+ "decision": {
+  "element": "volcano_thermal",
+  "tau": 0.6,
+  "source": "semantic",
+  "n": 4,
+  "sev_ok": 4
+ }
+}

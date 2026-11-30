@@ -16,8 +16,26 @@ FORCE_RULES = {
 }
 
 # 特征层堆叠元素：三路探针分数 → 逻辑回归
-STACK_ELS = ["coral_dhw", "bloom_chla", "sea_ice_amsr2", "wildfire", "uvai_dust",
-             "wave", "haze", "wind_gale", "flood_water"]
+# 手动基线集合；生成时会再自动补充“stacking val > baseline”的元素
+STACK_ELS = {"coral_dhw", "bloom_chla", "sea_ice_amsr2", "wildfire", "uvai_dust",
+             "wave", "haze", "wind_gale", "flood_water"}
+STACK_DIR = r"C:\vlm-fusion\outputs\stackers"
+DOCS = r"C:\vlm-fusion\docs"
+
+for f in glob.glob(os.path.join(DOCS, "stacking_*.json")):
+    try:
+        j = json.load(open(f, encoding="utf-8"))
+    except Exception:
+        continue
+    el = j.get("element")
+    acc = j.get("stacking_acc")
+    bl = j.get("baseline_sev")
+    if not el or acc is None or bl is None:
+        continue
+    if not os.path.exists(os.path.join(STACK_DIR, el + "_stack.joblib")):
+        continue
+    if float(acc) > float(bl) + 0.05:
+        STACK_ELS.add(el)
 
 base = {}
 for f in glob.glob(os.path.join(D, "*_baseline.json")):
