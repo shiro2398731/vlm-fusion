@@ -760,3 +760,13 @@ wildfire 0/4→4/4、wind_gale 3/6→6/6、hurricane_rain 2/8→7/8 等。
 配置按 deep/stack 验证准确率择优：**33/38**
 - 16 个 deep、14 个 stack、2 个规则、1 个其他
 - 对比表：[deep_results.md](deep_results.md)
+
+## 第五十二次：deep 配置部署口径（33 元素）
+
+| 口径 | 结果 |
+|---|--:|
+| baseline | 112/204 |
+| 最终配置（16 deep + 14 stack + 2 规则 + 1） | **169/204** |
+
+- 配置回归 33/33
+- 深度融合层 36 元素全部训练完成

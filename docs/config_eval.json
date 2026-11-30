@@ -30,7 +30,7 @@
   },
   "flood_precip_global": {
    "n": 8,
-   "ok": 7
+   "ok": 8
   },
   "flood_water": {
    "n": 4,
@@ -38,11 +38,15 @@
   },
   "geomagnetic": {
    "n": 7,
-   "ok": 5
+   "ok": 6
   },
   "gpm_nt": {
    "n": 6,
    "ok": 6
+  },
+  "green_tide": {
+   "n": 6,
+   "ok": 2
   },
   "ground_subsidence": {
    "n": 4,
@@ -74,7 +78,7 @@
   },
   "sanddust": {
    "n": 6,
-   "ok": 5
+   "ok": 6
   },
   "sea_ice_amsr2": {
    "n": 8,
@@ -129,6 +133,6 @@
    "ok": 4
   }
  },
- "total_ok": 164,
- "total_n": 198
+ "total_ok": 169,
+ "total_n": 204
 }
