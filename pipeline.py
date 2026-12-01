@@ -91,6 +91,10 @@ class ElementPipeline:
             class _DeepFusionMode:
                 mode = "deep"
             self.fusion = _DeepFusionMode()
+        elif "joint" in modes:
+            class _JointMode:
+                mode = "joint"
+            self.fusion = _JointMode()
         else:
             self.fusion = FL.build(modes, **dict(cfg.get("fusion") or {}))
         # 判读 LLM：local（本机 serve）| api（OpenAI 兼容视觉接口）
@@ -158,6 +162,9 @@ class ElementPipeline:
         if getattr(self.fusion, "mode", "") == "deep":
             return self._run_deep(api, element, image_path, bundle)
 
+        if getattr(self.fusion, "mode", "") == "joint":
+            return self._run_joint(api, element, image_path, bundle)
+
         if getattr(self.fusion, "mode", "") == "decision":
             pred = self._predict(api, element, image_path, "")
             base = dict(pred.get("prediction") or pred)
@@ -194,9 +201,8 @@ class ElementPipeline:
                 inner["rule_value"] = rule_value
         return {"fusion": fused.text, "meta": bundle.meta, "prediction": pred}
 
-    def _run_deep(self, api, element, image_path, bundle):
-        """深度融合网络：三路嵌入 → DeepFusion → 分数给 Qwen 协同判读。"""
-        import joblib  # noqa: F401
+    def _deep_scores(self, element, image_path):
+        """三路嵌入 → DeepFusion 概率（给 deep / joint 模式共用）。"""
         import numpy as np
         import torch
         from fusion.net import DeepFusion
@@ -237,6 +243,12 @@ class ElementPipeline:
         pairs = sorted(zip(labels, probs), key=lambda p: -p[1])
         top, conf = pairs[0]
         extra = "Deep fusion scores: " + ", ".join("%s=%.3f" % p for p in pairs)
+        return pairs, top, conf, extra
+
+    def _run_deep(self, api, element, image_path, bundle):
+        """深度融合网络：三路嵌入 → DeepFusion → 分数给 Qwen 协同判读。"""
+        pairs, top, conf, extra = self._deep_scores(element, image_path)
+        fc = dict(self.cfg.get("fusion") or {})
         pred = self._predict(api, element, image_path, extra)
         base = dict(pred.get("prediction") or pred)
         base["deep_conf"] = round(float(conf), 3)
@@ -247,6 +259,28 @@ class ElementPipeline:
             base["severity_source"] = "deep"
         else:
             base["severity_source"] = "qwen"
+        return {"fusion": extra, "meta": bundle.meta, "prediction": base}
+
+    def _predict_joint_local(self, api, element, image, extra_text):
+        import requests
+        with open(image, "rb") as f:
+            r = requests.post(api.rstrip("/") + "/api/predict",
+                              files={"file": f},
+                              data={"element": element, "extra_text": extra_text,
+                                    "adapter": "joint"},
+                              timeout=600)
+        return r.json()
+
+    def _run_joint(self, api, element, image_path, bundle):
+        """联合 LoRA：融合分数 + 元素标签 → 单个多元素 adapter 判读。"""
+        pairs, top, conf, extra = self._deep_scores(element, image_path)
+        pred = self._predict_joint_local(api, element, image_path, extra)
+        base = dict(pred.get("prediction") or pred)
+        base["deep_conf"] = round(float(conf), 3)
+        base["severity_source"] = "joint"
+        if not base.get("severity"):
+            base["severity"] = top
+            base["severity_source"] = "joint_fallback"
         return {"fusion": extra, "meta": bundle.meta, "prediction": base}
 
     def _run_stack(self, api, element, image_path, bundle):

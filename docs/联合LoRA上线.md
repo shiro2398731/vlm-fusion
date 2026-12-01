@@ -1,0 +1,28 @@
+# 联合 LoRA 上线说明（joint 模式）
+
+## 机制
+
+- serve.py 新增 `joint` adapter：加载 `outputs/lora_multi_element`（一个 adapter 覆盖多元素）
+- `/api/predict` 增加表单字段 `adapter=joint`：元素标签进 prompt（`[element: X] 原prompt`），
+  融合分数以训练时相同格式追加（`\nFusion scores: ...`），不额外加说明段
+- pipeline 新增 `fusion.mode: [joint]`：先算深度融合分数，再调用 joint 推理，来源标 `joint`
+- 配置示例：`configs/fusion_joint.yaml`（coral/uvai/snowstorm/gpm_nt/wildfire_smoke）
+
+## 验证（joint 在线推理 vs 离线评估）
+
+| 元素 | 在线 joint | 离线评估 |
+|---|--:|--:|
+| coral_dhw | 6/6 | 6/6 |
+| snowstorm | 7/8 | 7/8 |
+| gpm_nt | 6/6 | 6/6 |
+| wildfire_smoke | 7/8 | 7/8 |
+| uvai_dust | 8/8 | 8/8 |
+
+关键修复：serve 原先生成时加 `repetition_penalty=1.05` 和额外说明段，与训练分布不一致，
+导致 wildfire_smoke 只有 5/8；改为 joint 走 `rep_penalty=1.0` + 纯格式后对齐到 7/8。
+
+## 现状
+
+- `fusion_best.yaml` 仍为 33/38（deep/stack/规则），joint 作为**可选模式**保留
+- joint 优点：一个 adapter 覆盖多元素，便于单模型部署；缺点：个别元素（wildfire）仍失效
+- 启动：`VLM_JOINT` 可改 adapter 路径，默认 `C:\vlm-fusion\outputs\lora_multi_element`

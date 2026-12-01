@@ -1,0 +1,32 @@
+# 联合 LoRA 推理配置（可选方案）
+# fusion.mode: [joint] → 计算深度融合分数 + 元素标签，交给单个多元素 LoRA 判读
+# adapter 由 serve.py 的 joint 模式加载（outputs/lora_multi_element）
+coral_dhw:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/coral_dhw_deep.pt
+
+uvai_dust:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/uvai_dust_deep.pt
+
+snowstorm:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/snowstorm_deep.pt
+
+gpm_nt:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/gpm_nt_deep.pt
+
+wildfire_smoke:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/wildfire_smoke_deep.pt

@@ -47,6 +47,7 @@ APPENDIX = os.environ.get("VLM_APPENDIX",
 CAPABILITY = os.environ.get("VLM_CAPABILITY",
                             os.path.join(_REPO, "elements_capability.json"))
 ARTIFACTS = r"C:\vlmdisaster\处理方案\工程清单_20261125.json"
+JOINT_DIR = os.environ.get("VLM_JOINT", r"C:\vlm-fusion\outputs\lora_multi_element")
 
 SOURCE_ZH = {"OPT": "光学", "TIR": "热红外", "MW": "被动微波", "PRECIP": "雷达降水",
              "ALT": "测高", "GRACE": "重力", "SCAT": "散射计", "SPACE": "空间天气",
@@ -114,7 +115,10 @@ def use_adapter(name):
     base, proc = load_base()
     if _state["current"] == name and _state.get("peft") is not None:
         return _state["peft"], proc
-    lora = os.path.join(OUT_ROOT, "qwen3vl-lora-%s-json" % name)
+    if name == "joint":
+        lora = JOINT_DIR
+    else:
+        lora = os.path.join(OUT_ROOT, "qwen3vl-lora-%s-json" % name)
     peft = _state.get("peft")
     if peft is None:
         peft = PeftModel.from_pretrained(base, lora, adapter_name=name)
@@ -150,17 +154,19 @@ def parse_json(t):
     return None
 
 
-def predict(name, img_path, extra_text=""):
+def _run_predict(model, proc, prompt, img_path, extra_text="", rep_penalty=1.05,
+                 plain_extra=False):
     import torch
     from qwen_vl_utils import process_vision_info
 
-    model, proc = use_adapter(name)
-    prompt = prompt_of(name)
     if extra_text.strip():
-        prompt = prompt + (
-            "\n\nAdditional measurements and features. Use them together with the image; "
-            "they come from physical statistics, a deep-network visual feature map and a "
-            "semantic (image-text) model:\n" + extra_text.strip())
+        if plain_extra:
+            prompt = prompt + "\n" + extra_text.strip()
+        else:
+            prompt = prompt + (
+                "\n\nAdditional measurements and features. Use them together with the image; "
+                "they come from physical statistics, a deep-network visual feature map and a "
+                "semantic (image-text) model:\n" + extra_text.strip())
     msgs = [{"role": "user", "content": [
         {"type": "image", "image": "file://%s" % img_path},
         {"type": "text", "text": prompt}]}]
@@ -168,9 +174,22 @@ def predict(name, img_path, extra_text=""):
     imgs, vids = process_vision_info(msgs)
     inp = proc(text=[text], images=imgs, videos=vids, return_tensors="pt").to(model.device)
     with torch.no_grad():
-        out = model.generate(**inp, max_new_tokens=320, do_sample=False, repetition_penalty=1.05)
+        out = model.generate(**inp, max_new_tokens=320, do_sample=False, repetition_penalty=rep_penalty)
     raw = proc.tokenizer.decode(out[0][inp["input_ids"].shape[1]:], skip_special_tokens=True).strip()
     return parse_json(raw), raw
+
+
+def predict(name, img_path, extra_text=""):
+    model, proc = use_adapter(name)
+    return _run_predict(model, proc, prompt_of(name), img_path, extra_text)
+
+
+def predict_joint(element, img_path, extra_text=""):
+    """联合 LoRA：一个 adapter 覆盖多元素，元素标签进 prompt。"""
+    model, proc = use_adapter("joint")
+    prompt = "[element: %s] " % element + prompt_of(element)
+    return _run_predict(model, proc, prompt, img_path, extra_text, rep_penalty=1.0,
+                        plain_extra=True)
 
 
 @app.get("/api/elements")
@@ -329,6 +348,7 @@ def api_catalog():
 @app.post("/api/predict")
 async def api_predict(element: str = Form(...), lat: str = Form(""), lon: str = Form(""),
                       extra_text: str = Form(""),
+                      adapter: str = Form(""),
                       report_backend: str = Form("template"),
                       file: UploadFile = File(...)):
     if element not in list_elements():
@@ -339,7 +359,10 @@ async def api_predict(element: str = Form(...), lat: str = Form(""), lon: str = 
         f.write(await file.read())
     try:
         with _lock:
-            pred, raw = predict(element, path, extra_text)
+            if adapter == "joint":
+                pred, raw = predict_joint(element, path, extra_text)
+            else:
+                pred, raw = predict(element, path, extra_text)
     except RuntimeError as e:
         msg = str(e)
         if "out of memory" in msg.lower():
