@@ -26,3 +26,16 @@
 - `fusion_best.yaml` 仍为 33/38（deep/stack/规则），joint 作为**可选模式**保留
 - joint 优点：一个 adapter 覆盖多元素，便于单模型部署；缺点：个别元素（wildfire）仍失效
 - 启动：`VLM_JOINT` 可改 adapter 路径，默认 `C:\vlm-fusion\outputs\lora_multi_element`
+
+## joint 与 deep/stack 对比（代表元素）
+
+| 元素 | joint 在线 | deep val | 结论 |
+|---|--:|--:|---|
+| coral_dhw | 6/6 | 96.6% | joint 略优/持平 |
+| uvai_dust | 8/8 | 100% | 持平 |
+| snowstorm | 7/8（87.5%） | 96.5% | deep 更好 |
+| gpm_nt | 6/6 | 100% | 持平 |
+| wildfire_smoke | 7/8（87.5%） | 95.1% | deep 更好 |
+
+结论：joint 是“单 adapter 覆盖多元素”的可选部署方案，质量上不普遍优于 deep/stack；
+`fusion_best.yaml` 维持 33/38，joint 走 `configs/fusion_joint.yaml`。
