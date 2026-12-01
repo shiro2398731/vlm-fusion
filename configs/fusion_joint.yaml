@@ -30,3 +30,10 @@ wildfire_smoke:
   fusion:
     mode: [joint]
     net: outputs/fusion_nets/wildfire_smoke_deep.pt
+
+wildfire:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/wildfire_deep.pt
+    guard_tau: 0.9
