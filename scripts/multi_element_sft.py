@@ -134,7 +134,12 @@ try:
         tmpl = proc.apply_chat_template(
             [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": text}]}],
             tokenize=False, add_generation_prompt=True)
-        p = proc(text=[tmpl], images=[Image.open(img).convert("RGB")], return_tensors="pt")
+        im = Image.open(img).convert("RGB")
+        w, h = im.size
+        m = max(w, h)
+        if m > 1024:
+            im = im.resize((max(1, int(w * 1024 / m)), max(1, int(h * 1024 / m))))
+        p = proc(text=[tmpl], images=[im], return_tensors="pt")
         return {k: (v.to(0) if hasattr(v, "to") else v) for k, v in p.items()}, tmpl
 
     log = []
