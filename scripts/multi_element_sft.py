@@ -29,8 +29,12 @@ if os.environ.get("ALL_ELEMENTS", "0") == "1":
     _cfg = yaml.safe_load(open(r"C:\vlm-fusion\configs\fusion_best.yaml", encoding="utf-8"))
     ELEMENTS = {el: CAP for el in _cfg
                 if os.path.exists(os.path.join(NET_DIR, el + "_deep.pt"))}
-EPOCHS = 1
+EPOCHS = int(os.environ.get("EPOCHS", "1"))
 LR = 2e-4
+SUFFIX = os.environ.get("SUFFIX", "")
+if SUFFIX:
+    OUT_DIR = OUT_DIR + "_" + SUFFIX
+    OUT_LOG = OUT_LOG[:-5] + "_" + SUFFIX + ".json"
 
 try:
     from features.base import FeatureBundle
