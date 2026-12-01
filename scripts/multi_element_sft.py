@@ -137,8 +137,8 @@ try:
         im = Image.open(img).convert("RGB")
         w, h = im.size
         m = max(w, h)
-        if m > 1024:
-            im = im.resize((max(1, int(w * 1024 / m)), max(1, int(h * 1024 / m))))
+        if m > 512:
+            im = im.resize((max(1, int(w * 512 / m)), max(1, int(h * 512 / m))))
         p = proc(text=[tmpl], images=[im], return_tensors="pt")
         return {k: (v.to(0) if hasattr(v, "to") else v) for k, v in p.items()}, tmpl
 
