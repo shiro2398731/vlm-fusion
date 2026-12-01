@@ -4,8 +4,9 @@
 bloom_chla:
   enabled: true
   fusion:
-    mode: [stack]
-    stacker: outputs/stackers/bloom_chla_stack.joblib
+    mode: [deep]
+    net: outputs/fusion_nets/bloom_chla_deep.pt
+    tau: 0.6
 
 coastal_nt:
   enabled: true
