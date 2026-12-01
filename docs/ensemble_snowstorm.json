@@ -1,0 +1,11 @@
+{
+ "element": "snowstorm",
+ "n": 8,
+ "deep_ok": 7,
+ "stack_ok": 7,
+ "ensemble_ok": 7,
+ "best_w_deep": 0.0,
+ "deep_acc": 87.5,
+ "stack_acc": 87.5,
+ "ensemble_acc": 87.5
+}

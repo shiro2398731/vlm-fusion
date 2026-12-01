@@ -1,0 +1,11 @@
+{
+ "element": "drought_ndvi_clim",
+ "n": 4,
+ "deep_ok": 4,
+ "stack_ok": 4,
+ "ensemble_ok": 4,
+ "best_w_deep": 0.0,
+ "deep_acc": 100.0,
+ "stack_acc": 100.0,
+ "ensemble_acc": 100.0
+}

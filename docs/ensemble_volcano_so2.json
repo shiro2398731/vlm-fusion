@@ -1,0 +1,11 @@
+{
+ "element": "volcano_so2",
+ "n": 8,
+ "deep_ok": 5,
+ "stack_ok": 5,
+ "ensemble_ok": 5,
+ "best_w_deep": 0.0,
+ "deep_acc": 62.5,
+ "stack_acc": 62.5,
+ "ensemble_acc": 62.5
+}

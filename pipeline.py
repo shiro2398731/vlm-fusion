@@ -95,6 +95,10 @@ class ElementPipeline:
             class _JointMode:
                 mode = "joint"
             self.fusion = _JointMode()
+        elif "ensemble" in modes:
+            class _EnsembleMode:
+                mode = "ensemble"
+            self.fusion = _EnsembleMode()
         else:
             self.fusion = FL.build(modes, **dict(cfg.get("fusion") or {}))
         # 判读 LLM：local（本机 serve）| api（OpenAI 兼容视觉接口）
@@ -164,6 +168,9 @@ class ElementPipeline:
 
         if getattr(self.fusion, "mode", "") == "joint":
             return self._run_joint(api, element, image_path, bundle)
+
+        if getattr(self.fusion, "mode", "") == "ensemble":
+            return self._run_ensemble(api, element, image_path, bundle)
 
         if getattr(self.fusion, "mode", "") == "decision":
             pred = self._predict(api, element, image_path, "")
@@ -283,8 +290,7 @@ class ElementPipeline:
             base["severity_source"] = "joint_fallback"
         return {"fusion": extra, "meta": bundle.meta, "prediction": base}
 
-    def _run_stack(self, api, element, image_path, bundle):
-        """特征层堆叠：三路探针分数 → 逻辑回归，置信度够则覆盖 Qwen。"""
+    def _stack_scores(self, element, image_path):
         import joblib
         from features.base import FeatureBundle
         from features.extractors import (ClipProbeExtractor, DinoProbeExtractor,
@@ -315,9 +321,16 @@ class ElementPipeline:
             sc = b.semantic_scores if name == "clip" else b.visual_scores
             vec.extend([float((sc or {}).get(str(l), 0.0)) for l in ex.labels_probe])
         proba = model.predict_proba([vec])[0]
-        idx = int(proba.argmax())
-        top = labels[idx]
-        conf = float(proba[idx])
+        extra = "Stack scores: " + ", ".join(
+            "%s=%.3f" % (l, p) for l, p in zip(labels, proba))
+        return labels, proba.tolist(), extra
+
+    def _run_stack(self, api, element, image_path, bundle):
+        """特征层堆叠：三路探针分数 → 逻辑回归，置信度够则覆盖 Qwen。"""
+        fc = dict(self.cfg.get("fusion") or {})
+        labels, probs, extra = self._stack_scores(element, image_path)
+        idx = int(max(range(len(probs)), key=lambda i: probs[i]))
+        top, conf = labels[idx], float(probs[idx])
         pred = self._predict(api, element, image_path, "")
         base = dict(pred.get("prediction") or pred)
         tau = float(fc.get("tau", 0.0))
@@ -328,7 +341,33 @@ class ElementPipeline:
             base["severity_source"] = "stack"
         else:
             base["severity_source"] = "qwen"
-        return {"fusion": "", "meta": bundle.meta, "prediction": base}
+        return {"fusion": extra, "meta": bundle.meta, "prediction": base}
+
+    def _run_ensemble(self, api, element, image_path, bundle):
+        """deep + stack 概率集成：权重来自配置或 ensembles/<el>.json。"""
+        fc = dict(self.cfg.get("fusion") or {})
+        d_pairs, d_top, d_conf, d_extra = self._deep_scores(element, image_path)
+        s_labels, s_probs, s_extra = self._stack_scores(element, image_path)
+        wd = float(fc.get("w_deep", 0.5))
+        deep = dict(d_pairs)
+        stack = dict(zip(s_labels, s_probs))
+        all_labels = sorted(set(deep) | set(stack))
+        ens = {l: wd * deep.get(l, 0.0) + (1 - wd) * stack.get(l, 0.0) for l in all_labels}
+        top = max(ens, key=ens.get)
+        conf = float(ens[top])
+        extra = d_extra + "\n" + s_extra + "\nEnsemble: " + ", ".join(
+            "%s=%.3f" % (l, ens[l]) for l in all_labels)
+        pred = self._predict(api, element, image_path, extra)
+        base = dict(pred.get("prediction") or pred)
+        base["ensemble_conf"] = round(conf, 3)
+        tau = float(fc.get("tau", 0.6))
+        if conf >= tau:
+            base["base_severity"] = base.get("severity")
+            base["severity"] = top
+            base["severity_source"] = "ensemble"
+        else:
+            base["severity_source"] = "qwen"
+        return {"fusion": extra, "meta": bundle.meta, "prediction": base}
 
     def _predict_local(self, api, element, image, extra_text):
         import requests

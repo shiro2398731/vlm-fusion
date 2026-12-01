@@ -1,0 +1,11 @@
+{
+ "element": "geomagnetic",
+ "n": 7,
+ "deep_ok": 6,
+ "stack_ok": 5,
+ "ensemble_ok": 6,
+ "best_w_deep": 0.5,
+ "deep_acc": 85.71,
+ "stack_acc": 71.43,
+ "ensemble_acc": 85.71
+}

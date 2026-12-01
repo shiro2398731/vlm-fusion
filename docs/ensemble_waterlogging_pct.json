@@ -1,0 +1,11 @@
+{
+ "element": "waterlogging_pct",
+ "n": 6,
+ "deep_ok": 5,
+ "stack_ok": 5,
+ "ensemble_ok": 5,
+ "best_w_deep": 0.0,
+ "deep_acc": 83.33,
+ "stack_acc": 83.33,
+ "ensemble_acc": 83.33
+}
