@@ -39,3 +39,20 @@
 
 结论：joint 是“单 adapter 覆盖多元素”的可选部署方案，质量上不普遍优于 deep/stack；
 `fusion_best.yaml` 维持 33/38，joint 走 `configs/fusion_joint.yaml`。
+
+## joint 推理守卫（2026-12-01 傍晚）
+
+在 `_run_joint` 加两道守卫：
+1. 标签合法性：joint 输出不在该元素标签集 → 回退 deep top（`joint_fallback_label`）
+2. 高置信 deep：joint 与 deep 冲突且 deep 置信 ≥ guard_tau（默认 0.9）→ 回退 deep（`joint_fallback_deep`）
+
+效果（每类 2 张）：
+
+| 元素 | 守卫前 | 守卫后 |
+|---|--:|--:|
+| wildfire | 0/4 | **4/4**（全走标签守卫） |
+| haze | 4/6 | **6/6**（3 张走 deep 守卫） |
+| green_tide | 3/6 | 3/6 |
+| coral / uvai / snowstorm / gpm / wildfire_smoke | 6/6、8/8、7/8、6/6、7/8 | 不变 |
+
+注意：guard_tau 降到 0.6 会让 green_tide 掉到 2/6，默认保持 0.9。

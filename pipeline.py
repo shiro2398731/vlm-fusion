@@ -279,15 +279,30 @@ class ElementPipeline:
         return r.json()
 
     def _run_joint(self, api, element, image_path, bundle):
-        """联合 LoRA：融合分数 + 元素标签 → 单个多元素 adapter 判读。"""
+        """联合 LoRA：融合分数 + 元素标签 → 单个多元素 adapter 判读。
+
+        守卫：joint 输出不在该元素标签集，或与高置信 deep 冲突时，回退 deep。
+        """
         pairs, top, conf, extra = self._deep_scores(element, image_path)
+        fc = dict(self.cfg.get("fusion") or {})
         pred = self._predict_joint_local(api, element, image_path, extra)
         base = dict(pred.get("prediction") or pred)
         base["deep_conf"] = round(float(conf), 3)
         base["severity_source"] = "joint"
-        if not base.get("severity"):
+        valid = {l for l, _ in pairs}
+        sev = base.get("severity")
+        guard_tau = float(fc.get("guard_tau", 0.9))
+        if not sev:
             base["severity"] = top
             base["severity_source"] = "joint_fallback"
+        elif sev not in valid:
+            base["base_severity"] = sev
+            base["severity"] = top
+            base["severity_source"] = "joint_fallback_label"
+        elif sev != top and conf >= guard_tau:
+            base["base_severity"] = sev
+            base["severity"] = top
+            base["severity_source"] = "joint_fallback_deep"
         return {"fusion": extra, "meta": bundle.meta, "prediction": base}
 
     def _stack_scores(self, element, image_path):
