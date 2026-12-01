@@ -56,3 +56,9 @@
 | coral / uvai / snowstorm / gpm / wildfire_smoke | 6/6、8/8、7/8、6/6、7/8 | 不变 |
 
 注意：guard_tau 降到 0.6 会让 green_tide 掉到 2/6，默认保持 0.9。
+
+## green_tide 说明
+
+green_tide 的 joint 输出（clean_water/green_tide/patchy）都是合法标签，
+标签守卫与 deep 冲突守卫都无法纠正（guard_tau=0.6 反而导致 2/6）。
+该元素 joint 不推荐使用；部署用 deep（83.7%）。
