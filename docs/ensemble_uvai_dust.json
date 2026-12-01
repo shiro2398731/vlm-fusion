@@ -1,0 +1,11 @@
+{
+ "element": "uvai_dust",
+ "n": 8,
+ "deep_ok": 8,
+ "stack_ok": 8,
+ "ensemble_ok": 8,
+ "best_w_deep": 0.0,
+ "deep_acc": 100.0,
+ "stack_acc": 100.0,
+ "ensemble_acc": 100.0
+}

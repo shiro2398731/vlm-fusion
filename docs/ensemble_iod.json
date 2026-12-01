@@ -1,0 +1,11 @@
+{
+ "element": "iod",
+ "n": 6,
+ "deep_ok": 6,
+ "stack_ok": 5,
+ "ensemble_ok": 6,
+ "best_w_deep": 0.4,
+ "deep_acc": 100.0,
+ "stack_acc": 83.33,
+ "ensemble_acc": 100.0
+}

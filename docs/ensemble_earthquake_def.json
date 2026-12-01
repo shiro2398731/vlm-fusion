@@ -1,0 +1,11 @@
+{
+ "element": "earthquake_def",
+ "n": 6,
+ "deep_ok": 6,
+ "stack_ok": 6,
+ "ensemble_ok": 6,
+ "best_w_deep": 0.0,
+ "deep_acc": 100.0,
+ "stack_acc": 100.0,
+ "ensemble_acc": 100.0
+}

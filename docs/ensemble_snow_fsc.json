@@ -1,0 +1,11 @@
+{
+ "element": "snow_fsc",
+ "n": 5,
+ "deep_ok": 4,
+ "stack_ok": 4,
+ "ensemble_ok": 4,
+ "best_w_deep": 0.0,
+ "deep_acc": 80.0,
+ "stack_acc": 80.0,
+ "ensemble_acc": 80.0
+}
