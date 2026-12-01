@@ -17,7 +17,9 @@ DOCS = r"C:\vlm-fusion\docs"
 PROBES = r"C:\vlm-fusion\outputs\probes"
 EL = sys.argv[1]
 MAX_PER_CLASS = int(sys.argv[2]) if len(sys.argv) > 2 else 400
-EPOCHS = 30
+EPOCHS = int(os.environ.get("EPOCHS", "30"))
+HIDDEN = int(os.environ.get("HIDDEN", "256"))
+DROPOUT = float(os.environ.get("DROPOUT", "0.2"))
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -73,14 +75,14 @@ tr_rows = load_rows("")
 va_rows = load_rows("_val")
 Xtr, ytr_raw = build(tr_rows)
 Xva, yva_raw = build(va_rows)
-labels = sorted(set(ytr_raw))
+labels = sorted(set(ytr_raw) | set(yva_raw))
 idx = {l: i for i, l in enumerate(labels)}
 ytr = torch.tensor([idx[l] for l in ytr_raw], device=DEV)
 yva = torch.tensor([idx[l] for l in yva_raw], device=DEV)
 dims = [Xtr[0].shape[1], Xtr[1].shape[1], Xtr[2].shape[1]]
 print("%s train %d val %d dims %s" % (EL, len(ytr), len(yva), dims), flush=True)
 
-model = DeepFusion(dims, len(labels)).to(DEV)
+model = DeepFusion(dims, len(labels), hidden=HIDDEN, dropout=DROPOUT).to(DEV)
 opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
 lossf = nn.CrossEntropyLoss()
 
