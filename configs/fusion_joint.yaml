@@ -1,39 +1,128 @@
-# 联合 LoRA 推理配置（可选方案）
-# fusion.mode: [joint] → 计算深度融合分数 + 元素标签，交给单个多元素 LoRA 判读
-# adapter 由 serve.py 的 joint 模式加载（outputs/lora_multi_element）
+# 自动生成：joint 可选配置（按 joint 评估 vs deep val 择优）
+# 需要 serve 支持 joint adapter（outputs/lora_multi_element）
+
+waterlogging_pct:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/waterlogging_pct_deep.pt
+    guard_tau: 0.9
+
+earthquake_def:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/earthquake_def_deep.pt
+    guard_tau: 0.9
+
+sanddust:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/sanddust_deep.pt
+    guard_tau: 0.9
+
+volcano_thermal:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/volcano_thermal_deep.pt
+    guard_tau: 0.9
+
 coral_dhw:
   enabled: true
   fusion:
     mode: [joint]
     net: outputs/fusion_nets/coral_dhw_deep.pt
+    guard_tau: 0.9
 
-uvai_dust:
+iod:
   enabled: true
   fusion:
     mode: [joint]
-    net: outputs/fusion_nets/uvai_dust_deep.pt
+    net: outputs/fusion_nets/iod_deep.pt
+    guard_tau: 0.9
 
-snowstorm:
+drought_ndvi_clim:
   enabled: true
   fusion:
     mode: [joint]
-    net: outputs/fusion_nets/snowstorm_deep.pt
+    net: outputs/fusion_nets/drought_ndvi_clim_deep.pt
+    guard_tau: 0.9
+
+coastal_nt:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/coastal_nt_deep.pt
+    guard_tau: 0.9
+
+enso:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/enso_deep.pt
+    guard_tau: 0.9
+
+drought_grace:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/drought_grace_deep.pt
+    guard_tau: 0.9
+
+flood_opt:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/flood_opt_deep.pt
+    guard_tau: 0.9
+
+flood_water:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/flood_water_deep.pt
+    guard_tau: 0.9
 
 gpm_nt:
   enabled: true
   fusion:
     mode: [joint]
     net: outputs/fusion_nets/gpm_nt_deep.pt
+    guard_tau: 0.9
 
-wildfire_smoke:
+groundwater_grace:
   enabled: true
   fusion:
     mode: [joint]
-    net: outputs/fusion_nets/wildfire_smoke_deep.pt
+    net: outputs/fusion_nets/groundwater_grace_deep.pt
+    guard_tau: 0.9
 
-wildfire:
+heatwave_lst:
   enabled: true
   fusion:
     mode: [joint]
-    net: outputs/fusion_nets/wildfire_deep.pt
+    net: outputs/fusion_nets/heatwave_lst_deep.pt
+    guard_tau: 0.9
+
+marine_heatwave:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/marine_heatwave_deep.pt
+    guard_tau: 0.9
+
+sea_ice_s2_arctic:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/sea_ice_s2_arctic_deep.pt
+    guard_tau: 0.9
+
+uvai_dust:
+  enabled: true
+  fusion:
+    mode: [joint]
+    net: outputs/fusion_nets/uvai_dust_deep.pt
     guard_tau: 0.9
