@@ -26,6 +26,8 @@ def val_rows(el):
         return []
     rows = [r for r in json.load(open(p, encoding="utf-8"))
             if os.path.exists(r.get("image") or (r.get("images") or [""])[0])]
+    if os.environ.get("FULL_VAL") == "1":
+        return rows
     by = {}
     for r in rows:
         by.setdefault(r.get("label"), []).append(r)
@@ -87,8 +89,8 @@ def main():
             deep_ok += max(deep, key=deep.get) == truth
             stk_ok += max(stack, key=stack.get) == truth
         best_w, best_ok = 0.5, -1
-        for wi in range(11):
-            w = wi / 10.0
+        for wi in range(21):
+            w = wi / 20.0
             ok = 0
             for deep, stack, truth in samples:
                 all_labels = set(deep) | set(stack)

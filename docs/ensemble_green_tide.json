@@ -1,11 +1,11 @@
 {
  "element": "green_tide",
- "n": 6,
- "deep_ok": 2,
- "stack_ok": 2,
- "ensemble_ok": 2,
- "best_w_deep": 0.0,
- "deep_acc": 33.33,
- "stack_acc": 33.33,
- "ensemble_acc": 33.33
+ "n": 49,
+ "deep_ok": 41,
+ "stack_ok": 40,
+ "ensemble_ok": 41,
+ "best_w_deep": 0.1,
+ "deep_acc": 83.67,
+ "stack_acc": 81.63,
+ "ensemble_acc": 83.67
 }
