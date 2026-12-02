@@ -3,7 +3,7 @@
   "element": "bloom_chla",
   "status": "ok",
   "severity": "moderate",
-  "source": "stack"
+  "source": "deep"
  },
  {
   "element": "coastal_nt",
