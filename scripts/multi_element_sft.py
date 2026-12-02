@@ -30,7 +30,9 @@ if os.environ.get("ALL_ELEMENTS", "0") == "1":
     ELEMENTS = {el: CAP for el in _cfg
                 if os.path.exists(os.path.join(NET_DIR, el + "_deep.pt"))}
 EPOCHS = int(os.environ.get("EPOCHS", "1"))
-LR = 2e-4
+LR = float(os.environ.get("LR", "2e-4"))
+LORA_DROPOUT = float(os.environ.get("LORA_DROPOUT", "0.05"))
+GRAD_CLIP = float(os.environ.get("GRAD_CLIP", "0"))
 SUFFIX = os.environ.get("SUFFIX", "")
 if SUFFIX:
     OUT_DIR = OUT_DIR + "_" + SUFFIX
@@ -124,7 +126,7 @@ try:
         MODEL, quantization_config=qc, torch_dtype=torch.bfloat16, device_map={"": 0})
     proc = AutoProcessor.from_pretrained(MODEL)
     tok = proc.tokenizer
-    model = get_peft_model(base, LoraConfig(r=8, lora_alpha=16, lora_dropout=0.05,
+    model = get_peft_model(base, LoraConfig(r=8, lora_alpha=16, lora_dropout=LORA_DROPOUT,
                                             target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
                                             bias="none", task_type="CAUSAL_LM"))
     model.print_trainable_parameters()
@@ -157,7 +159,11 @@ try:
                 labels[0, -len(ans_ids):] = p0["input_ids"][0, -len(ans_ids):]
             p0["labels"] = labels
             out = model(**p0)
-            out.loss.backward(); opt.step(); opt.zero_grad()
+            out.loss.backward()
+            if GRAD_CLIP > 0:
+                torch.nn.utils.clip_grad_norm_(
+                    [p for p in model.parameters() if p.requires_grad], GRAD_CLIP)
+            opt.step(); opt.zero_grad()
             if step % 25 == 0:
                 log.append({"step": step, "element": r["_el"], "loss": float(out.loss)})
                 print("step %d %-16s loss %.3f" % (step, r["_el"], float(out.loss)), flush=True)
