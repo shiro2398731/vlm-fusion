@@ -16,8 +16,9 @@ MODEL = os.environ.get(
     r"C:\vlmdisaster\models\Qwen3-VL-4B\models\Qwen--Qwen3-VL-4B-Instruct\snapshots\master")
 VAL_DIR = r"C:\vlmdisaster\LLaMA-Factory\data"
 CACHE = r"C:\vlm-fusion\outputs\fused_vec_cache.json"
-OUT_DIR = r"C:\vlm-fusion\outputs\lora_multi_element_token"
-OUT_LOG = r"C:\vlm-fusion\outputs\lora_multi_element_token_log.json"
+FT_CACHE = r"C:\vlm-fusion\outputs\fusion_text_cache.json"
+OUT_DIR = os.environ.get("VLM_TOKEN_OUT", r"C:\vlm-fusion\outputs\lora_multi_element_token")
+OUT_LOG = OUT_DIR + "_log.json"
 K = 4
 CAP = int(os.environ.get("CAP", "12"))
 ELEMENTS = os.environ.get("VLM_ELEMENTS", "").split()
@@ -53,6 +54,7 @@ try:
         return keep
 
     cache = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
+    ftc = json.load(open(FT_CACHE, encoding="utf-8")) if os.path.exists(FT_CACHE) else {}
     train_items = []
     eval_sets = {}
     for el in ELEMENTS:
@@ -153,13 +155,31 @@ try:
 
     log = []
     step = 0
+    pad_id = tok.pad_token_id or 0
+
+    def prefix_of(el, img, vec, mode="real"):
+        ft = ftc.get("%s|%s" % (el, img), "")
+        ids = tok(ft, add_special_tokens=False).input_ids[:K]
+        while len(ids) < K:
+            ids.append(pad_id)
+        te = embed(torch.tensor([ids], device=0))
+        if mode == "real":
+            v = proj(vec.to("cuda")).view(1, K, H)
+        elif mode == "zero":
+            v = torch.zeros(1, K, H, device="cuda")
+        elif mode == "random":
+            v = (torch.randn(1, K, H, device="cuda") * 0.02).to(proj.weight.dtype)
+        else:
+            return te.to(torch.bfloat16)
+        return (te + v).to(torch.bfloat16)
+
     for r in train_items:
         img = r.get("image") or r["images"][0]
         prompt = "[element: %s] " % r["_el"] + \
                  r["conversations"][0]["value"].replace("<image>", "").strip()
         answer = r["conversations"][1]["value"]
         emb, ids, ml = build(img, prompt, answer)
-        soft = proj(r["_vec"].to("cuda")).view(1, K, H).to(torch.bfloat16)
+        soft = prefix_of(r["_el"], img, r["_vec"], "real")
         inputs = torch.cat([soft, emb], 1)
         attn = torch.ones(1, inputs.shape[1], dtype=torch.long, device=0)
         labels = torch.full((1, inputs.shape[1]), -100, dtype=torch.long, device=0)
@@ -181,14 +201,7 @@ try:
             prompt = "[element: %s] " % el + \
                      r["conversations"][0]["value"].replace("<image>", "").strip()
             emb, ids, _ = build(img, prompt)
-            if mode == "real":
-                soft = proj(r["_vec"].to("cuda")).view(1, K, H).to(torch.bfloat16)
-            elif mode == "zero":
-                soft = torch.zeros(1, K, H, device="cuda", dtype=torch.bfloat16)
-            elif mode == "random":
-                soft = (torch.randn(1, K, H, device="cuda") * 0.02).to(torch.bfloat16)
-            else:
-                soft = None
+            soft = prefix_of(el, img, r["_vec"], mode)
             inputs = emb if soft is None else torch.cat([soft, emb], 1)
             attn = torch.ones(1, inputs.shape[1], dtype=torch.long, device=0)
             with torch.no_grad():
