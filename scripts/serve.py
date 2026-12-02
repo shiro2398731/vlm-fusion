@@ -33,6 +33,48 @@ from report_llm import report as make_report, aggregate_report  # noqa: E402
 from reverse_geocode import geocode  # noqa: E402
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, _REPO)
+CONFIG_BEST = os.environ.get("VLM_FUSION_CONFIG", os.path.join(_REPO, "configs", "fusion_best.yaml"))
+_PIPE_CACHE = {}
+_PIPE_LOCK = threading.Lock()
+
+
+def _apply_fusion(element, image_path, pred):
+    """按 fusion_best.yaml 在服务端应用 deep/stack/ensemble 融合。"""
+    import pipeline as _pl
+    with _PIPE_LOCK:
+        pipe = _PIPE_CACHE.get(element)
+        if pipe is None:
+            pipe = _pl.ElementPipeline.from_yaml(CONFIG_BEST, element)
+            _PIPE_CACHE[element] = pipe
+    fc = dict(pipe.cfg.get("fusion") or {})
+    modes = fc.get("mode") or []
+    out = dict(pred)
+    if "deep" in modes:
+        pairs, top, conf, _ = pipe._deep_scores(element, image_path)
+        out["deep_conf"] = round(float(conf), 3)
+        tau = float(fc.get("tau", 0.6))
+        if conf >= tau:
+            out["base_severity"] = out.get("severity")
+            out["severity"] = top
+            out["severity_source"] = "deep"
+        else:
+            out["severity_source"] = "qwen"
+    if "stack" in modes:
+        labels, probs, _ = pipe._stack_scores(element, image_path)
+        i = max(range(len(probs)), key=lambda j: probs[j])
+        top, conf = labels[i], float(probs[i])
+        out["stack_conf"] = round(conf, 3)
+        tau = float(fc.get("tau", 0.0))
+        if conf >= tau:
+            out["base_severity"] = out.get("severity")
+            out["severity"] = top
+            out["severity_source"] = "stack"
+        else:
+            out["severity_source"] = "qwen"
+    return out
+
+
 MODEL = os.environ.get(
     "VLM_MODEL",
     os.path.join(_REPO, "models", "Qwen3-VL-4B", "models",
@@ -349,6 +391,7 @@ def api_catalog():
 async def api_predict(element: str = Form(...), lat: str = Form(""), lon: str = Form(""),
                       extra_text: str = Form(""),
                       adapter: str = Form(""),
+                      fusion: int = Form(0),
                       report_backend: str = Form("template"),
                       file: UploadFile = File(...)):
     if element not in list_elements():
@@ -363,6 +406,11 @@ async def api_predict(element: str = Form(...), lat: str = Form(""), lon: str = 
                 pred, raw = predict_joint(element, path, extra_text)
             else:
                 pred, raw = predict(element, path, extra_text)
+            if fusion and isinstance(pred, dict):
+                try:
+                    pred = _apply_fusion(element, path, pred)
+                except Exception as e:
+                    pred["fusion_error"] = "%s: %s" % (type(e).__name__, str(e)[:150])
     except RuntimeError as e:
         msg = str(e)
         if "out of memory" in msg.lower():
