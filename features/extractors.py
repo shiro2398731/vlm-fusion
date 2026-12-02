@@ -44,7 +44,7 @@ class ResNetExtractor(FeatureExtractor):
         import torch
         import torchvision.models as tvm
         self.torch = torch
-        self.device = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.device = self.device or (os.environ.get("VLM_FEATURE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu"))
         self.model = tvm.resnet50(weights=tvm.ResNet50_Weights.IMAGENET1K_V2)
         self.model.eval().to(self.device)
         self._feat = {}
@@ -180,7 +180,7 @@ class DinoV2Extractor(FeatureExtractor):
         import torch
         from safetensors.torch import load_file
         self.torch = torch
-        self.device = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.device = self.device or (os.environ.get("VLM_FEATURE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu"))
         m = timm.create_model(self.REPO, pretrained=False, num_classes=0)
         sd = load_file(os.path.join(self.model_dir, "model.safetensors"))
         m.load_state_dict(sd, strict=False)
@@ -258,7 +258,7 @@ class ClipExtractor(FeatureExtractor):
         import torch
         from transformers import CLIPModel, CLIPProcessor
         self.torch = torch
-        self.device = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.device = self.device or (os.environ.get("VLM_FEATURE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu"))
         self.model = CLIPModel.from_pretrained(self.model_name, cache_dir=self.cache_dir)
         self.proc = CLIPProcessor.from_pretrained(self.model_name, cache_dir=self.cache_dir)
         self.model.eval().to(self.device)
