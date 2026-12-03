@@ -1,0 +1,111 @@
+{
+ "bloom_chla": {
+  "n": 4,
+  "ok": 4
+ },
+ "coastal_nt": {
+  "n": 6,
+  "ok": 6
+ },
+ "coral_dhw": {
+  "n": 6,
+  "ok": 6
+ },
+ "drought_grace": {
+  "n": 4,
+  "ok": 4
+ },
+ "drought_ndvi_clim": {
+  "n": 4,
+  "ok": 4
+ },
+ "enso": {
+  "n": 6,
+  "ok": 6
+ },
+ "flare": {
+  "n": 6,
+  "ok": 5
+ },
+ "flood_opt": {
+  "n": 6,
+  "ok": 6
+ },
+ "flood_water": {
+  "n": 4,
+  "ok": 4
+ },
+ "gpm_nt": {
+  "n": 6,
+  "ok": 6
+ },
+ "green_tide": {
+  "n": 6,
+  "ok": 6
+ },
+ "ground_subsidence": {
+  "n": 4,
+  "ok": 2
+ },
+ "haze": {
+  "n": 6,
+  "ok": 6
+ },
+ "hurricane_rain": {
+  "n": 8,
+  "ok": 8
+ },
+ "iod": {
+  "n": 6,
+  "ok": 6
+ },
+ "marine_heatwave": {
+  "n": 4,
+  "ok": 4
+ },
+ "sanddust": {
+  "n": 6,
+  "ok": 6
+ },
+ "sea_ice_amsr2": {
+  "n": 8,
+  "ok": 8
+ },
+ "snow_fsc": {
+  "n": 6,
+  "ok": 6
+ },
+ "snowstorm": {
+  "n": 8,
+  "ok": 8
+ },
+ "uvai_dust": {
+  "n": 8,
+  "ok": 8
+ },
+ "volcano_so2": {
+  "n": 8,
+  "ok": 7
+ },
+ "volcano_thermal": {
+  "n": 4,
+  "ok": 4
+ },
+ "waterlogging_pct": {
+  "n": 6,
+  "ok": 6
+ },
+ "wildfire": {
+  "n": 4,
+  "ok": 4
+ },
+ "wind_gale": {
+  "n": 6,
+  "ok": 6
+ },
+ "__summary__": {
+  "ok": 146,
+  "n": 150,
+  "elements": 26
+ }
+}
