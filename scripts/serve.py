@@ -34,6 +34,8 @@ from reverse_geocode import geocode  # noqa: E402
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "scripts"))
+import intensity as INT  # noqa: E402
 CONFIG_BEST = os.environ.get("VLM_FUSION_CONFIG", os.path.join(_REPO, "configs", "fusion_best.yaml"))
 _PIPE_CACHE = {}
 _PIPE_LOCK = threading.Lock()
@@ -53,6 +55,7 @@ def _apply_fusion(element, image_path, pred):
     if "deep" in modes:
         pairs, top, conf, _ = pipe._deep_scores(element, image_path)
         out["deep_conf"] = round(float(conf), 3)
+        out["intensity"], out["intensity_band"] = INT.expected(pairs)
         tau = float(fc.get("tau", 0.6))
         if conf >= tau:
             out["base_severity"] = out.get("severity")
@@ -65,6 +68,7 @@ def _apply_fusion(element, image_path, pred):
         i = max(range(len(probs)), key=lambda j: probs[j])
         top, conf = labels[i], float(probs[i])
         out["stack_conf"] = round(conf, 3)
+        out["intensity"], out["intensity_band"] = INT.expected(list(zip(labels, probs)))
         tau = float(fc.get("tau", 0.0))
         if conf >= tau:
             out["base_severity"] = out.get("severity")
