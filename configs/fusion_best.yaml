@@ -28,7 +28,8 @@ coral_dhw:
     stacker: outputs/stackers/coral_dhw_stack.joblib
 
 drought_grace:
-  enabled: false
+  enabled: true
+  fusion: {mode: [text]}
 
 drought_ndvi_clim:
   enabled: true
@@ -43,7 +44,8 @@ earthquake_def:
     stacker: outputs/stackers/earthquake_def_stack.joblib
 
 enso:
-  enabled: false
+  enabled: true
+  fusion: {mode: [text]}
 
 flare:
   enabled: true
@@ -51,7 +53,8 @@ flare:
   visual: {extractor: dinov2_probe, probe_path: outputs/probes/flare_dinov2_probe.joblib}
 
 flood_opt:
-  enabled: false
+  enabled: true
+  fusion: {mode: [text]}
 
 flood_precip_global:
   enabled: true
@@ -133,10 +136,12 @@ hurricane_rain:
     stacker: outputs/stackers/hurricane_rain_stack.joblib
 
 iod:
-  enabled: false
+  enabled: true
+  fusion: {mode: [text]}
 
 marine_heatwave:
-  enabled: false
+  enabled: true
+  fusion: {mode: [text]}
 
 sanddust:
   enabled: true
@@ -230,4 +235,4 @@ wind_gale:
     mode: [stack]
     stacker: outputs/stackers/wind_gale_stack.joblib
 
-# enabled: 33 / 38
+# enabled: 38 / 38
