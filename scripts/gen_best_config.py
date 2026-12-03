@@ -131,7 +131,10 @@ for el in sorted(base):
         lines.append("")
         continue
     if not enabled:
-        lines.append("  enabled: false")
+        # 融合不优于 baseline：仍启用元素，走文本基线（全元素覆盖，质量不降）
+        n_enabled += 1
+        lines.append("  enabled: true")
+        lines.append("  fusion: {mode: [text]}")
     else:
         n_enabled += 1
         lines.append("  enabled: true")

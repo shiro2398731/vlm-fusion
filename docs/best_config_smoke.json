@@ -24,6 +24,12 @@
   "source": "stack"
  },
  {
+  "element": "drought_grace",
+  "status": "ok",
+  "severity": null,
+  "source": null
+ },
+ {
   "element": "drought_ndvi_clim",
   "status": "ok",
   "severity": "drought",
@@ -36,10 +42,22 @@
   "source": "stack"
  },
  {
+  "element": "enso",
+  "status": "ok",
+  "severity": null,
+  "source": null
+ },
+ {
   "element": "flare",
   "status": "ok",
   "severity": "c_flare",
   "source": "probe"
+ },
+ {
+  "element": "flood_opt",
+  "status": "ok",
+  "severity": null,
+  "source": null
  },
  {
   "element": "flood_precip_global",
@@ -112,6 +130,18 @@
   "status": "ok",
   "severity": "heavy_rainstorm",
   "source": "stack"
+ },
+ {
+  "element": "iod",
+  "status": "ok",
+  "severity": null,
+  "source": null
+ },
+ {
+  "element": "marine_heatwave",
+  "status": "ok",
+  "severity": null,
+  "source": null
  },
  {
   "element": "sanddust",
