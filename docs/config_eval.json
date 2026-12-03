@@ -16,6 +16,10 @@
    "n": 6,
    "ok": 6
   },
+  "drought_grace": {
+   "n": 4,
+   "ok": 4
+  },
   "drought_ndvi_clim": {
    "n": 4,
    "ok": 4
@@ -24,8 +28,16 @@
    "n": 6,
    "ok": 6
   },
+  "enso": {
+   "n": 6,
+   "ok": 6
+  },
   "flare": {
    "n": 8,
+   "ok": 6
+  },
+  "flood_opt": {
+   "n": 6,
    "ok": 6
   },
   "flood_precip_global": {
@@ -75,6 +87,14 @@
   "hurricane_rain": {
    "n": 8,
    "ok": 6
+  },
+  "iod": {
+   "n": 6,
+   "ok": 6
+  },
+  "marine_heatwave": {
+   "n": 4,
+   "ok": 4
   },
   "sanddust": {
    "n": 6,
@@ -133,6 +153,6 @@
    "ok": 4
   }
  },
- "total_ok": 169,
- "total_n": 204
+ "total_ok": 195,
+ "total_n": 230
 }
