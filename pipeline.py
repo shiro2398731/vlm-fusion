@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import tempfile
 from typing import Any, Dict, List
 
 from PIL import Image
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
+import intensity as INT  # noqa: E402
 
 from features import extractors as FE
 from features.base import FeatureBundle
@@ -259,6 +263,7 @@ class ElementPipeline:
         pred = self._predict(api, element, image_path, extra)
         base = dict(pred.get("prediction") or pred)
         base["deep_conf"] = round(float(conf), 3)
+        base["intensity"], base["intensity_band"] = INT.expected(pairs)
         tau = float(fc.get("tau", 0.6))
         if conf >= tau:
             base["base_severity"] = base.get("severity")
@@ -350,6 +355,7 @@ class ElementPipeline:
         base = dict(pred.get("prediction") or pred)
         tau = float(fc.get("tau", 0.0))
         base["stack_conf"] = round(conf, 3)
+        base["intensity"], base["intensity_band"] = INT.expected(list(zip(labels, probs)))
         if conf >= tau:
             base["base_severity"] = base.get("severity")
             base["severity"] = top
