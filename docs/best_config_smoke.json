@@ -26,8 +26,8 @@
  {
   "element": "drought_grace",
   "status": "ok",
-  "severity": null,
-  "source": null
+  "severity": "drought",
+  "source": "deep"
  },
  {
   "element": "drought_ndvi_clim",
@@ -44,8 +44,8 @@
  {
   "element": "enso",
   "status": "ok",
-  "severity": null,
-  "source": null
+  "severity": "neutral",
+  "source": "deep"
  },
  {
   "element": "flare",
@@ -56,8 +56,8 @@
  {
   "element": "flood_opt",
   "status": "ok",
-  "severity": null,
-  "source": null
+  "severity": "waterlogging",
+  "source": "deep"
  },
  {
   "element": "flood_precip_global",
@@ -134,14 +134,14 @@
  {
   "element": "iod",
   "status": "ok",
-  "severity": null,
-  "source": null
+  "severity": "negative_iod",
+  "source": "deep"
  },
  {
   "element": "marine_heatwave",
   "status": "ok",
-  "severity": null,
-  "source": null
+  "severity": "marine_heatwave",
+  "source": "deep"
  },
  {
   "element": "sanddust",

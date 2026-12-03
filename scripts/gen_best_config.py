@@ -131,10 +131,16 @@ for el in sorted(base):
         lines.append("")
         continue
     if not enabled:
-        # 融合不优于 baseline：仍启用元素，走文本基线（全元素覆盖，质量不降）
+        # 融合未优于 baseline：仍用融合（全特征利用），有 deep net 走 deep，否则 text 兜底
         n_enabled += 1
         lines.append("  enabled: true")
-        lines.append("  fusion: {mode: [text]}")
+        if os.path.exists(os.path.join(NET_DIR, el + "_deep.pt")):
+            lines.append("  fusion:")
+            lines.append("    mode: [deep]")
+            lines.append("    net: outputs/fusion_nets/%s_deep.pt" % el)
+            lines.append("    tau: 0.6")
+        else:
+            lines.append("  fusion: {mode: [text]}")
     else:
         n_enabled += 1
         lines.append("  enabled: true")

@@ -29,7 +29,10 @@ coral_dhw:
 
 drought_grace:
   enabled: true
-  fusion: {mode: [text]}
+  fusion:
+    mode: [deep]
+    net: outputs/fusion_nets/drought_grace_deep.pt
+    tau: 0.6
 
 drought_ndvi_clim:
   enabled: true
@@ -45,7 +48,10 @@ earthquake_def:
 
 enso:
   enabled: true
-  fusion: {mode: [text]}
+  fusion:
+    mode: [deep]
+    net: outputs/fusion_nets/enso_deep.pt
+    tau: 0.6
 
 flare:
   enabled: true
@@ -54,7 +60,10 @@ flare:
 
 flood_opt:
   enabled: true
-  fusion: {mode: [text]}
+  fusion:
+    mode: [deep]
+    net: outputs/fusion_nets/flood_opt_deep.pt
+    tau: 0.6
 
 flood_precip_global:
   enabled: true
@@ -137,11 +146,17 @@ hurricane_rain:
 
 iod:
   enabled: true
-  fusion: {mode: [text]}
+  fusion:
+    mode: [deep]
+    net: outputs/fusion_nets/iod_deep.pt
+    tau: 0.6
 
 marine_heatwave:
   enabled: true
-  fusion: {mode: [text]}
+  fusion:
+    mode: [deep]
+    net: outputs/fusion_nets/marine_heatwave_deep.pt
+    tau: 0.6
 
 sanddust:
   enabled: true
