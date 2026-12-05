@@ -1,0 +1,269 @@
+# 门控版配置（物理特征 + 自适应门控）
+bloom_chla:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/bloom_chla_deep.pt
+    tau: 0.6
+coastal_nt:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/coastal_nt_stack.joblib
+coastal_sla:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/coastal_sla_deep.pt
+    tau: 0.6
+coral_dhw:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/coral_dhw_stack.joblib
+drought_grace:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/drought_grace_deep.pt
+    tau: 0.6
+drought_ndvi_clim:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/drought_ndvi_clim_stack.joblib
+earthquake_def:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/earthquake_def_stack.joblib
+enso:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/enso_deep.pt
+    tau: 0.6
+flare:
+  enabled: true
+  fusion:
+    mode:
+    - decision
+    tau: 0.6
+    source: visual
+  visual:
+    extractor: dinov2_probe
+    probe_path: outputs/probes/flare_dinov2_probe.joblib
+flood_opt:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/flood_opt_deep.pt
+    tau: 0.6
+flood_precip_global:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/flood_precip_global_deep.pt
+    tau: 0.6
+flood_water:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/flood_water_deep.pt
+    tau: 0.6
+geomagnetic:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/geomagnetic_deep.pt
+    tau: 0.6
+gpm_nt:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/gpm_nt_deep.pt
+    tau: 0.6
+green_tide:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/green_tide_deep.pt
+    tau: 0.6
+ground_subsidence:
+  enabled: true
+  fusion:
+    mode:
+    - decision
+    rule:
+      field: median_mm
+      abs: true
+      bands:
+      - max: 5.0
+        label: stable
+      - label: subsidence
+groundwater_grace:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/groundwater_grace_stack.joblib
+groundwater_overuse:
+  enabled: true
+  fusion:
+    mode:
+    - decision
+    rule:
+      field: median_mm
+      abs: true
+      bands:
+      - max: 5.0
+        label: stable
+      - max: 10.0
+        label: slight_subsidence
+      - label: obvious_subsidence
+haze:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/haze_stack.joblib
+heatwave_lst:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/heatwave_lst_deep.pt
+    tau: 0.6
+hurricane_opt:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/hurricane_opt_deep.pt
+    tau: 0.6
+hurricane_rain:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/hurricane_rain_stack.joblib
+iod:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/iod_deep.pt
+    tau: 0.6
+marine_heatwave:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/marine_heatwave_deep.pt
+    tau: 0.6
+sanddust:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/sanddust_deep.pt
+    tau: 0.6
+sea_ice_amsr2:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/sea_ice_amsr2_stack.joblib
+sea_ice_s2_arctic:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/sea_ice_s2_arctic_deep.pt
+    tau: 0.6
+snow_fsc:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/snow_fsc_stack.joblib
+snow_swe:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/snow_swe_deep.pt
+    tau: 0.6
+snowstorm:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/snowstorm_deep.pt
+    tau: 0.6
+uvai_dust:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/uvai_dust_deep.pt
+    tau: 0.6
+volcano_so2:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/volcano_so2_deep.pt
+    tau: 0.6
+volcano_thermal:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/volcano_thermal_stack.joblib
+waterlogging_pct:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/waterlogging_pct_stack.joblib
+wave:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/wave_deep.pt
+    tau: 0.6
+wildfire:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets/wildfire_deep.pt
+    tau: 0.6
+wildfire_smoke:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/wildfire_smoke_stack.joblib
+wind_gale:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/wind_gale_stack.joblib

@@ -1,0 +1,8 @@
+{
+ "element": "wave",
+ "val_acc": 85.71,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 212,
+ "n_val": 28
+}

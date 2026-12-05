@@ -41,7 +41,7 @@ _PIPE_CACHE = {}
 _PIPE_LOCK = threading.Lock()
 
 
-def _apply_fusion(element, image_path, pred):
+def _apply_fusion(element, image_path, pred, stats=None):
     """按 fusion_best.yaml 在服务端应用 deep/stack/ensemble 融合。"""
     import pipeline as _pl
     with _PIPE_LOCK:
@@ -53,7 +53,7 @@ def _apply_fusion(element, image_path, pred):
     modes = fc.get("mode") or []
     out = dict(pred)
     if "deep" in modes:
-        pairs, top, conf, _ = pipe._deep_scores(element, image_path)
+        pairs, top, conf, _ = pipe._deep_scores(element, image_path, stats)
         out["deep_conf"] = round(float(conf), 3)
         out["intensity"], out["intensity_band"] = INT.expected(pairs)
         tau = float(fc.get("tau", 0.6))
@@ -396,6 +396,7 @@ async def api_predict(element: str = Form(...), lat: str = Form(""), lon: str = 
                       extra_text: str = Form(""),
                       adapter: str = Form(""),
                       fusion: int = Form(0),
+                      stats: str = Form(""),
                       report_backend: str = Form("template"),
                       file: UploadFile = File(...)):
     if element not in list_elements():
@@ -412,7 +413,9 @@ async def api_predict(element: str = Form(...), lat: str = Form(""), lon: str = 
                 pred, raw = predict(element, path, extra_text)
             if fusion and isinstance(pred, dict):
                 try:
-                    pred = _apply_fusion(element, path, pred)
+                    import json as _json
+                    st = _json.loads(stats) if stats.strip() else {}
+                    pred = _apply_fusion(element, path, pred, st)
                 except Exception as e:
                     pred["fusion_error"] = "%s: %s" % (type(e).__name__, str(e)[:150])
     except RuntimeError as e:
