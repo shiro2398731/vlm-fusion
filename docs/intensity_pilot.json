@@ -1,0 +1,58 @@
+{
+ "gpm_nt": {
+  "n_train": 1769,
+  "n_val": 241,
+  "mae": 13.32,
+  "spearman": 0.897,
+  "field": "mean_mm"
+ },
+ "wave": {
+  "n_train": 212,
+  "n_val": 28,
+  "mae": 11.38,
+  "spearman": 0.888,
+  "field": "hs_max"
+ },
+ "snow_fsc": {
+  "n_train": 213,
+  "n_val": 29,
+  "mae": 10.29,
+  "spearman": 0.889,
+  "field": "mean_fsc"
+ },
+ "marine_heatwave": {
+  "n_train": 1608,
+  "n_val": 219,
+  "mae": 16.76,
+  "spearman": 0.886,
+  "field": "area_frac"
+ },
+ "coral_dhw": {
+  "n_train": 532,
+  "n_val": 88,
+  "mae": 6.52,
+  "spearman": 0.958,
+  "field": "max_dhw"
+ },
+ "haze": {
+  "n_train": 1727,
+  "n_val": 235,
+  "mae": 8.28,
+  "spearman": 0.934,
+  "field": "mean_aod"
+ },
+ "uvai_dust": {
+  "n_train": 815,
+  "n_val": 97,
+  "mae": 10.77,
+  "spearman": 0.918,
+  "field": "max_uvai"
+ },
+ "snowstorm": {
+  "n_train": 1200,
+  "n_val": 1216,
+  "mae": 7.79,
+  "spearman": 0.924,
+  "field": "snow_cm"
+ }
+}
