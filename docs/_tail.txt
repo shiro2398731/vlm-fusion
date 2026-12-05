@@ -1,0 +1,4 @@
+
+附录二　代码仓库
+vlm-fusion：https://github.com/shiro2398731/vlm-fusion
+仓库包含三路特征提取、可训练融合层、逐元素配置、联合 LoRA 与全部评测脚本。
