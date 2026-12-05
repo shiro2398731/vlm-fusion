@@ -1,0 +1,205 @@
+{
+ "bloom_chla": {
+  "field": "p90_chla",
+  "n_train": 898,
+  "n_val": 62,
+  "mae": 4.97,
+  "spearman": 0.964
+ },
+ "coastal_sla": {
+  "field": "mean_sla_percentile",
+  "n_train": 1057,
+  "n_val": 94,
+  "mae": 7.51,
+  "spearman": 0.909
+ },
+ "coral_dhw": {
+  "field": "max_dhw",
+  "n_train": 532,
+  "n_val": 88,
+  "mae": 8.59,
+  "spearman": 0.95
+ },
+ "earthquake_def": {
+  "field": "median_mm",
+  "n_train": 378,
+  "n_val": 108,
+  "mae": 7.16,
+  "spearman": 0.458
+ },
+ "enso": {
+  "field": "sst_anomaly_c",
+  "n_train": 1608,
+  "n_val": 219,
+  "mae": 10.17,
+  "spearman": 0.901
+ },
+ "flare": {
+  "field": "xrsb_flux",
+  "n_train": 1920,
+  "n_val": 251,
+  "mae": 15.12,
+  "spearman": 0.739
+ },
+ "flood_opt": {
+  "field": "water_frac",
+  "n_train": 1866,
+  "n_val": 253,
+  "mae": 13.47,
+  "spearman": 0.857
+ },
+ "flood_water": {
+  "field": "dark_frac",
+  "n_train": 463,
+  "n_val": 63,
+  "mae": 8.5,
+  "spearman": 0.906
+ },
+ "geomagnetic": {
+  "field": "min_dst",
+  "n_train": 261,
+  "n_val": 35,
+  "mae": 11.32,
+  "spearman": 0.927
+ },
+ "gpm_nt": {
+  "field": "max_mm",
+  "n_train": 1769,
+  "n_val": 241,
+  "mae": 34.97,
+  "spearman": 0.268
+ },
+ "green_tide": {
+  "field": "frac_above",
+  "n_train": 365,
+  "n_val": 49,
+  "mae": 19.05,
+  "spearman": 0.681
+ },
+ "haze": {
+  "field": "mean_aod",
+  "n_train": 1727,
+  "n_val": 235,
+  "mae": 9.13,
+  "spearman": 0.931
+ },
+ "hurricane_opt": {
+  "field": "frac_cold",
+  "n_train": 262,
+  "n_val": 35,
+  "mae": 19.54,
+  "spearman": 0.797
+ },
+ "hurricane_rain": {
+  "field": "max_mm",
+  "n_train": 1594,
+  "n_val": 217,
+  "mae": 9.23,
+  "spearman": 0.929
+ },
+ "iod": {
+  "field": "dmi_c",
+  "n_train": 1608,
+  "n_val": 219,
+  "mae": 18.26,
+  "spearman": 0.734
+ },
+ "marine_heatwave": {
+  "field": "area_frac",
+  "n_train": 1608,
+  "n_val": 219,
+  "mae": 41.2,
+  "spearman": 0.051
+ },
+ "sanddust": {
+  "field": "mean_aod",
+  "n_train": 444,
+  "n_val": 60,
+  "mae": 7.24,
+  "spearman": 0.955
+ },
+ "sea_ice_amsr2": {
+  "field": "ice_frac_pct",
+  "n_train": 509,
+  "n_val": 132,
+  "mae": 3.76,
+  "spearman": 0.973
+ },
+ "snow_fsc": {
+  "field": "mean_fsc",
+  "n_train": 213,
+  "n_val": 29,
+  "mae": 8.93,
+  "spearman": 0.876
+ },
+ "snow_swe": {
+  "field": "mean_swe_mm",
+  "n_train": 587,
+  "n_val": 75,
+  "mae": 8.99,
+  "spearman": 0.94
+ },
+ "snowstorm": {
+  "field": "snow_cm",
+  "n_train": 1200,
+  "n_val": 1216,
+  "mae": 9.55,
+  "spearman": 0.904
+ },
+ "uvai_dust": {
+  "field": "max_uvai",
+  "n_train": 815,
+  "n_val": 97,
+  "mae": 19.52,
+  "spearman": 0.906
+ },
+ "volcano_so2": {
+  "field": "max_so2_du",
+  "n_train": 723,
+  "n_val": 76,
+  "mae": 15.2,
+  "spearman": 0.837
+ },
+ "volcano_thermal": {
+  "field": "n_hot",
+  "n_train": 555,
+  "n_val": 75,
+  "mae": 5.99,
+  "spearman": 0.981
+ },
+ "waterlogging_pct": {
+  "field": "mean_sm_percentile",
+  "n_train": 604,
+  "n_val": 80,
+  "mae": 8.65,
+  "spearman": 0.801
+ },
+ "wave": {
+  "field": "hs_max",
+  "n_train": 212,
+  "n_val": 28,
+  "mae": 11.88,
+  "spearman": 0.874
+ },
+ "wildfire": {
+  "field": "hotspots",
+  "n_train": 7758,
+  "n_val": 60,
+  "mae": 10.01,
+  "spearman": 0.973
+ },
+ "wildfire_smoke": {
+  "field": "max_uvai",
+  "n_train": 739,
+  "n_val": 82,
+  "mae": 13.04,
+  "spearman": 0.87
+ },
+ "wind_gale": {
+  "field": "max_wind_ms",
+  "n_train": 640,
+  "n_val": 78,
+  "mae": 11.18,
+  "spearman": 0.852
+ }
+}
