@@ -1,0 +1,51 @@
+{
+ "gpm_nt": {
+  "field": "mean_mm",
+  "n_train": 1769,
+  "n_val": 241,
+  "mae": 73.97,
+  "spearman": 0.912
+ },
+ "marine_heatwave": {
+  "field": "area_frac",
+  "n_train": 1608,
+  "n_val": 219,
+  "mae": 9.77,
+  "spearman": 0.934
+ },
+ "earthquake_def": {
+  "field": "median_mm",
+  "n_train": 378,
+  "n_val": 108,
+  "mae": 131.56,
+  "spearman": 0.519
+ },
+ "green_tide": {
+  "field": "frac_above",
+  "n_train": 365,
+  "n_val": 49,
+  "mae": 24.34,
+  "spearman": 0.574
+ },
+ "iod": {
+  "field": "dmi_c",
+  "n_train": 1608,
+  "n_val": 219,
+  "mae": 11.25,
+  "spearman": 0.878
+ },
+ "flare": {
+  "field": "xrsb_flux",
+  "n_train": 1920,
+  "n_val": 251,
+  "mae": 9.88,
+  "spearman": 0.903
+ },
+ "hurricane_opt": {
+  "field": "frac_cold",
+  "n_train": 262,
+  "n_val": 35,
+  "mae": 88.12,
+  "spearman": 0.59
+ }
+}
