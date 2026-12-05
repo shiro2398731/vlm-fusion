@@ -1,0 +1,8 @@
+{
+ "element": "bloom_chla",
+ "val_acc": 96.77,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 898,
+ "n_val": 62
+}

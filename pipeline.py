@@ -212,8 +212,8 @@ class ElementPipeline:
                 inner["rule_value"] = rule_value
         return {"fusion": fused.text, "meta": bundle.meta, "prediction": pred}
 
-    def _deep_scores(self, element, image_path):
-        """三路嵌入 → DeepFusion 概率（给 deep / joint 模式共用）。"""
+    def _deep_scores(self, element, image_path, stats=None):
+        """三路嵌入（+物理特征）→ DeepFusion 概率（deep / joint 共用）。"""
         import numpy as np
         import torch
         from fusion.net import DeepFusion
@@ -246,11 +246,29 @@ class ElementPipeline:
             b = ex.extract(FeatureBundle(element=element, image_path=image_path))
             v = b.semantic_vector if name == "clip" else b.visual_vector
             xs.append(torch.tensor(np.asarray(v, dtype=np.float32)).reshape(1, -1))
-        net = DeepFusion(dims, len(labels))
+        phys = None
+        phys_dim = int(ck.get("phys_dim", 0) or 0)
+        if phys_dim:
+            fields = ck.get("phys_fields") or []
+            mu = np.asarray(ck.get("phys_mu") or [0.0] * phys_dim, dtype=np.float32)
+            sd = np.asarray(ck.get("phys_sd") or [1.0] * phys_dim, dtype=np.float32)
+            sd = np.where(sd > 1e-6, sd, 1.0)
+            vals, has = [], 0.0
+            for f in fields:
+                try:
+                    v = float((stats or {}).get(f))
+                    vals.append((v - float(mu[len(vals)])) / float(sd[len(vals)]))
+                    has = 1.0
+                except (TypeError, ValueError):
+                    vals.append(0.0)
+            vals.append(has)
+            phys = torch.tensor([vals], dtype=torch.float32)
+        net = DeepFusion(dims, len(labels), hidden=int(ck.get("hidden", 256)),
+                         phys_dim=phys_dim, gate_mode=ck.get("gate_mode", "none"))
         net.load_state_dict(ck["state"])
         net.eval()
         with torch.no_grad():
-            probs = net.predict_proba(xs)[0].tolist()
+            probs = net.predict_proba(xs, phys)[0].tolist()
         pairs = sorted(zip(labels, probs), key=lambda p: -p[1])
         top, conf = pairs[0]
         extra = "Deep fusion scores: " + ", ".join("%s=%.3f" % p for p in pairs)
@@ -258,7 +276,7 @@ class ElementPipeline:
 
     def _run_deep(self, api, element, image_path, bundle):
         """深度融合网络：三路嵌入 → DeepFusion → 分数给 Qwen 协同判读。"""
-        pairs, top, conf, extra = self._deep_scores(element, image_path)
+        pairs, top, conf, extra = self._deep_scores(element, image_path, getattr(bundle, "physical_stats", None))
         fc = dict(self.cfg.get("fusion") or {})
         pred = self._predict(api, element, image_path, extra)
         base = dict(pred.get("prediction") or pred)
@@ -288,7 +306,7 @@ class ElementPipeline:
 
         守卫：joint 输出不在该元素标签集，或与高置信 deep 冲突时，回退 deep。
         """
-        pairs, top, conf, extra = self._deep_scores(element, image_path)
+        pairs, top, conf, extra = self._deep_scores(element, image_path, getattr(bundle, "physical_stats", None))
         fc = dict(self.cfg.get("fusion") or {})
         pred = self._predict_joint_local(api, element, image_path, extra)
         base = dict(pred.get("prediction") or pred)
@@ -367,7 +385,7 @@ class ElementPipeline:
     def _run_ensemble(self, api, element, image_path, bundle):
         """deep + stack 概率集成：权重来自配置或 ensembles/<el>.json。"""
         fc = dict(self.cfg.get("fusion") or {})
-        d_pairs, d_top, d_conf, d_extra = self._deep_scores(element, image_path)
+        d_pairs, d_top, d_conf, d_extra = self._deep_scores(element, image_path, getattr(bundle, "physical_stats", None))
         s_labels, s_probs, s_extra = self._stack_scores(element, image_path)
         wd = float(fc.get("w_deep", 0.5))
         deep = dict(d_pairs)
@@ -401,3 +419,4 @@ class ElementPipeline:
             return r.json()
         except Exception:
             return {"error": r.status_code, "raw": r.text[:200]}
+
