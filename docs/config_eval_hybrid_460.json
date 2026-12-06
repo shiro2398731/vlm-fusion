@@ -51,8 +51,108 @@
   "geomagnetic": {
    "n": 11,
    "ok": 10
+  },
+  "gpm_nt": {
+   "n": 12,
+   "ok": 12
+  },
+  "green_tide": {
+   "n": 11,
+   "ok": 6
+  },
+  "ground_subsidence": {
+   "n": 8,
+   "ok": 8
+  },
+  "groundwater_grace": {
+   "n": 8,
+   "ok": 8
+  },
+  "groundwater_overuse": {
+   "n": 12,
+   "ok": 12
+  },
+  "haze": {
+   "n": 12,
+   "ok": 11
+  },
+  "heatwave_lst": {
+   "n": 8,
+   "ok": 8
+  },
+  "hurricane_opt": {
+   "n": 12,
+   "ok": 8
+  },
+  "hurricane_rain": {
+   "n": 16,
+   "ok": 14
+  },
+  "iod": {
+   "n": 12,
+   "ok": 12
+  },
+  "marine_heatwave": {
+   "n": 8,
+   "ok": 8
+  },
+  "sanddust": {
+   "n": 12,
+   "ok": 12
+  },
+  "sea_ice_amsr2": {
+   "n": 16,
+   "ok": 14
+  },
+  "sea_ice_s2_arctic": {
+   "n": 8,
+   "ok": 8
+  },
+  "snow_fsc": {
+   "n": 9,
+   "ok": 8
+  },
+  "snow_swe": {
+   "n": 14,
+   "ok": 10
+  },
+  "snowstorm": {
+   "n": 16,
+   "ok": 16
+  },
+  "uvai_dust": {
+   "n": 16,
+   "ok": 16
+  },
+  "volcano_so2": {
+   "n": 14,
+   "ok": 10
+  },
+  "volcano_thermal": {
+   "n": 8,
+   "ok": 8
+  },
+  "waterlogging_pct": {
+   "n": 12,
+   "ok": 9
+  },
+  "wave": {
+   "n": 16,
+   "ok": 12
+  },
+  "wildfire": {
+   "n": 8,
+   "ok": 8
+  },
+  "wildfire_smoke": {
+   "n": 14,
+   "ok": 13
+  },
+  "wind_gale": {
+   "n": 12,
+   "ok": 9
   }
  },
- "total_ok": 139,
- "total_n": 151
+ "total_ok": 399,
+ "total_n": 445
 }
