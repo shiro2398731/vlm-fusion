@@ -1,0 +1,9 @@
+{
+ "element": "earthquake_def",
+ "val_acc": 93.52,
+ "fields": [
+  "median_mm"
+ ],
+ "n_train": 378,
+ "n_val": 108
+}

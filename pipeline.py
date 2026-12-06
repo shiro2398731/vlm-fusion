@@ -328,45 +328,100 @@ class ElementPipeline:
             base["severity_source"] = "joint_fallback_deep"
         return {"fusion": extra, "meta": bundle.meta, "prediction": base}
 
-    def _stack_scores(self, element, image_path):
+    def _stack_scores(self, element, image_path, stats=None):
         import joblib
         from features.base import FeatureBundle
         from features.extractors import (ClipProbeExtractor, DinoProbeExtractor,
                                          ResNetProbeExtractor)
         fc = dict(self.cfg.get("fusion") or {})
-        st = joblib.load(fc["stacker"])
-        labels = [str(x) for x in st["labels"]]
-        model = st["model"]
-        paths = st.get("paths") or {}
-        cache = getattr(self, "_stack_extractors", None)
-        if cache is None:
-            cache = {}
-            for name, path in paths.items():
-                if name == "clip":
-                    ex = ClipProbeExtractor(probe_path=path)
-                elif name == "dino":
-                    ex = DinoProbeExtractor(probe_path=path)
-                else:
-                    ex = ResNetProbeExtractor(probe_path=path)
-                ex.load()
-                cache[name] = ex
-            self._stack_extractors = cache
-        vec = []
-        for name in paths:
-            ex = cache[name]
-            b = ex.extract(FeatureBundle(element=element, image_path=image_path),
-                           labels=ex.labels_probe)
-            sc = b.semantic_scores if name == "clip" else b.visual_scores
-            vec.extend([float((sc or {}).get(str(l), 0.0)) for l in ex.labels_probe])
-        proba = model.predict_proba([vec])[0]
+        stacker_path = fc["stacker"]
+        is_gate = str(stacker_path).endswith(".pt")
+        if is_gate:
+            import numpy as np
+            import torch
+            from fusion.net import DeepFusion
+            st = torch.load(stacker_path, map_location="cpu")
+            labels = [str(x) for x in st["labels"]]
+            paths = st.get("paths") or {}
+            order = st.get("block_order") or list(paths)
+            cache = getattr(self, "_stack_extractors", None)
+            if cache is None:
+                cache = {}
+                for name, path in paths.items():
+                    if name == "clip":
+                        ex = ClipProbeExtractor(probe_path=path)
+                    elif name == "dino":
+                        ex = DinoProbeExtractor(probe_path=path)
+                    else:
+                        ex = ResNetProbeExtractor(probe_path=path)
+                    ex.load()
+                    cache[name] = ex
+                self._stack_extractors = cache
+            blocks = []
+            for name in order:
+                ex = cache[name]
+                b = ex.extract(FeatureBundle(element=element, image_path=image_path),
+                               labels=ex.labels_probe)
+                sc = b.semantic_scores if name == "clip" else b.visual_scores
+                blocks.append([float((sc or {}).get(str(l), 0.0)) for l in ex.labels_probe])
+            xs = [torch.tensor([blk], dtype=torch.float32) for blk in blocks]
+            fields = st.get("phys_fields") or []
+            phys = None
+            if st.get("phys_dim"):
+                mu = np.asarray(st.get("phys_mu") or [0.0] * len(fields), dtype=np.float32)
+                sd = np.asarray(st.get("phys_sd") or [1.0] * len(fields), dtype=np.float32)
+                sd = np.where(sd > 1e-6, sd, 1.0)
+                vals, has = [], 0.0
+                for i, f in enumerate(fields):
+                    try:
+                        vals.append((float((stats or {}).get(f)) - float(mu[i])) / float(sd[i]))
+                        has = 1.0
+                    except (TypeError, ValueError):
+                        vals.append(0.0)
+                vals.append(has)
+                phys = torch.tensor([vals], dtype=torch.float32)
+            net = DeepFusion(st["dims"], len(labels), hidden=int(st.get("hidden", 64)),
+                             phys_dim=int(st.get("phys_dim", 0) or 0),
+                             gate_mode=st.get("gate_mode", "none"),
+                             gate_temp=st.get("gate_temp", 1.0))
+            net.load_state_dict(st["state"])
+            net.eval()
+            with torch.no_grad():
+                proba = net.predict_proba(xs, phys)[0].tolist()
+        else:
+            st = joblib.load(stacker_path)
+            labels = [str(x) for x in st["labels"]]
+            model = st["model"]
+            paths = st.get("paths") or {}
+            cache = getattr(self, "_stack_extractors", None)
+            if cache is None:
+                cache = {}
+                for name, path in paths.items():
+                    if name == "clip":
+                        ex = ClipProbeExtractor(probe_path=path)
+                    elif name == "dino":
+                        ex = DinoProbeExtractor(probe_path=path)
+                    else:
+                        ex = ResNetProbeExtractor(probe_path=path)
+                    ex.load()
+                    cache[name] = ex
+                self._stack_extractors = cache
+            vec = []
+            for name in paths:
+                ex = cache[name]
+                b = ex.extract(FeatureBundle(element=element, image_path=image_path),
+                               labels=ex.labels_probe)
+                sc = b.semantic_scores if name == "clip" else b.visual_scores
+                vec.extend([float((sc or {}).get(str(l), 0.0)) for l in ex.labels_probe])
+            proba = model.predict_proba([vec])[0].tolist()
         extra = "Stack scores: " + ", ".join(
             "%s=%.3f" % (l, p) for l, p in zip(labels, proba))
-        return labels, proba.tolist(), extra
+        return labels, proba, extra
 
     def _run_stack(self, api, element, image_path, bundle):
         """特征层堆叠：三路探针分数 → 逻辑回归，置信度够则覆盖 Qwen。"""
         fc = dict(self.cfg.get("fusion") or {})
-        labels, probs, extra = self._stack_scores(element, image_path)
+        labels, probs, extra = self._stack_scores(element, image_path, getattr(bundle, "physical_stats", None))
         idx = int(max(range(len(probs)), key=lambda i: probs[i]))
         top, conf = labels[idx], float(probs[idx])
         pred = self._predict(api, element, image_path, "")
@@ -386,7 +441,7 @@ class ElementPipeline:
         """deep + stack 概率集成：权重来自配置或 ensembles/<el>.json。"""
         fc = dict(self.cfg.get("fusion") or {})
         d_pairs, d_top, d_conf, d_extra = self._deep_scores(element, image_path, getattr(bundle, "physical_stats", None))
-        s_labels, s_probs, s_extra = self._stack_scores(element, image_path)
+        s_labels, s_probs, s_extra = self._stack_scores(element, image_path, getattr(bundle, "physical_stats", None))
         wd = float(fc.get("w_deep", 0.5))
         deep = dict(d_pairs)
         stack = dict(zip(s_labels, s_probs))
@@ -419,4 +474,5 @@ class ElementPipeline:
             return r.json()
         except Exception:
             return {"error": r.status_code, "raw": r.text[:200]}
+
 

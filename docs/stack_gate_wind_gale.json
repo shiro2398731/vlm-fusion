@@ -1,0 +1,9 @@
+{
+ "element": "wind_gale",
+ "val_acc": 85.9,
+ "fields": [
+  "max_wind_ms"
+ ],
+ "n_train": 640,
+ "n_val": 78
+}
