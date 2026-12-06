@@ -1,0 +1,8 @@
+{
+ "element": "groundwater_grace",
+ "val_acc": 100.0,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 679,
+ "n_val": 160
+}

@@ -1,0 +1,8 @@
+{
+ "element": "volcano_so2",
+ "val_acc": 82.89,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 723,
+ "n_val": 76
+}

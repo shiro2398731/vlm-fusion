@@ -1,0 +1,8 @@
+{
+ "element": "wind_gale",
+ "val_acc": 80.77,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 640,
+ "n_val": 78
+}

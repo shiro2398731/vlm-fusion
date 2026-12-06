@@ -1,0 +1,8 @@
+{
+ "element": "sanddust",
+ "val_acc": 93.33,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 444,
+ "n_val": 60
+}

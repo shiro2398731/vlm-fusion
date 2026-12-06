@@ -1,0 +1,8 @@
+{
+ "element": "hurricane_opt",
+ "val_acc": 80.0,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 262,
+ "n_val": 35
+}

@@ -1,0 +1,8 @@
+{
+ "element": "snow_fsc",
+ "val_acc": 96.55,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 213,
+ "n_val": 29
+}

@@ -1,0 +1,8 @@
+{
+ "element": "sea_ice_amsr2",
+ "val_acc": 96.21,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 509,
+ "n_val": 132
+}

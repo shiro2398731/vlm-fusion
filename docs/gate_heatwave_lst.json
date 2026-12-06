@@ -1,0 +1,8 @@
+{
+ "element": "heatwave_lst",
+ "val_acc": 100.0,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 275,
+ "n_val": 69
+}

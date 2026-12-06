@@ -1,0 +1,8 @@
+{
+ "element": "earthquake_def",
+ "val_acc": 95.37,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 378,
+ "n_val": 108
+}

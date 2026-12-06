@@ -1,0 +1,8 @@
+{
+ "element": "wildfire_smoke",
+ "val_acc": 98.78,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 739,
+ "n_val": 82
+}

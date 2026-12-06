@@ -1,0 +1,8 @@
+{
+ "element": "flood_water",
+ "val_acc": 100.0,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 463,
+ "n_val": 63
+}

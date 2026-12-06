@@ -1,0 +1,8 @@
+{
+ "element": "uvai_dust",
+ "val_acc": 98.97,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 815,
+ "n_val": 97
+}

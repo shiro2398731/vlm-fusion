@@ -1,0 +1,8 @@
+{
+ "element": "drought_ndvi_clim",
+ "val_acc": 100.0,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 600,
+ "n_val": 120
+}
