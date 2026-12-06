@@ -51,7 +51,9 @@ def _apply_fusion(element, image_path, pred, stats=None):
             if _PIPE_CACHE:
                 _PIPE_CACHE.clear()
                 try:
+                    import gc
                     import torch
+                    gc.collect()
                     torch.cuda.empty_cache()
                 except Exception:
                     pass
