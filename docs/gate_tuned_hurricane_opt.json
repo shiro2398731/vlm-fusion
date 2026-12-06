@@ -1,0 +1,12 @@
+{
+ "element": "hurricane_opt",
+ "val_acc": 88.57,
+ "gate_temp": 1.0,
+ "lam_ent": 0.02,
+ "lam_bal": 0.1,
+ "phys_fields": [
+  "frac_cold"
+ ],
+ "n_train": 262,
+ "n_val": 35
+}

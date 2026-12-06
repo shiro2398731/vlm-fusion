@@ -1,0 +1,12 @@
+{
+ "element": "geomagnetic",
+ "val_acc": 100.0,
+ "gate_temp": 1.0,
+ "lam_ent": 0.02,
+ "lam_bal": 0.1,
+ "phys_fields": [
+  "min_dst"
+ ],
+ "n_train": 261,
+ "n_val": 35
+}

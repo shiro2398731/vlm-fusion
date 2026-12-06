@@ -1,0 +1,12 @@
+{
+ "element": "volcano_so2",
+ "val_acc": 98.68,
+ "gate_temp": 1.0,
+ "lam_ent": 0.02,
+ "lam_bal": 0.1,
+ "phys_fields": [
+  "max_so2_du"
+ ],
+ "n_train": 723,
+ "n_val": 76
+}

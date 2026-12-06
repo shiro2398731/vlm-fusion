@@ -1,0 +1,12 @@
+{
+ "element": "coastal_sla",
+ "val_acc": 93.62,
+ "gate_temp": 1.0,
+ "lam_ent": 0.05,
+ "lam_bal": 0.2,
+ "phys_fields": [
+  "mean_sla_percentile"
+ ],
+ "n_train": 1057,
+ "n_val": 94
+}

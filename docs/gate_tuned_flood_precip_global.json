@@ -1,0 +1,10 @@
+{
+ "element": "flood_precip_global",
+ "val_acc": 95.31,
+ "gate_temp": 2.0,
+ "lam_ent": 0.05,
+ "lam_bal": 0.1,
+ "phys_fields": [],
+ "n_train": 215,
+ "n_val": 64
+}

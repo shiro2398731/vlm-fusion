@@ -1,4 +1,4 @@
-# 逐元素择优：旧 deep / 门控网络按验证集选
+# 逐元素取优：旧 deep / 原门控 / 调优门控
 bloom_chla:
   enabled: true
   fusion:
@@ -17,7 +17,7 @@ coastal_sla:
   fusion:
     mode:
     - deep
-    net: outputs/fusion_nets/coastal_sla_deep.pt
+    net: outputs/fusion_nets_gate_tuned/coastal_sla_deep.pt
     tau: 0.6
 coral_dhw:
   enabled: true
@@ -73,7 +73,7 @@ flood_precip_global:
   fusion:
     mode:
     - deep
-    net: outputs/fusion_nets/flood_precip_global_deep.pt
+    net: outputs/fusion_nets_gate_tuned/flood_precip_global_deep.pt
     tau: 0.6
 flood_water:
   enabled: true
@@ -87,7 +87,7 @@ geomagnetic:
   fusion:
     mode:
     - deep
-    net: outputs/fusion_nets/geomagnetic_deep.pt
+    net: outputs/fusion_nets_gate_tuned/geomagnetic_deep.pt
     tau: 0.6
 gpm_nt:
   enabled: true
@@ -153,7 +153,7 @@ hurricane_opt:
   fusion:
     mode:
     - deep
-    net: outputs/fusion_nets/hurricane_opt_deep.pt
+    net: outputs/fusion_nets_gate_tuned/hurricane_opt_deep.pt
     tau: 0.6
 hurricane_rain:
   enabled: true
@@ -220,14 +220,14 @@ uvai_dust:
   fusion:
     mode:
     - deep
-    net: outputs/fusion_nets/uvai_dust_deep.pt
+    net: outputs/fusion_nets_gate_tuned/uvai_dust_deep.pt
     tau: 0.6
 volcano_so2:
   enabled: true
   fusion:
     mode:
     - deep
-    net: outputs/fusion_nets/volcano_so2_deep.pt
+    net: outputs/fusion_nets_gate_tuned/volcano_so2_deep.pt
     tau: 0.6
 volcano_thermal:
   enabled: true

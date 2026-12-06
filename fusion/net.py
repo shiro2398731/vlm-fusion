@@ -14,9 +14,10 @@ import torch.nn as nn
 
 class DeepFusion(nn.Module):
     def __init__(self, dims, n_classes, hidden=256, dropout=0.2,
-                 phys_dim=0, gate_mode="none"):
+                 phys_dim=0, gate_mode="none", gate_temp=1.0):
         super().__init__()
         self.gate_mode = gate_mode
+        self.gate_temp = float(gate_temp)
         self.phys_dim = phys_dim
         self.paths = nn.ModuleList([
             nn.Sequential(nn.Linear(d, hidden), nn.LayerNorm(hidden),
@@ -44,7 +45,7 @@ class DeepFusion(nn.Module):
     def gate_weights(self, xs, phys=None):
         if self.gate_mode == "dynamic":
             cat = torch.cat(xs + ([phys] if phys is not None else []), dim=1)
-            return torch.softmax(self.gate_net(cat), dim=1)
+            return torch.softmax(self.gate_net(cat) / getattr(self, "gate_temp", 1.0), dim=1)
         w = torch.softmax(self.gate, 0)
         return w.expand(xs[0].shape[0], -1)
 
