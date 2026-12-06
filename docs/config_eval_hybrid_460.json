@@ -1,0 +1,58 @@
+{
+ "elements": {
+  "bloom_chla": {
+   "n": 10,
+   "ok": 8
+  },
+  "coastal_nt": {
+   "n": 12,
+   "ok": 12
+  },
+  "coastal_sla": {
+   "n": 14,
+   "ok": 11
+  },
+  "coral_dhw": {
+   "n": 12,
+   "ok": 11
+  },
+  "drought_grace": {
+   "n": 8,
+   "ok": 8
+  },
+  "drought_ndvi_clim": {
+   "n": 8,
+   "ok": 8
+  },
+  "earthquake_def": {
+   "n": 12,
+   "ok": 12
+  },
+  "enso": {
+   "n": 12,
+   "ok": 12
+  },
+  "flare": {
+   "n": 16,
+   "ok": 12
+  },
+  "flood_opt": {
+   "n": 12,
+   "ok": 12
+  },
+  "flood_precip_global": {
+   "n": 16,
+   "ok": 15
+  },
+  "flood_water": {
+   "n": 8,
+   "ok": 8
+  },
+  "geomagnetic": {
+   "n": 11,
+   "ok": 10
+  }
+ },
+ "total_ok": 139,
+ "total_n": 151
+}
