@@ -1,0 +1,34 @@
+[
+ {
+  "element": "gpm_nt",
+  "n": 241,
+  "mae_exp": 0.1494,
+  "mae_vec": 0.0969,
+  "rho_exp": 0.9143,
+  "rho_vec": 0.9164
+ },
+ {
+  "element": "wave",
+  "n": 28,
+  "mae_exp": 0.4935,
+  "mae_vec": 0.5985,
+  "rho_exp": 0.4342,
+  "rho_vec": 0.3318
+ },
+ {
+  "element": "coral_dhw",
+  "n": 88,
+  "mae_exp": 0.034,
+  "mae_vec": 0.075,
+  "rho_exp": 0.9259,
+  "rho_vec": 0.9288
+ },
+ {
+  "element": "hurricane_rain",
+  "n": 217,
+  "mae_exp": 0.3007,
+  "mae_vec": 0.3413,
+  "rho_exp": 0.7472,
+  "rho_vec": 0.7458
+ }
+]

@@ -74,7 +74,7 @@
  {
   "element": "geomagnetic",
   "status": "ok",
-  "severity": "weak_storm",
+  "severity": "quiet",
   "source": "deep"
  },
  {
@@ -188,7 +188,7 @@
  {
   "element": "volcano_so2",
   "status": "ok",
-  "severity": "heavy",
+  "severity": "none",
   "source": "qwen"
  },
  {

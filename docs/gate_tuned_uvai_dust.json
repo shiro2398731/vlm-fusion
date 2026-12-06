@@ -1,0 +1,12 @@
+{
+ "element": "uvai_dust",
+ "val_acc": 100.0,
+ "gate_temp": 2.0,
+ "lam_ent": 0.05,
+ "lam_bal": 0.1,
+ "phys_fields": [
+  "max_uvai"
+ ],
+ "n_train": 815,
+ "n_val": 97
+}
