@@ -1,0 +1,8 @@
+{
+ "element": "waterlogging_pct",
+ "val_acc": 78.75,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 604,
+ "n_val": 80
+}

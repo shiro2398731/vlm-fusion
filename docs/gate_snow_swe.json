@@ -1,0 +1,8 @@
+{
+ "element": "snow_swe",
+ "val_acc": 94.67,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 587,
+ "n_val": 75
+}

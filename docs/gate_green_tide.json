@@ -1,0 +1,8 @@
+{
+ "element": "green_tide",
+ "val_acc": 87.76,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 365,
+ "n_val": 49
+}

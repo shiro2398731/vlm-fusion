@@ -1,0 +1,8 @@
+{
+ "element": "flood_precip_global",
+ "val_acc": 93.75,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 215,
+ "n_val": 64
+}

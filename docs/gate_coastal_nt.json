@@ -1,0 +1,8 @@
+{
+ "element": "coastal_nt",
+ "val_acc": 99.6,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 2400,
+ "n_val": 1500
+}

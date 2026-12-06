@@ -1,0 +1,8 @@
+{
+ "element": "geomagnetic",
+ "val_acc": 91.43,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 261,
+ "n_val": 35
+}

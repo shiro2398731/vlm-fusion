@@ -1,0 +1,8 @@
+{
+ "element": "coastal_sla",
+ "val_acc": 89.36,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 1057,
+ "n_val": 94
+}

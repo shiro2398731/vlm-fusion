@@ -7,7 +7,7 @@ import yaml
 from pipeline import ElementPipeline
 
 API = "http://127.0.0.1:8078"
-CFG = r"C:\vlm-fusion\configs\fusion_best.yaml"
+CFG = os.environ.get("VLM_FUSION_CONFIG", r"C:\vlm-fusion\configs\fusion_best.yaml")
 VAL = r"C:\vlmdisaster\LLaMA-Factory\data"
 OUT = r"C:\vlm-fusion\docs\best_config_smoke.json"
 

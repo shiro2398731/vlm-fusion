@@ -1,0 +1,8 @@
+{
+ "element": "haze",
+ "val_acc": 88.09,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 1727,
+ "n_val": 235
+}

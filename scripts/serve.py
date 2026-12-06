@@ -47,6 +47,14 @@ def _apply_fusion(element, image_path, pred, stats=None):
     with _PIPE_LOCK:
         pipe = _PIPE_CACHE.get(element)
         if pipe is None:
+            # 只保留最近一个元素的 pipeline，避免编码器逐元素累积占满显存
+            if _PIPE_CACHE:
+                _PIPE_CACHE.clear()
+                try:
+                    import torch
+                    torch.cuda.empty_cache()
+                except Exception:
+                    pass
             pipe = _pl.ElementPipeline.from_yaml(CONFIG_BEST, element)
             _PIPE_CACHE[element] = pipe
     fc = dict(pipe.cfg.get("fusion") or {})

@@ -1,0 +1,8 @@
+{
+ "element": "iod",
+ "val_acc": 99.09,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 1573,
+ "n_val": 219
+}

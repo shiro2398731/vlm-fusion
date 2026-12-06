@@ -1,0 +1,8 @@
+{
+ "element": "snowstorm",
+ "val_acc": 96.96,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 1200,
+ "n_val": 1216
+}

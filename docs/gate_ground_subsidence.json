@@ -1,0 +1,8 @@
+{
+ "element": "ground_subsidence",
+ "val_acc": 99.75,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 1500,
+ "n_val": 1600
+}

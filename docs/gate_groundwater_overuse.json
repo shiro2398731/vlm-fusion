@@ -1,0 +1,8 @@
+{
+ "element": "groundwater_overuse",
+ "val_acc": 99.65,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 2252,
+ "n_val": 576
+}

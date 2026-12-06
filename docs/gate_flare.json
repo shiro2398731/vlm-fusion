@@ -1,0 +1,8 @@
+{
+ "element": "flare",
+ "val_acc": 84.86,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 1826,
+ "n_val": 251
+}

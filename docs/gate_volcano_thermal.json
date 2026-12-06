@@ -1,0 +1,8 @@
+{
+ "element": "volcano_thermal",
+ "val_acc": 98.67,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 555,
+ "n_val": 75
+}

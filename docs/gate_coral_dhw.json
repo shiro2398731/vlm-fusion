@@ -1,0 +1,8 @@
+{
+ "element": "coral_dhw",
+ "val_acc": 97.73,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 532,
+ "n_val": 88
+}

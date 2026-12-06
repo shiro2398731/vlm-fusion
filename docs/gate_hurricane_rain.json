@@ -1,0 +1,8 @@
+{
+ "element": "hurricane_rain",
+ "val_acc": 97.7,
+ "gate_mode": "dynamic",
+ "phys_dim": 7,
+ "n_train": 1594,
+ "n_val": 217
+}
