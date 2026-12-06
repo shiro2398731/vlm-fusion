@@ -24,8 +24,8 @@ from fusion.net import DeepFusion
 
 VAL = r"C:\vlmdisaster\LLaMA-Factory\data"
 PROBES = r"C:\vlm-fusion\outputs\probes"
-OUT = r"C:\vlm-fusion\outputs\fusion_nets_gate"
-DOCS = r"C:\vlm-fusion\docs"
+OUT = os.environ.get("VLM_GATE_OUT", r"C:\vlm-fusion\outputs\fusion_nets_gate")
+DOCS = os.environ.get("VLM_GATE_DOCS", r"C:\vlm-fusion\docs")
 os.makedirs(OUT, exist_ok=True)
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 CAP = int(os.environ.get("CAP", "800"))
