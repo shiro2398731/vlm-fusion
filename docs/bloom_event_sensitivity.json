@@ -1,0 +1,8 @@
+{
+ "dataset": "HAEDAT China seas 2020-2022 events, 4km chla windows",
+ "n": 35,
+ "detected_not_none": 33,
+ "moderate": 33,
+ "heavy": 0,
+ "note": "按P90口径，事件窗口P90仅0.11-11.44，故模型报警但不判heavy"
+}
