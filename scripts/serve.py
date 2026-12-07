@@ -63,11 +63,11 @@ def _apply_fusion(element, image_path, pred, stats=None):
     modes = fc.get("mode") or []
     out = dict(pred)
     if "deep" in modes:
-        pairs, top, conf, _ = pipe._deep_scores(element, image_path, stats)
+        pairs, top, conf, _, xs = pipe._deep_scores(element, image_path, stats, return_feats=True)
         out["deep_conf"] = round(float(conf), 3)
         out["intensity"], out["intensity_band"] = INT.expected(pairs)
         try:
-            est = pipe._physical_estimate(element, image_path)
+            est = pipe._physical_estimate(element, image_path, xs)
             if est:
                 out["intensity_physical"] = est
         except Exception as e:
