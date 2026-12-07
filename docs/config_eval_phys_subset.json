@@ -1,0 +1,30 @@
+{
+ "elements": {
+  "coastal_sla": {
+   "n": 8,
+   "ok": 6
+  },
+  "geomagnetic": {
+   "n": 7,
+   "ok": 7
+  },
+  "gpm_nt": {
+   "n": 6,
+   "ok": 6
+  },
+  "marine_heatwave": {
+   "n": 4,
+   "ok": 4
+  },
+  "volcano_so2": {
+   "n": 8,
+   "ok": 8
+  },
+  "wave": {
+   "n": 8,
+   "ok": 5
+  }
+ },
+ "total_ok": 36,
+ "total_n": 41
+}

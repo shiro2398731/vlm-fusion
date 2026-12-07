@@ -1,0 +1,22 @@
+{
+ "elements": {
+  "bloom_chla": {
+   "n": 6,
+   "ok": 4
+  },
+  "coastal_nt": {
+   "n": 6,
+   "ok": 6
+  },
+  "coastal_sla": {
+   "n": 8,
+   "ok": 6
+  },
+  "coral_dhw": {
+   "n": 6,
+   "ok": 6
+  }
+ },
+ "total_ok": 22,
+ "total_n": 26
+}

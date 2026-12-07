@@ -212,7 +212,7 @@ class ElementPipeline:
                 inner["rule_value"] = rule_value
         return {"fusion": fused.text, "meta": bundle.meta, "prediction": pred}
 
-    def _deep_scores(self, element, image_path, stats=None):
+    def _deep_scores(self, element, image_path, stats=None, return_feats=False):
         """三路嵌入（+物理特征）→ DeepFusion 概率（deep / joint 共用）。"""
         import numpy as np
         import torch
@@ -272,9 +272,11 @@ class ElementPipeline:
         pairs = sorted(zip(labels, probs), key=lambda p: -p[1])
         top, conf = pairs[0]
         extra = "Deep fusion scores: " + ", ".join("%s=%.3f" % p for p in pairs)
+        if return_feats:
+            return pairs, top, conf, extra, xs
         return pairs, top, conf, extra
 
-    def _physical_estimate(self, element, image_path):
+    def _physical_estimate(self, element, image_path, feats=None):
         """融合特征 → 物理量回归（可选，配置 physical_regressor 时启用）。"""
         import joblib
         import numpy as np
@@ -300,12 +302,15 @@ class ElementPipeline:
                 ex.load()
                 cache[name] = ex
             self._deep_encoders = cache
-        vec = []
-        for name in ("clip", "resnet", "dino"):
-            ex = cache[name]
-            b = ex.extract(FeatureBundle(element=element, image_path=image_path))
-            v = b.semantic_vector if name == "clip" else b.visual_vector
-            vec.append(np.asarray(v, dtype=np.float32))
+        if feats is not None:
+            vec = [np.asarray(x, dtype=np.float32).reshape(-1) for x in feats]
+        else:
+            vec = []
+            for name in ("clip", "resnet", "dino"):
+                ex = cache[name]
+                b = ex.extract(FeatureBundle(element=element, image_path=image_path))
+                v = b.semantic_vector if name == "clip" else b.visual_vector
+                vec.append(np.asarray(v, dtype=np.float32))
         x = reg["scaler"].transform([np.concatenate(vec)])
         val = float(reg["model"].predict(x)[0])
         return {"value": round(val, 3), "unit": reg.get("unit", ""),
@@ -314,13 +319,13 @@ class ElementPipeline:
 
     def _run_deep(self, api, element, image_path, bundle):
         """深度融合网络：三路嵌入 → DeepFusion → 分数给 Qwen 协同判读。"""
-        pairs, top, conf, extra = self._deep_scores(element, image_path, getattr(bundle, "physical_stats", None))
+        pairs, top, conf, extra, xs = self._deep_scores(element, image_path, getattr(bundle, "physical_stats", None), return_feats=True)
         fc = dict(self.cfg.get("fusion") or {})
         pred = self._predict(api, element, image_path, extra)
         base = dict(pred.get("prediction") or pred)
         base["deep_conf"] = round(float(conf), 3)
         base["intensity"], base["intensity_band"] = INT.expected(pairs)
-        est = self._physical_estimate(element, image_path)
+        est = self._physical_estimate(element, image_path, xs)
         if est:
             base["intensity_physical"] = est
         tau = float(fc.get("tau", 0.6))
