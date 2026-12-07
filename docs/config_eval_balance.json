@@ -1,0 +1,158 @@
+{
+ "elements": {
+  "bloom_chla": {
+   "n": 6,
+   "ok": 4
+  },
+  "coastal_nt": {
+   "n": 6,
+   "ok": 6
+  },
+  "coastal_sla": {
+   "n": 8,
+   "ok": 6
+  },
+  "coral_dhw": {
+   "n": 6,
+   "ok": 6
+  },
+  "drought_grace": {
+   "n": 4,
+   "ok": 4
+  },
+  "drought_ndvi_clim": {
+   "n": 4,
+   "ok": 4
+  },
+  "earthquake_def": {
+   "n": 6,
+   "ok": 6
+  },
+  "enso": {
+   "n": 6,
+   "ok": 6
+  },
+  "flare": {
+   "n": 8,
+   "ok": 6
+  },
+  "flood_opt": {
+   "n": 6,
+   "ok": 6
+  },
+  "flood_precip_global": {
+   "n": 8,
+   "ok": 8
+  },
+  "flood_water": {
+   "n": 4,
+   "ok": 4
+  },
+  "geomagnetic": {
+   "n": 7,
+   "ok": 7
+  },
+  "gpm_nt": {
+   "n": 6,
+   "ok": 6
+  },
+  "green_tide": {
+   "n": 6,
+   "ok": 3
+  },
+  "ground_subsidence": {
+   "n": 4,
+   "ok": 4
+  },
+  "groundwater_grace": {
+   "n": 4,
+   "ok": 4
+  },
+  "groundwater_overuse": {
+   "n": 6,
+   "ok": 6
+  },
+  "haze": {
+   "n": 6,
+   "ok": 6
+  },
+  "heatwave_lst": {
+   "n": 4,
+   "ok": 4
+  },
+  "hurricane_opt": {
+   "n": 6,
+   "ok": 4
+  },
+  "hurricane_rain": {
+   "n": 8,
+   "ok": 6
+  },
+  "iod": {
+   "n": 6,
+   "ok": 6
+  },
+  "marine_heatwave": {
+   "n": 4,
+   "ok": 4
+  },
+  "sanddust": {
+   "n": 6,
+   "ok": 6
+  },
+  "sea_ice_amsr2": {
+   "n": 8,
+   "ok": 6
+  },
+  "sea_ice_s2_arctic": {
+   "n": 4,
+   "ok": 4
+  },
+  "snow_fsc": {
+   "n": 5,
+   "ok": 4
+  },
+  "snow_swe": {
+   "n": 8,
+   "ok": 5
+  },
+  "snowstorm": {
+   "n": 8,
+   "ok": 8
+  },
+  "uvai_dust": {
+   "n": 8,
+   "ok": 8
+  },
+  "volcano_so2": {
+   "n": 8,
+   "ok": 8
+  },
+  "volcano_thermal": {
+   "n": 4,
+   "ok": 4
+  },
+  "waterlogging_pct": {
+   "n": 6,
+   "ok": 5
+  },
+  "wave": {
+   "n": 8,
+   "ok": 5
+  },
+  "wildfire": {
+   "n": 4,
+   "ok": 4
+  },
+  "wildfire_smoke": {
+   "n": 8,
+   "ok": 7
+  },
+  "wind_gale": {
+   "n": 6,
+   "ok": 5
+  }
+ },
+ "total_ok": 205,
+ "total_n": 230
+}

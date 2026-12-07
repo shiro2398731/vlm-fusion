@@ -1,0 +1,122 @@
+[
+ {
+  "element": "gpm_nt",
+  "field": "mean_mm",
+  "n": 241,
+  "mae": 8.4847,
+  "std": 28.6372,
+  "mae_pct_std": 29.6,
+  "r2": 0.8227,
+  "spearman": 0.8399
+ },
+ {
+  "element": "hurricane_rain",
+  "field": "max_mm",
+  "n": 217,
+  "mae": 36.6529,
+  "std": 100.6973,
+  "mae_pct_std": 36.4,
+  "r2": 0.5921,
+  "spearman": 0.8578
+ },
+ {
+  "element": "wave",
+  "field": "hs_max",
+  "n": 28,
+  "mae": 0.9995,
+  "std": 4.9042,
+  "mae_pct_std": 20.4,
+  "r2": 0.9376,
+  "spearman": 0.9395
+ },
+ {
+  "element": "snow_fsc",
+  "field": "mean_fsc",
+  "n": 29,
+  "mae": 0.0459,
+  "std": 0.1583,
+  "mae_pct_std": 29.0,
+  "r2": 0.8264,
+  "spearman": 0.9112
+ },
+ {
+  "element": "marine_heatwave",
+  "field": "area_frac",
+  "n": 219,
+  "mae": 0.9674,
+  "std": 5.4059,
+  "mae_pct_std": 17.9,
+  "r2": 0.9461,
+  "spearman": 0.9616
+ },
+ {
+  "element": "coastal_sla",
+  "field": "mean_sla_percentile",
+  "n": 94,
+  "mae": 1.6735,
+  "std": 35.2824,
+  "mae_pct_std": 4.7,
+  "r2": 0.9961,
+  "spearman": 0.9286
+ },
+ {
+  "element": "volcano_so2",
+  "field": "max_so2_du",
+  "n": 76,
+  "mae": 1.8708,
+  "std": 5.312,
+  "mae_pct_std": 35.2,
+  "r2": 0.7827,
+  "spearman": 0.7104
+ },
+ {
+  "element": "geomagnetic",
+  "field": "min_dst",
+  "n": 35,
+  "mae": 4.9098,
+  "std": 58.4376,
+  "mae_pct_std": 8.4,
+  "r2": 0.9795,
+  "spearman": 0.9738
+ },
+ {
+  "element": "sea_ice_amsr2",
+  "field": "ice_frac_pct",
+  "n": 132,
+  "mae": 1.9094,
+  "std": 38.6052,
+  "mae_pct_std": 4.9,
+  "r2": 0.992,
+  "spearman": 0.9316
+ },
+ {
+  "element": "wind_gale",
+  "field": "max_wind_ms",
+  "n": 78,
+  "mae": 1.6727,
+  "std": 3.7554,
+  "mae_pct_std": 44.5,
+  "r2": 0.705,
+  "spearman": 0.8788
+ },
+ {
+  "element": "haze",
+  "field": "mean_aod",
+  "n": 235,
+  "mae": 0.0404,
+  "std": 0.196,
+  "mae_pct_std": 20.6,
+  "r2": 0.8904,
+  "spearman": 0.9184
+ },
+ {
+  "element": "coral_dhw",
+  "field": "max_dhw",
+  "n": 88,
+  "mae": 0.2941,
+  "std": 4.7402,
+  "mae_pct_std": 6.2,
+  "r2": 0.9886,
+  "spearman": 0.9921
+ }
+]

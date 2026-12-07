@@ -66,14 +66,14 @@ flood_opt:
   fusion:
     mode:
     - deep
-    net: outputs/fusion_nets_gate/flood_opt_deep.pt
+    net: outputs/fusion_nets_gate_bal/flood_opt_deep.pt
     tau: 0.6
 flood_precip_global:
   enabled: true
   fusion:
     mode:
     - deep
-    net: outputs/fusion_nets_gate_tuned/flood_precip_global_deep.pt
+    net: outputs/fusion_nets_gate_bal/flood_precip_global_deep.pt
     tau: 0.6
 flood_water:
   enabled: true
@@ -166,7 +166,7 @@ iod:
   fusion:
     mode:
     - deep
-    net: outputs/fusion_nets_gate/iod_deep.pt
+    net: outputs/fusion_nets_gate_bal/iod_deep.pt
     tau: 0.6
 marine_heatwave:
   enabled: true
