@@ -1,0 +1,287 @@
+[
+ {
+  "element": "bloom_chla",
+  "mean": [
+   0.24,
+   0.268,
+   0.239,
+   0.253
+  ],
+  "weight_std": 0.0271,
+  "norm_entropy": 0.9943,
+  "flag": "ok",
+  "n": 60
+ },
+ {
+  "element": "coastal_sla",
+  "mean": [
+   0.044,
+   0.257,
+   0.283,
+   0.416
+  ],
+  "weight_std": 0.1237,
+  "norm_entropy": 0.7473,
+  "flag": "ok",
+  "n": 60
+ },
+ {
+  "element": "drought_grace",
+  "mean": [
+   0.471,
+   0.528,
+   0.0,
+   0.0
+  ],
+  "weight_std": 0.0066,
+  "norm_entropy": 0.4996,
+  "flag": "uniform",
+  "n": 60
+ },
+ {
+  "element": "enso",
+  "mean": [
+   0.492,
+   0.507,
+   0.0,
+   0.0
+  ],
+  "weight_std": 0.0388,
+  "norm_entropy": 0.4919,
+  "flag": "ok",
+  "n": 60
+ },
+ {
+  "element": "flood_opt",
+  "mean": [
+   0.993,
+   0.007,
+   0.0,
+   0.0
+  ],
+  "weight_std": 0.0128,
+  "norm_entropy": 0.0177,
+  "flag": "uniform",
+  "n": 60
+ },
+ {
+  "element": "flood_precip_global",
+  "mean": [
+   0.994,
+   0.0,
+   0.006
+  ],
+  "weight_std": 0.0057,
+  "norm_entropy": 0.0305,
+  "flag": "uniform",
+  "n": 60
+ },
+ {
+  "element": "flood_water",
+  "mean": [
+   0.261,
+   0.241,
+   0.252,
+   0.246
+  ],
+  "weight_std": 0.0242,
+  "norm_entropy": 0.9959,
+  "flag": "ok",
+  "n": 60
+ },
+ {
+  "element": "geomagnetic",
+  "mean": [
+   0.031,
+   0.002,
+   0.413,
+   0.554
+  ],
+  "weight_std": 0.1378,
+  "norm_entropy": 0.4597,
+  "flag": "ok",
+  "n": 35
+ },
+ {
+  "element": "gpm_nt",
+  "mean": [
+   0.233,
+   0.245,
+   0.239,
+   0.283
+  ],
+  "weight_std": 0.1339,
+  "norm_entropy": 0.8727,
+  "flag": "ok",
+  "n": 60
+ },
+ {
+  "element": "green_tide",
+  "mean": [
+   0.163,
+   0.477,
+   0.321,
+   0.039
+  ],
+  "weight_std": 0.0987,
+  "norm_entropy": 0.7611,
+  "flag": "ok",
+  "n": 49
+ },
+ {
+  "element": "heatwave_lst",
+  "mean": [
+   0.244,
+   0.235,
+   0.26,
+   0.261
+  ],
+  "weight_std": 0.0085,
+  "norm_entropy": 0.9989,
+  "flag": "uniform",
+  "n": 60
+ },
+ {
+  "element": "hurricane_opt",
+  "mean": [
+   0.012,
+   0.457,
+   0.007,
+   0.524
+  ],
+  "weight_std": 0.0945,
+  "norm_entropy": 0.5116,
+  "flag": "ok",
+  "n": 35
+ },
+ {
+  "element": "iod",
+  "mean": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "weight_std": 0.0,
+  "norm_entropy": 0.0,
+  "flag": "uniform",
+  "n": 60
+ },
+ {
+  "element": "marine_heatwave",
+  "mean": [
+   0.26,
+   0.245,
+   0.269,
+   0.226
+  ],
+  "weight_std": 0.032,
+  "norm_entropy": 0.9895,
+  "flag": "ok",
+  "n": 60
+ },
+ {
+  "element": "sanddust",
+  "mean": [
+   0.178,
+   0.607,
+   0.215,
+   0.001
+  ],
+  "weight_std": 0.1095,
+  "norm_entropy": 0.6028,
+  "flag": "ok",
+  "n": 60
+ },
+ {
+  "element": "sea_ice_s2_arctic",
+  "mean": [
+   0.264,
+   0.24,
+   0.238,
+   0.257
+  ],
+  "weight_std": 0.0473,
+  "norm_entropy": 0.9808,
+  "flag": "ok",
+  "n": 27
+ },
+ {
+  "element": "snow_swe",
+  "mean": [
+   0.318,
+   0.492,
+   0.19,
+   0.0
+  ],
+  "weight_std": 0.1263,
+  "norm_entropy": 0.6447,
+  "flag": "ok",
+  "n": 60
+ },
+ {
+  "element": "snowstorm",
+  "mean": [
+   0.397,
+   0.331,
+   0.273,
+   0.0
+  ],
+  "weight_std": 0.1325,
+  "norm_entropy": 0.6789,
+  "flag": "ok",
+  "n": 60
+ },
+ {
+  "element": "uvai_dust",
+  "mean": [
+   0.262,
+   0.329,
+   0.167,
+   0.242
+  ],
+  "weight_std": 0.0491,
+  "norm_entropy": 0.9653,
+  "flag": "ok",
+  "n": 60
+ },
+ {
+  "element": "volcano_so2",
+  "mean": [
+   0.128,
+   0.139,
+   0.107,
+   0.626
+  ],
+  "weight_std": 0.1521,
+  "norm_entropy": 0.6156,
+  "flag": "ok",
+  "n": 60
+ },
+ {
+  "element": "wave",
+  "mean": [
+   0.252,
+   0.43,
+   0.015,
+   0.303
+  ],
+  "weight_std": 0.1002,
+  "norm_entropy": 0.7595,
+  "flag": "ok",
+  "n": 28
+ },
+ {
+  "element": "wildfire",
+  "mean": [
+   0.278,
+   0.274,
+   0.184,
+   0.263
+  ],
+  "weight_std": 0.1007,
+  "norm_entropy": 0.8943,
+  "flag": "ok",
+  "n": 60
+ }
+]
