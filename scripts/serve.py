@@ -66,6 +66,12 @@ def _apply_fusion(element, image_path, pred, stats=None):
         pairs, top, conf, _ = pipe._deep_scores(element, image_path, stats)
         out["deep_conf"] = round(float(conf), 3)
         out["intensity"], out["intensity_band"] = INT.expected(pairs)
+        try:
+            est = pipe._physical_estimate(element, image_path)
+            if est:
+                out["intensity_physical"] = est
+        except Exception as e:
+            out["physical_error"] = "%s: %s" % (type(e).__name__, str(e)[:120])
         tau = float(fc.get("tau", 0.6))
         if conf >= tau:
             out["base_severity"] = out.get("severity")

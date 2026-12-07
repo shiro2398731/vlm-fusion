@@ -18,6 +18,9 @@ coastal_sla:
     - deep
     net: outputs/fusion_nets_gate_tuned/coastal_sla_deep.pt
     tau: 0.6
+    physical_regressor: outputs/physical_regressors/coastal_sla_ridge.joblib
+    physical_field: mean_sla_percentile
+    physical_unit: '%'
 coral_dhw:
   enabled: true
   fusion:
@@ -89,6 +92,9 @@ geomagnetic:
     - deep
     net: outputs/fusion_nets_gate_tuned/geomagnetic_deep.pt
     tau: 0.6
+    physical_regressor: outputs/physical_regressors/geomagnetic_ridge.joblib
+    physical_field: min_dst
+    physical_unit: nT
 gpm_nt:
   enabled: true
   fusion:
@@ -96,6 +102,9 @@ gpm_nt:
     - deep
     net: outputs/fusion_nets_gate/gpm_nt_deep.pt
     tau: 0.6
+    physical_regressor: outputs/physical_regressors/gpm_nt_ridge.joblib
+    physical_field: mean_mm
+    physical_unit: mm
 green_tide:
   enabled: true
   fusion:
@@ -175,6 +184,9 @@ marine_heatwave:
     - deep
     net: outputs/fusion_nets_gate/marine_heatwave_deep.pt
     tau: 0.6
+    physical_regressor: outputs/physical_regressors/marine_heatwave_ridge.joblib
+    physical_field: area_frac
+    physical_unit: '%'
 sanddust:
   enabled: true
   fusion:
@@ -229,6 +241,9 @@ volcano_so2:
     - deep
     net: outputs/fusion_nets_gate_tuned/volcano_so2_deep.pt
     tau: 0.6
+    physical_regressor: outputs/physical_regressors/volcano_so2_ridge.joblib
+    physical_field: max_so2_du
+    physical_unit: DU
 volcano_thermal:
   enabled: true
   fusion:
@@ -248,6 +263,9 @@ wave:
     - deep
     net: outputs/fusion_nets_gate/wave_deep.pt
     tau: 0.6
+    physical_regressor: outputs/physical_regressors/wave_ridge.joblib
+    physical_field: hs_max
+    physical_unit: m
 wildfire:
   enabled: true
   fusion:
