@@ -24,3 +24,10 @@
 - 补样本脚本：`scripts/green_tide_clean_supplement.py`
 - 评估：`scripts/eval_green_tide_clean.py`、`outputs/green_clean_eval.log`
 - 留出集：`outputs/green_tide_clean_holdout.json`
+
+## 多日期 STAC 补样本（2026-12-07 下午）
+
+- 从 AWS earth-search STAC 取黄海 2020–2024 夏季 Sentinel-2 场景，直接窗口读 COG，补 clean_water 30 训 + 10 留出
+- 重训结果：验证集 **87.8% → 79.6%**（green_tide 25/30），clean 留出 **0/10 → 0/10**
+- 结论：多日期补 clean_water 也失败，模型仍学不到 clean_water 判据；训练集已恢复（365 张）
+- 新网保存在 `outputs/fusion_nets_gate_gt_multi2/`，仅实验记录
