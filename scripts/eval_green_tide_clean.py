@@ -17,7 +17,7 @@ from fusion.net import DeepFusion
 LF = r"C:\vlmdisaster\LLaMA-Factory\data"
 HOLD = r"C:\vlm-fusion\outputs\green_tide_clean_holdout.json"
 BASE = r"C:\vlm-fusion\outputs\fusion_nets_gate\green_tide_deep.pt"
-NEW = r"C:\vlm-fusion\outputs\fusion_nets_gate_gt_clean\green_tide_deep.pt"
+NEW = r"C:\vlm-fusion\outputs\fusion_nets_gate_gt_multi\green_tide_deep.pt"
 
 
 def predict(net_path, rows):
