@@ -274,6 +274,44 @@ class ElementPipeline:
         extra = "Deep fusion scores: " + ", ".join("%s=%.3f" % p for p in pairs)
         return pairs, top, conf, extra
 
+    def _physical_estimate(self, element, image_path):
+        """融合特征 → 物理量回归（可选，配置 physical_regressor 时启用）。"""
+        import joblib
+        import numpy as np
+        import torch
+        from features.base import FeatureBundle
+        from features.extractors import (ClipProbeExtractor, ResNetProbeExtractor,
+                                         DinoProbeExtractor)
+        fc = dict(self.cfg.get("fusion") or {})
+        path = fc.get("physical_regressor")
+        if not path:
+            return None
+        reg = joblib.load(path)
+        cache = getattr(self, "_deep_encoders", None)
+        if cache is None:
+            cache = {}
+            for name, p in (reg.get("paths") or {}).items():
+                if name == "clip":
+                    ex = ClipProbeExtractor(probe_path=p)
+                elif name == "resnet":
+                    ex = ResNetProbeExtractor(probe_path=p)
+                else:
+                    ex = DinoProbeExtractor(probe_path=p)
+                ex.load()
+                cache[name] = ex
+            self._deep_encoders = cache
+        vec = []
+        for name in ("clip", "resnet", "dino"):
+            ex = cache[name]
+            b = ex.extract(FeatureBundle(element=element, image_path=image_path))
+            v = b.semantic_vector if name == "clip" else b.visual_vector
+            vec.append(np.asarray(v, dtype=np.float32))
+        x = reg["scaler"].transform([np.concatenate(vec)])
+        val = float(reg["model"].predict(x)[0])
+        return {"value": round(val, 3), "unit": reg.get("unit", ""),
+                "field": reg.get("field", ""), "model": "ridge",
+                "val_mae": reg.get("mae"), "val_r2": reg.get("r2")}
+
     def _run_deep(self, api, element, image_path, bundle):
         """深度融合网络：三路嵌入 → DeepFusion → 分数给 Qwen 协同判读。"""
         pairs, top, conf, extra = self._deep_scores(element, image_path, getattr(bundle, "physical_stats", None))
@@ -282,6 +320,9 @@ class ElementPipeline:
         base = dict(pred.get("prediction") or pred)
         base["deep_conf"] = round(float(conf), 3)
         base["intensity"], base["intensity_band"] = INT.expected(pairs)
+        est = self._physical_estimate(element, image_path)
+        if est:
+            base["intensity_physical"] = est
         tau = float(fc.get("tau", 0.6))
         if conf >= tau:
             base["base_severity"] = base.get("severity")
