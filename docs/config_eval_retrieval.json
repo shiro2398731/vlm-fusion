@@ -1,0 +1,18 @@
+{
+ "elements": {
+  "coral_dhw": {
+   "n": 6,
+   "ok": 6
+  },
+  "gpm_nt": {
+   "n": 6,
+   "ok": 6
+  },
+  "wave": {
+   "n": 8,
+   "ok": 5
+  }
+ },
+ "total_ok": 17,
+ "total_n": 20
+}
