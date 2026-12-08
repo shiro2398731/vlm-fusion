@@ -31,3 +31,14 @@
 - 重训结果：验证集 **87.8% → 79.6%**（green_tide 25/30），clean 留出 **0/10 → 0/10**
 - 结论：多日期补 clean_water 也失败，模型仍学不到 clean_water 判据；训练集已恢复（365 张）
 - 新网保存在 `outputs/fusion_nets_gate_gt_multi2/`，仅实验记录
+
+## 独立日期训练复评（2026-12-08）
+
+用 green_tide_hold 的独立日期训练集（283 张，clean 14）重训门控网，在独立日期 val（131 张，clean 16）上评估：
+
+- 总体 76.3%
+- green_tide 60/64
+- patchy 40/51
+- clean_water **0/16**
+
+结论：即使训练/验证日期完全分开，clean_water 仍学不会；当前 clean 训练样本（14 张）和特征不足以支撑这一类。日期不是原因，样本与特征才是。
