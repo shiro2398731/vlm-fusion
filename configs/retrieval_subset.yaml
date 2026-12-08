@@ -1,0 +1,294 @@
+bloom_chla:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/bloom_chla_deep.pt
+    tau: 0.6
+coastal_nt:
+  enabled: false
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/coastal_nt_stack.joblib
+coastal_sla:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate_tuned/coastal_sla_deep.pt
+    tau: 0.6
+    physical_regressor: outputs/physical_regressors/coastal_sla_ridge.joblib
+    physical_field: mean_sla_percentile
+    physical_unit: '%'
+coral_dhw:
+  enabled: true
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/coral_dhw_stack.joblib
+    retrieval_appendix: outputs/retrieval_index/coral_dhw.npz
+drought_grace:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/drought_grace_deep.pt
+    tau: 0.6
+drought_ndvi_clim:
+  enabled: false
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/drought_ndvi_clim_stack.joblib
+earthquake_def:
+  enabled: false
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers_gate/earthquake_def_gate.pt
+    tau: 0.0
+enso:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/enso_deep.pt
+    tau: 0.6
+flare:
+  enabled: false
+  fusion:
+    mode:
+    - decision
+    tau: 0.6
+    source: visual
+  visual:
+    extractor: dinov2_probe
+    probe_path: outputs/probes/flare_dinov2_probe.joblib
+flood_opt:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate_bal/flood_opt_deep.pt
+    tau: 0.6
+flood_precip_global:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate_bal/flood_precip_global_deep.pt
+    tau: 0.6
+flood_water:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/flood_water_deep.pt
+    tau: 0.6
+geomagnetic:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate_tuned/geomagnetic_deep.pt
+    tau: 0.6
+    physical_regressor: outputs/physical_regressors/geomagnetic_ridge.joblib
+    physical_field: min_dst
+    physical_unit: nT
+gpm_nt:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/gpm_nt_deep.pt
+    tau: 0.6
+    physical_regressor: outputs/physical_regressors/gpm_nt_ridge.joblib
+    physical_field: mean_mm
+    physical_unit: mm
+    retrieval_appendix: outputs/retrieval_index/gpm_nt.npz
+green_tide:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/green_tide_deep.pt
+    tau: 0.6
+ground_subsidence:
+  enabled: false
+  fusion:
+    mode:
+    - decision
+    rule:
+      field: median_mm
+      abs: true
+      bands:
+      - max: 5.0
+        label: stable
+      - label: subsidence
+groundwater_grace:
+  enabled: false
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/groundwater_grace_stack.joblib
+groundwater_overuse:
+  enabled: false
+  fusion:
+    mode:
+    - decision
+    rule:
+      field: median_mm
+      abs: true
+      bands:
+      - max: 5.0
+        label: stable
+      - max: 10.0
+        label: slight_subsidence
+      - label: obvious_subsidence
+haze:
+  enabled: false
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers_gate/haze_gate.pt
+    tau: 0.0
+heatwave_lst:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/heatwave_lst_deep.pt
+    tau: 0.6
+hurricane_opt:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate_tuned/hurricane_opt_deep.pt
+    tau: 0.6
+hurricane_rain:
+  enabled: false
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers_gate/hurricane_rain_gate.pt
+    tau: 0.0
+iod:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate_bal/iod_deep.pt
+    tau: 0.6
+marine_heatwave:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/marine_heatwave_deep.pt
+    tau: 0.6
+    physical_regressor: outputs/physical_regressors/marine_heatwave_ridge.joblib
+    physical_field: area_frac
+    physical_unit: '%'
+sanddust:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/sanddust_deep.pt
+    tau: 0.6
+sea_ice_amsr2:
+  enabled: false
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/sea_ice_amsr2_stack.joblib
+sea_ice_s2_arctic:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/sea_ice_s2_arctic_deep.pt
+    tau: 0.6
+snow_fsc:
+  enabled: false
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/snow_fsc_stack.joblib
+snow_swe:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/snow_swe_deep.pt
+    tau: 0.6
+snowstorm:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/snowstorm_deep.pt
+    tau: 0.6
+uvai_dust:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate_tuned/uvai_dust_deep.pt
+    tau: 0.6
+volcano_so2:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate_tuned/volcano_so2_deep.pt
+    tau: 0.6
+    physical_regressor: outputs/physical_regressors/volcano_so2_ridge.joblib
+    physical_field: max_so2_du
+    physical_unit: DU
+volcano_thermal:
+  enabled: false
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers_gate/volcano_thermal_gate.pt
+    tau: 0.0
+waterlogging_pct:
+  enabled: false
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/waterlogging_pct_stack.joblib
+wave:
+  enabled: true
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/wave_deep.pt
+    tau: 0.6
+    physical_regressor: outputs/physical_regressors/wave_ridge.joblib
+    physical_field: hs_max
+    physical_unit: m
+    retrieval_appendix: outputs/retrieval_index/wave.npz
+wildfire:
+  enabled: false
+  fusion:
+    mode:
+    - deep
+    net: outputs/fusion_nets_gate/wildfire_deep.pt
+    tau: 0.6
+wildfire_smoke:
+  enabled: false
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers/wildfire_smoke_stack.joblib
+wind_gale:
+  enabled: false
+  fusion:
+    mode:
+    - stack
+    stacker: outputs/stackers_gate/wind_gale_gate.pt
+    tau: 0.0
