@@ -21,7 +21,7 @@ PROBES = r"C:\vlm-fusion\outputs\probes"
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 CAP = 800
 EPOCHS = 60
-ELS = ["volcano_so2", "snow_swe"]
+ELS = ["coastal_sla", "snowstorm"]
 
 
 def all_rows(el):
