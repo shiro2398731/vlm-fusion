@@ -16,10 +16,11 @@ from features.extractors import ClipProbeExtractor, DinoProbeExtractor, ResNetPr
 LF = r"C:\vlmdisaster\LLaMA-Factory\data"
 PROBES = r"C:\vlm-fusion\outputs\probes"
 API = "http://127.0.0.1:8078/api/predict"
-OUT = r"C:\vlm-fusion\docs\retrieval_appendix.json"
+OUT = os.environ.get("RET_OUT", r"C:\vlm-fusion\docs\retrieval_appendix.json")
 CAP = 800
-TOP_K = 5
-ELS = ["coral_dhw"]
+TOP_K = int(os.environ.get("RET_TOPK", "5"))
+VAL_CAP = int(os.environ.get("RET_CAP", "10"))
+ELS = os.environ.get("RET_ELS", "coral_dhw").split(",")
 
 
 def load(el, split, cap_n=CAP):
@@ -70,7 +71,7 @@ def predict(el, img, extra=""):
 
 
 def run(el):
-    tr, va = load(el, ""), load(el, "_val", 10)
+    tr, va = load(el, ""), load(el, "_val", VAL_CAP)
     Xtr, Xva = embed(el, tr), embed(el, va)
     ytr = [r["label"] for r in tr]
     base_ok = app_ok = n = 0
