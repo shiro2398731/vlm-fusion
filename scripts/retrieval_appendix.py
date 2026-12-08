@@ -70,7 +70,7 @@ def predict(el, img, extra=""):
 
 
 def run(el):
-    tr, va = load(el, ""), load(el, "_val", 2)
+    tr, va = load(el, ""), load(el, "_val", 100000)
     Xtr, Xva = embed(el, tr), embed(el, va)
     ytr = [r["label"] for r in tr]
     base_ok = app_ok = n = 0
