@@ -128,7 +128,7 @@
  {
   "element": "hurricane_rain",
   "status": "ok",
-  "severity": "heavy_rainstorm",
+  "severity": "rainstorm",
   "source": "stack"
  },
  {

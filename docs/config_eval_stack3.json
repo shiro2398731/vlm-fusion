@@ -1,0 +1,18 @@
+{
+ "elements": {
+  "haze": {
+   "n": 6,
+   "ok": 6
+  },
+  "hurricane_rain": {
+   "n": 8,
+   "ok": 7
+  },
+  "volcano_thermal": {
+   "n": 4,
+   "ok": 4
+  }
+ },
+ "total_ok": 17,
+ "total_n": 18
+}
