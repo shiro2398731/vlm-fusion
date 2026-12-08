@@ -1,0 +1,158 @@
+{
+ "elements": {
+  "bloom_chla": {
+   "n": 14,
+   "ok": 12
+  },
+  "coastal_nt": {
+   "n": 18,
+   "ok": 18
+  },
+  "coastal_sla": {
+   "n": 20,
+   "ok": 16
+  },
+  "coral_dhw": {
+   "n": 18,
+   "ok": 17
+  },
+  "drought_grace": {
+   "n": 12,
+   "ok": 12
+  },
+  "drought_ndvi_clim": {
+   "n": 12,
+   "ok": 12
+  },
+  "earthquake_def": {
+   "n": 18,
+   "ok": 18
+  },
+  "enso": {
+   "n": 18,
+   "ok": 18
+  },
+  "flare": {
+   "n": 24,
+   "ok": 17
+  },
+  "flood_opt": {
+   "n": 18,
+   "ok": 18
+  },
+  "flood_precip_global": {
+   "n": 23,
+   "ok": 23
+  },
+  "flood_water": {
+   "n": 12,
+   "ok": 12
+  },
+  "geomagnetic": {
+   "n": 15,
+   "ok": 15
+  },
+  "gpm_nt": {
+   "n": 18,
+   "ok": 18
+  },
+  "green_tide": {
+   "n": 15,
+   "ok": 10
+  },
+  "ground_subsidence": {
+   "n": 12,
+   "ok": 12
+  },
+  "groundwater_grace": {
+   "n": 12,
+   "ok": 12
+  },
+  "groundwater_overuse": {
+   "n": 18,
+   "ok": 18
+  },
+  "haze": {
+   "n": 18,
+   "ok": 16
+  },
+  "heatwave_lst": {
+   "n": 12,
+   "ok": 12
+  },
+  "hurricane_opt": {
+   "n": 17,
+   "ok": 12
+  },
+  "hurricane_rain": {
+   "n": 24,
+   "ok": 21
+  },
+  "iod": {
+   "n": 18,
+   "ok": 18
+  },
+  "marine_heatwave": {
+   "n": 12,
+   "ok": 12
+  },
+  "sanddust": {
+   "n": 18,
+   "ok": 16
+  },
+  "sea_ice_amsr2": {
+   "n": 24,
+   "ok": 21
+  },
+  "sea_ice_s2_arctic": {
+   "n": 12,
+   "ok": 12
+  },
+  "snow_fsc": {
+   "n": 13,
+   "ok": 12
+  },
+  "snow_swe": {
+   "n": 20,
+   "ok": 16
+  },
+  "snowstorm": {
+   "n": 24,
+   "ok": 24
+  },
+  "uvai_dust": {
+   "n": 24,
+   "ok": 24
+  },
+  "volcano_so2": {
+   "n": 20,
+   "ok": 20
+  },
+  "volcano_thermal": {
+   "n": 12,
+   "ok": 12
+  },
+  "waterlogging_pct": {
+   "n": 18,
+   "ok": 12
+  },
+  "wave": {
+   "n": 18,
+   "ok": 14
+  },
+  "wildfire": {
+   "n": 12,
+   "ok": 12
+  },
+  "wildfire_smoke": {
+   "n": 20,
+   "ok": 19
+  },
+  "wind_gale": {
+   "n": 18,
+   "ok": 16
+  }
+ },
+ "total_ok": 599,
+ "total_n": 651
+}
