@@ -19,7 +19,7 @@ API = "http://127.0.0.1:8078/api/predict"
 OUT = r"C:\vlm-fusion\docs\retrieval_appendix.json"
 CAP = 800
 TOP_K = 5
-ELS = ["gpm_nt", "wave", "coral_dhw"]
+ELS = ["coral_dhw"]
 
 
 def load(el, split, cap_n=CAP):
@@ -70,7 +70,7 @@ def predict(el, img, extra=""):
 
 
 def run(el):
-    tr, va = load(el, ""), load(el, "_val", 100000)
+    tr, va = load(el, ""), load(el, "_val", 10)
     Xtr, Xva = embed(el, tr), embed(el, va)
     ytr = [r["label"] for r in tr]
     base_ok = app_ok = n = 0

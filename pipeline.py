@@ -317,10 +317,43 @@ class ElementPipeline:
                 "field": reg.get("field", ""), "model": "ridge",
                 "val_mae": reg.get("mae"), "val_r2": reg.get("r2")}
 
+    def _retrieval_appendix(self, element, image_path, feats=None, k=5):
+        """可选的检索式参考案例：向量只做索引，标签作为参考文本进提示词。"""
+        import numpy as np
+        fc = dict(self.cfg.get("fusion") or {})
+        path = fc.get("retrieval_appendix")
+        if not path:
+            return ""
+        d = np.load(path, allow_pickle=True)
+        emb = d["emb"]
+        labels = [str(x) for x in d["labels"]]
+        if feats is None:
+            cache = getattr(self, "_deep_encoders", None)
+            if cache is None:
+                return ""
+            vec = []
+            for name in ("clip", "resnet", "dino"):
+                ex = cache[name]
+                b = ex.extract(FeatureBundle(element=element, image_path=image_path))
+                v = b.semantic_vector if name == "clip" else b.visual_vector
+                vec.append(np.asarray(v, dtype=np.float32))
+            q = np.concatenate(vec)
+        else:
+            q = np.concatenate([np.asarray(x, dtype=np.float32).reshape(-1) for x in feats])
+        q = q / (np.linalg.norm(q) + 1e-8)
+        sims = emb @ q
+        idx = np.argsort(-sims)[:k]
+        refs = "; ".join("%s (%.2f)" % (labels[j], float(sims[j])) for j in idx)
+        return ("Reference cases retrieved from the training set by feature similarity: "
+                + refs + ". Use them only as supporting reference; the image and measurements decide.")
+
     def _run_deep(self, api, element, image_path, bundle):
         """深度融合网络：三路嵌入 → DeepFusion → 分数给 Qwen 协同判读。"""
         pairs, top, conf, extra, xs = self._deep_scores(element, image_path, getattr(bundle, "physical_stats", None), return_feats=True)
         fc = dict(self.cfg.get("fusion") or {})
+        app = self._retrieval_appendix(element, image_path, xs)
+        if app:
+            extra = extra + "\n" + app
         pred = self._predict(api, element, image_path, extra)
         base = dict(pred.get("prediction") or pred)
         base["deep_conf"] = round(float(conf), 3)
