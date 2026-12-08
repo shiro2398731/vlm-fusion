@@ -149,7 +149,8 @@ haze:
   fusion:
     mode:
     - stack
-    stacker: outputs/stackers/haze_stack.joblib
+    stacker: outputs/stackers_gate/haze_gate.pt
+    tau: 0.0
 heatwave_lst:
   enabled: true
   fusion:
@@ -169,7 +170,8 @@ hurricane_rain:
   fusion:
     mode:
     - stack
-    stacker: outputs/stackers/hurricane_rain_stack.joblib
+    stacker: outputs/stackers_gate/hurricane_rain_gate.pt
+    tau: 0.0
 iod:
   enabled: true
   fusion:
@@ -249,7 +251,8 @@ volcano_thermal:
   fusion:
     mode:
     - stack
-    stacker: outputs/stackers/volcano_thermal_stack.joblib
+    stacker: outputs/stackers_gate/volcano_thermal_gate.pt
+    tau: 0.0
 waterlogging_pct:
   enabled: true
   fusion:

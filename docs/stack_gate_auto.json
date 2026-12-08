@@ -1,0 +1,97 @@
+[
+ {
+  "element": "coastal_nt",
+  "lr": 99.92,
+  "gate": 99.83,
+  "fields": [],
+  "adopted": false
+ },
+ {
+  "element": "coral_dhw",
+  "lr": 97.73,
+  "gate": 97.73,
+  "fields": [
+   "max_dhw"
+  ],
+  "adopted": false
+ },
+ {
+  "element": "drought_ndvi_clim",
+  "lr": 100.0,
+  "gate": 100.0,
+  "fields": [],
+  "adopted": false
+ },
+ {
+  "element": "groundwater_grace",
+  "lr": 100.0,
+  "gate": 100.0,
+  "fields": [],
+  "adopted": false
+ },
+ {
+  "element": "haze",
+  "lr": 93.19,
+  "gate": 94.04,
+  "fields": [
+   "mean_aod"
+  ],
+  "adopted": true
+ },
+ {
+  "element": "hurricane_rain",
+  "lr": 92.63,
+  "gate": 94.47,
+  "fields": [
+   "max_mm"
+  ],
+  "adopted": true
+ },
+ {
+  "element": "sea_ice_amsr2",
+  "lr": 94.7,
+  "gate": 90.15,
+  "fields": [
+   "ice_frac_pct",
+   "mean_conc_pct"
+  ],
+  "adopted": false
+ },
+ {
+  "element": "snow_fsc",
+  "lr": 96.55,
+  "gate": 96.55,
+  "fields": [
+   "mean_fsc"
+  ],
+  "adopted": false
+ },
+ {
+  "element": "waterlogging_pct",
+  "lr": 81.25,
+  "gate": 80.0,
+  "fields": [
+   "mean_sm_percentile"
+  ],
+  "adopted": false
+ },
+ {
+  "element": "volcano_thermal",
+  "lr": 97.33,
+  "gate": 98.67,
+  "fields": [
+   "n_points",
+   "n_hot"
+  ],
+  "adopted": true
+ },
+ {
+  "element": "wildfire_smoke",
+  "lr": 96.34,
+  "gate": 93.9,
+  "fields": [
+   "max_uvai"
+  ],
+  "adopted": false
+ }
+]
