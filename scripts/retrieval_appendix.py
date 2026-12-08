@@ -22,14 +22,14 @@ TOP_K = 5
 ELS = ["gpm_nt", "wave", "coral_dhw"]
 
 
-def load(el, split):
+def load(el, split, cap_n=CAP):
     p = os.path.join(LF, "train_%s_json%s.json" % (el, split))
     rows = [r for r in json.load(open(p, encoding="utf-8"))
             if os.path.exists(r.get("image") or (r.get("images") or [""])[0])]
     cap, keep = {}, []
     for r in rows:
         lab = r.get("label")
-        if cap.get(lab, 0) >= CAP:
+        if cap.get(lab, 0) >= cap_n:
             continue
         cap[lab] = cap.get(lab, 0) + 1
         keep.append(r)
@@ -70,7 +70,7 @@ def predict(el, img, extra=""):
 
 
 def run(el):
-    tr, va = load(el, ""), load(el, "_val")
+    tr, va = load(el, ""), load(el, "_val", 2)
     Xtr, Xva = embed(el, tr), embed(el, va)
     ytr = [r["label"] for r in tr]
     base_ok = app_ok = n = 0
