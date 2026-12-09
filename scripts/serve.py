@@ -238,6 +238,8 @@ def _run_predict(model, proc, prompt, img_path, extra_text="", rep_penalty=1.05,
     with torch.no_grad():
         out = model.generate(**inp, max_new_tokens=320, do_sample=False, repetition_penalty=rep_penalty)
     raw = proc.tokenizer.decode(out[0][inp["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+    del inp, out
+    torch.cuda.empty_cache()
     return parse_json(raw), raw
 
 
