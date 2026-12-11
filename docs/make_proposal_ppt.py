@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""课题描述 PPT（6 页）。"""
+"""课题描述 PPT（5 页）：题目 / 背景 / 大纲+增量 / 进度 / 风险。"""
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
@@ -53,7 +53,7 @@ def footer(s, n):
     box(s, 11.9, 7.05, 0.8, 0.3, str(n), 10, RGBColor(0x9A, 0x9A, 0x9A), align=PP_ALIGN.RIGHT)
 
 
-def bullets(s, x, y, w, items, size=17, gap=0.58):
+def bullets(s, x, y, w, items, size=16, gap=0.55):
     for i, item in enumerate(items):
         tb = s.shapes.add_textbox(Inches(x), Inches(y + i * gap), Inches(w), Inches(0.5))
         tf = tb.text_frame; tf.word_wrap = True
@@ -62,7 +62,7 @@ def bullets(s, x, y, w, items, size=17, gap=0.58):
         r.font.size = Pt(size); r.font.name = FONT; r.font.color.rgb = GRAY
 
 
-def table(s, x, y, w, h, rows, col_w=None, size=13):
+def table(s, x, y, w, h, rows, col_w=None, size=12, align_center=True):
     shape = s.shapes.add_table(len(rows), len(rows[0]), Inches(x), Inches(y), Inches(w), Inches(h))
     tbl = shape.table
     if col_w:
@@ -74,14 +74,14 @@ def table(s, x, y, w, h, rows, col_w=None, size=13):
             cell = tbl.cell(ri, ci)
             cell.text = str(val)
             for p in cell.text_frame.paragraphs:
-                p.alignment = PP_ALIGN.CENTER if ci else PP_ALIGN.LEFT
+                p.alignment = (PP_ALIGN.CENTER if ci else PP_ALIGN.LEFT) if align_center else PP_ALIGN.LEFT
                 for r in p.runs:
                     r.font.size = Pt(size); r.font.name = FONT
                     r.font.color.rgb = WHITE if ri == 0 else NAVY
                     r.font.bold = (ri == 0)
             cell.fill.solid()
             cell.fill.fore_color.rgb = NAVY if ri == 0 else (LIGHT if ri % 2 else WHITE)
-            cell.margin_top = Inches(0.04); cell.margin_bottom = Inches(0.04)
+            cell.margin_top = Inches(0.03); cell.margin_bottom = Inches(0.03)
 
 
 # 1 封面
@@ -109,65 +109,55 @@ box(s, 6.9, 4.75, 5.8, 1.5,
     "意义：统一识别与评测，\n为灾害监测提供可部署、\n可复核的智能判读能力。", 17, TEAL, True)
 footer(s, 2)
 
-# 3 实现大纲
+# 3 技术路线大纲 + 版本增量
 s = slide()
-header(s, "实现大纲", "一个目标，四个模块")
-box(s, 0.7, 1.4, 12.0, 0.5,
-    "目标：构建可配置的遥感灾害元素识别框架，输出灾种、强度与判据，支持统一评测与部署。", 15, NAVY, True)
+header(s, "技术路线与版本增量", "四个模块，三代迭代")
+box(s, 0.7, 1.38, 12.0, 0.4,
+    "目标：可配置框架，覆盖 38 元素，输出灾种、强度与判据，支持统一评测与部署。", 13, NAVY, True)
+# 左侧大纲
+box(s, 0.7, 1.95, 5.6, 0.35, "实现大纲", 14, TEAL, True)
 mods = [
-    ("01", "元素与数据体系", "38 元素分类；物理指数渲染；标签阈值与口径统一"),
-    ("02", "多路特征与融合", "CLIP / ResNet / DINOv2 + 物理特征；逐样本自适应门控"),
-    ("03", "物理强度与 VLM", "强度回归；Qwen 协同判读；分数文本与图像联合"),
-    ("04", "评测与部署", "230/445/660 扩测；日期独立验证；API 服务"),
+    ("01", "元素与数据", "38 元素分类；指数渲染；标签口径"),
+    ("02", "特征与融合", "CLIP/ResNet/DINOv2 + 物理；门控"),
+    ("03", "强度与 VLM", "物理强度回归；Qwen 协同判读"),
+    ("04", "评测与部署", "230/445/660；日期独立；API"),
 ]
 for i, (num, name, desc) in enumerate(mods):
-    x = 0.7 + (i % 2) * 6.15
-    y = 2.1 + (i // 2) * 2.25
-    card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(5.85), Inches(1.95))
+    y = 2.35 + i * 0.95
+    card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.7), Inches(y), Inches(5.55), Inches(0.82))
     card.fill.solid(); card.fill.fore_color.rgb = LIGHT; card.line.fill.background()
-    box(s, x + 0.25, y + 0.15, 0.8, 0.5, num, 22, TEAL, True)
-    box(s, x + 1.05, y + 0.18, 4.5, 0.4, name, 17, NAVY, True)
-    box(s, x + 0.25, y + 0.75, 5.3, 1.0, desc, 12, GRAY)
+    box(s, 0.85, y + 0.12, 0.5, 0.35, num, 15, TEAL, True)
+    box(s, 1.35, y + 0.08, 1.8, 0.35, name, 14, NAVY, True)
+    box(s, 3.15, y + 0.1, 3.0, 0.6, desc, 10, GRAY)
+# 右侧版本增量
+box(s, 6.55, 1.95, 6.0, 0.35, "版本增量", 14, TEAL, True)
+rows = [["版本", "关键改动", "结果"],
+        ["V1", "单元素单模型\n固定流程", "195/230"],
+        ["V2", "逐样本门控\n+ stack 门控", "206/230\n408/445 · 603/651"],
+        ["V3", "补样本 / 向量注入\n检索式附录", "补样本封存\n向量未成立；附录 +55"]]
+table(s, 6.55, 2.35, 6.05, 2.95, rows, [0.8, 2.4, 2.3], size=10)
+box(s, 6.55, 5.55, 6.05, 1.0,
+    "V3 说明：补样本与向量直接注入是负结果；检索式附录（232→287）可选、默认关。", 11, GRAY)
 footer(s, 3)
 
-# 4 技术路线
+# 4 进度安排（详细）
 s = slide()
-header(s, "技术路线", "从指数图到可解释判读")
-stages = [("指数图", "单/多通道渲染"), ("特征提取", "三路视觉 + 物理"), ("自适应融合", "逐样本权重"),
-          ("判读输出", "类别/强度/判据"), ("评测部署", "扩测 + API")]
-x = 0.55
-for i, (name, desc) in enumerate(stages):
-    w = 2.0
-    card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(1.8), Inches(w), Inches(1.35))
-    card.fill.solid(); card.fill.fore_color.rgb = NAVY if i in (2, 3) else LIGHT
-    card.line.fill.background()
-    box(s, x + 0.1, 1.95, w - 0.2, 0.4, name, 16, WHITE if i in (2, 3) else NAVY, True)
-    box(s, x + 0.1, 2.45, w - 0.2, 0.5, desc, 11, WHITE if i in (2, 3) else GRAY)
-    if i < len(stages) - 1:
-        box(s, x + w + 0.02, 2.3, 0.3, 0.4, "›", 24, TEAL, True, PP_ALIGN.CENTER)
-    x += w + 0.32
-bullets(s, 0.7, 3.65, 12.0, [
-    "特征：三路视觉嵌入 + 物理统计量，统一投影后进融合层",
-    "融合：门控按样本分配权重，熵与均衡约束防止退化",
-    "判读：分类头与物理强度回归，Qwen 负责文本化判读与复核",
-    "评测：同分布、日期独立、外部数据三种口径分开报告",
-], 15, 0.6)
+header(s, "进度安排", "8 周，逐周有交付物")
+rows = [["周", "任务", "交付物 / 验收"],
+        ["W1", "元素体系梳理、标签口径确认", "38 元素清单与阈值表"],
+        ["W2", "数据渲染与训练集整理", "各元素样本与划分"],
+        ["W3", "三路特征提取与融合层搭建", "特征缓存、门控网"],
+        ["W4", "自适应门控训练与调优", "230 口径验证 ≥200"],
+        ["W5", "物理强度回归与 API 接入", "强度输出与一致性检查"],
+        ["W6", "扩测与日期独立验证", "445/660 报告、边界文档"],
+        ["W7", "论文图表与阶段报告", "图表、报告初稿"],
+        ["W8", "答辩材料与演示", "PPT、演示、交付包"]]
+table(s, 0.7, 1.4, 12.0, 4.6, rows, [0.7, 4.3, 5.0], size=12)
+box(s, 0.7, 6.2, 12.0, 0.6,
+    "里程碑：W4 门控达标；W6 扩测完成；W8 答辩材料齐。负结果同步进文档。", 13, TEAL, True)
 footer(s, 4)
 
-# 5 进度与成果
-s = slide()
-header(s, "进度安排与预期成果", "先试点，再铺开")
-rows = [["阶段", "任务", "产出"],
-        ["第 1–2 周", "框架梳理与元素体系", "38 元素清单与标签口径"],
-        ["第 3–4 周", "多路特征与自适应融合", "融合层与验证结果"],
-        ["第 5–6 周", "物理强度、VLM 协同与评测", "扩测报告与边界文档"],
-        ["第 7 周", "论文与答辩材料", "报告 / PPT / 演示"]]
-table(s, 0.7, 1.45, 12.0, 2.7, rows, [1.1, 4.2, 3.6], size=13)
-box(s, 0.7, 4.85, 5.9, 1.6, "预期成果：\n统一识别框架与配置\n评测报告与边界说明\n论文 / 答辩材料", 14, NAVY)
-box(s, 6.9, 4.85, 5.8, 1.6, "创新点：\n逐样本自适应门控\n物理强度与判据约束\n多口径评测体系", 14, TEAL, True)
-footer(s, 5)
-
-# 6 风险与保障
+# 5 风险与保障
 s = slide()
 header(s, "风险与保障", "把不确定的地方提前说清楚")
 bullets(s, 0.7, 1.5, 12.0, [
@@ -178,7 +168,7 @@ bullets(s, 0.7, 1.5, 12.0, [
 ], 17, 0.8)
 box(s, 0.7, 5.0, 12.0, 1.1,
     "保障：每个阶段有可交付物；负结果进文档；不把“可选实验”写成“已上线”。", 16, NAVY, True)
-footer(s, 6)
+footer(s, 5)
 
 out = r"C:\vlm-fusion\docs\课题描述_汇报.pptx"
 prs.save(out)
