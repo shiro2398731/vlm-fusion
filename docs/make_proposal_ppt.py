@@ -109,35 +109,47 @@ box(s, 6.9, 4.75, 5.8, 1.5,
     "意义：统一识别与评测，\n为灾害监测提供可部署、\n可复核的智能判读能力。", 17, TEAL, True)
 footer(s, 2)
 
-# 3 技术路线大纲 + 版本增量
+# 3 技术路线：完整流程图 + 注释
 s = slide()
-header(s, "技术路线与版本增量", "四个模块，三代迭代")
-box(s, 0.7, 1.38, 12.0, 0.4,
-    "目标：可配置框架，覆盖 38 元素，输出灾种、强度与判据，支持统一评测与部署。", 13, NAVY, True)
-# 左侧大纲
-box(s, 0.7, 1.95, 5.6, 0.35, "实现大纲", 14, TEAL, True)
-mods = [
-    ("01", "元素与数据", "38 元素分类；指数渲染；标签口径"),
-    ("02", "特征与融合", "CLIP/ResNet/DINOv2 + 物理；门控"),
-    ("03", "强度与 VLM", "物理强度回归；Qwen 协同判读"),
-    ("04", "评测与部署", "230/445/660；日期独立；API"),
+header(s, "技术路线：从原始数据到 LLM 评估", "每个环节下面是对应注释")
+box(s, 0.37, 1.3, 12.6, 0.4,
+    "数据流：原始数据 → 三路特征 → 自适应加权融合 → 基座 → 逆地理编码 → 最终 LLM 评估", 12, NAVY, True)
+stages = [
+    ("原始数据", "指数图渲染", "单/多通道物理指数图\n按元素阈值生成样本"),
+    ("三路特征", "CLIP/ResNet/DINOv2", "三路视觉嵌入 + 物理统计量\n统一投影到 256 维"),
+    ("自适应加权", "融合层 + 门控", "逐样本分配三路权重\n熵与均衡约束防退化"),
+    ("基座", "Qwen3-VL-4B", "图像 + 分数文本入模\nLoRA 轻量适配"),
+    ("逆地理编码", "坐标 → 地名", "经纬度映射到行政区/海域\n给判读补空间上下文"),
+    ("LLM 评估", "综合判读", "灾种 / 强度 / 判据 / 置信\n输出结构化 JSON"),
 ]
-for i, (num, name, desc) in enumerate(mods):
-    y = 2.35 + i * 0.95
-    card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.7), Inches(y), Inches(5.55), Inches(0.82))
-    card.fill.solid(); card.fill.fore_color.rgb = LIGHT; card.line.fill.background()
-    box(s, 0.85, y + 0.12, 0.5, 0.35, num, 15, TEAL, True)
-    box(s, 1.35, y + 0.08, 1.8, 0.35, name, 14, NAVY, True)
-    box(s, 3.15, y + 0.1, 3.0, 0.6, desc, 10, GRAY)
-# 右侧版本增量
-box(s, 6.55, 1.95, 6.0, 0.35, "版本增量", 14, TEAL, True)
-rows = [["版本", "关键改动", "结果"],
-        ["V1", "单元素单模型\n固定流程", "195/230"],
-        ["V2", "逐样本门控\n+ stack 门控", "206/230\n408/445 · 603/651"],
-        ["V3", "补样本 / 向量注入\n检索式附录", "补样本封存\n向量未成立；附录 +55"]]
-table(s, 6.55, 2.35, 6.05, 2.95, rows, [0.8, 2.4, 2.3], size=10)
-box(s, 6.55, 5.55, 6.05, 1.0,
-    "V3 说明：补样本与向量直接注入是负结果；检索式附录（232→287）可选、默认关。", 11, GRAY)
+x = 0.37
+w = 1.95
+for i, (name, sub, note) in enumerate(stages):
+    card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(1.8), Inches(w), Inches(1.15))
+    card.fill.solid()
+    card.fill.fore_color.rgb = NAVY if i in (2, 3) else LIGHT
+    card.line.fill.background()
+    box(s, x + 0.08, 1.9, w - 0.16, 0.3, name, 12.5, WHITE if i in (2, 3) else NAVY, True, PP_ALIGN.CENTER)
+    box(s, x + 0.08, 2.25, w - 0.16, 0.3, sub, 8.5, WHITE if i in (2, 3) else TEAL, False, PP_ALIGN.CENTER)
+    box(s, x + 0.02, 3.08, w - 0.04, 1.0, note, 8, GRAY)
+    if i < len(stages) - 1:
+        box(s, x + w + 0.005, 2.2, 0.16, 0.3, "›", 16, TEAL, True, PP_ALIGN.CENTER)
+    x += w + 0.18
+# 底部：关键设计与版本增量
+box(s, 0.55, 4.35, 6.2, 0.3, "关键设计", 12, TEAL, True)
+bullets(s, 0.55, 4.72, 6.3, [
+    "特征：三路视觉 + 物理统计量，统一投影",
+    "融合：门控逐样本加权，替代固定权重",
+    "基座：分数文本与图像一起进 Qwen",
+    "评估：逆地理 + LLM 汇总，输出可解释 JSON",
+], 10.5, 0.5)
+box(s, 7.25, 4.35, 5.7, 0.3, "版本增量", 12, TEAL, True)
+rows = [["版本", "结果"],
+        ["V1 基础版", "195/230"],
+        ["V2 自适应加权", "206/230"],
+        ["V3 探索", "附录 +55"]]
+table(s, 7.25, 4.72, 5.55, 1.55, rows, [2.0, 1.4], size=9.5)
+box(s, 7.25, 6.35, 5.55, 0.3, "V3：补样本封存、向量注入未成立；检索附录可选、默认关", 8.5, GRAY)
 footer(s, 3)
 
 # 4 进度安排（详细）
