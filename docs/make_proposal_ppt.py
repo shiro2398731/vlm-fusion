@@ -113,9 +113,10 @@ footer(s, 2)
 s = slide()
 header(s, "技术路线：从原始数据到 LLM 评估", "每个环节下面是对应注释")
 box(s, 0.37, 1.3, 12.6, 0.4,
-    "数据流：原始数据 → 并发特征 → 融合层 → 基座 → 逆地理编码 → 最终 LLM 评估", 12, NAVY, True)
+    "数据流：原始数据 → 渲染 → 并发特征 → 融合层 → 基座 → 逆地理编码 → 最终 LLM 评估", 12, NAVY, True)
 stages = [
     ("原始数据", "", "原始卫星影像数据"),
+    ("渲染", "", "指数图渲染\n单/多通道"),
     ("并发特征", "", "语义 / 视觉 / 数值"),
     ("融合层", "自适应加权 + 门控", "逐样本分配权重\n熵与均衡约束防退化"),
     ("基座", "Qwen3-VL-4B", "图像 + 分数文本入模\nLoRA 轻量适配"),
@@ -123,18 +124,18 @@ stages = [
     ("LLM 评估", "综合判读", "灾种 / 强度 / 判据 / 置信\n输出结构化 JSON"),
 ]
 x = 0.37
-w = 1.95
+w = 1.68
 for i, (name, sub, note) in enumerate(stages):
     card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(1.8), Inches(w), Inches(1.15))
     card.fill.solid()
-    card.fill.fore_color.rgb = NAVY if i in (2, 3) else LIGHT
+    card.fill.fore_color.rgb = NAVY if i in (3, 4) else LIGHT
     card.line.fill.background()
-    box(s, x + 0.08, 1.9, w - 0.16, 0.3, name, 12.5, WHITE if i in (2, 3) else NAVY, True, PP_ALIGN.CENTER)
-    box(s, x + 0.08, 2.25, w - 0.16, 0.3, sub, 8.5, WHITE if i in (2, 3) else TEAL, False, PP_ALIGN.CENTER)
+    box(s, x + 0.08, 1.9, w - 0.16, 0.3, name, 11.5, WHITE if i in (3, 4) else NAVY, True, PP_ALIGN.CENTER)
+    box(s, x + 0.08, 2.25, w - 0.16, 0.3, sub, 7.5, WHITE if i in (3, 4) else TEAL, False, PP_ALIGN.CENTER)
     box(s, x + 0.02, 3.08, w - 0.04, 1.0, note, 8, GRAY)
     if i < len(stages) - 1:
         box(s, x + w + 0.005, 2.2, 0.16, 0.3, "›", 16, TEAL, True, PP_ALIGN.CENTER)
-    x += w + 0.18
+    x += w + 0.15
 # 底部：关键设计与版本增量
 box(s, 0.55, 4.35, 6.2, 0.3, "关键设计", 12, TEAL, True)
 bullets(s, 0.55, 4.72, 6.3, [
