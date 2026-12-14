@@ -16,3 +16,4 @@ config/llm.json
 __pycache__/
 *.pyc
 *.log
+scripts/config_local.py
