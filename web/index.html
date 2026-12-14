@@ -54,15 +54,15 @@
 <body>
 <header>
   <h1>遥感灾害识别 · 演示</h1>
-  <p>按采集方式分栏：光学 / 热红外 / 被动微波 / 雷达降水 / 测高 / 重力 / 散射计 / 空间天气 —— 每栏元素可一键用样例图测试；样例优先取「按日期留出」的验证图（训练集之外的日期）</p>
+  <p>按采集方式分栏：光学 / 热红外 / 被动微波 / 雷达降水 / 测高 / 重力 / 散射计 / 空间天气 —— 每类灾种可一键用样例图测试；样例优先取「按日期留出」的验证图（训练集之外的日期）</p>
   <div id="status" class="muted" style="margin-top:6px">状态读取中…</div>
 </header>
 <div class="tabs" id="tabs"></div>
 <main>
   <section class="card">
     <div id="cap" class="cap" style="display:none"></div>
-    <h2>① 选择元素（当前采集方式）</h2>
-    <input type="text" id="q" placeholder="搜索元素（中英文均可）" style="margin-bottom:8px">
+    <h2>① 选择灾种（当前采集方式）</h2>
+    <input type="text" id="q" placeholder="搜索灾种（中英文均可）" style="margin-bottom:8px">
     <div class="el-list" id="els"></div>
 
     <h2 style="margin-top:16px">② 输入</h2>
@@ -81,8 +81,8 @@
       <button id="go">识别上传图</button>
       <button id="goSample" class="ghost">用样例图测试</button>
     </div>
-    <div style="margin-top:8px"><button id="goAgg" style="width:100%;background:#7c3aed">汇总研判（已跑的元素）</button></div>
-    <div class="muted" id="hint" style="margin-top:8px">首次推理加载 4B 基座约 1–2 分钟，之后同元素秒级。</div>
+    <div style="margin-top:8px"><button id="goAgg" style="width:100%;background:#7c3aed">汇总研判（已跑的灾种）</button></div>
+    <div class="muted" id="hint" style="margin-top:8px">首次推理加载 4B 基座约 1–2 分钟，之后同灾种秒级。</div>
     <img id="preview" alt="预览">
 
     <details style="margin-top:14px">
@@ -100,7 +100,7 @@
 
   <section class="card">
     <h2>③ 结果</h2>
-    <div id="out" class="muted">尚未运行。左侧选一个元素，点「用样例图测试」最快。</div>
+    <div id="out" class="muted">尚未运行。左侧选一个灾种，点「用样例图测试」最快。</div>
     <details style="margin-top:16px"><summary class="muted">工程清单（脚本 / 文档 / 接口）</summary>
       <div id="artifacts" class="muted" style="margin-top:8px">读取中…</div>
     </details>
@@ -186,7 +186,7 @@ function selectEl(e, node){
 }
 
 async function predictWithBlob(blob, name){
-  if (!curEl) { alert('先在左边选一个元素'); return; }
+  if (!curEl) { alert('先在左边选一个灾种'); return; }
   const fd = new FormData();
   fd.append('element', curEl.name);
   fd.append('lat', $('lat').value);
@@ -214,7 +214,7 @@ async function routeByName(fname){
   try {
     const d = await (await fetch('/api/route?name=' + encodeURIComponent(fname))).json();
     const c = (d.candidates || [])[0];
-    if (!c) { $('hint').textContent = '文件名无可识别词根，请手动选元素。'; return; }
+    if (!c) { $('hint').textContent = '文件名无可识别词根，请手动选灾种。'; return; }
     let src = '';
     CATALOG.forEach(g => g.elements.forEach(e => { if (e.name === c.element) src = g.source; }));
     const tab = document.querySelector('.tab[data-src="' + src + '"]');
@@ -236,10 +236,10 @@ $('go').addEventListener('click', () => {
   predictWithBlob(f, f.name);
 });
 $('goSample').addEventListener('click', () => {
-  if (!curEl) { alert('先选元素'); return; }
+  if (!curEl) { alert('先选灾种'); return; }
   const s0 = (curEl.samples && curEl.samples[0]) ? curEl.samples[0] : null;
   const u = s0 ? (s0.url || s0) : null;
-  if (!u) { alert('这个元素没有样例图'); return; }
+  if (!u) { alert('这个灾种没有样例图'); return; }
   runSample(u);
 });
 
@@ -259,13 +259,24 @@ function render(d){
   if (p.element) { RECENT = RECENT.filter(x => x.element !== p.element); RECENT.push(p); }
   const loc = rep.location || p.location || {};
   const where = loc.province ? (loc.province + (loc.city ? ' · ' + loc.city : '')) : '—';
+  const ip = p.intensity_physical || null;
+  const conf = (p.confidence !== undefined && p.confidence !== null) ? p.confidence
+             : ((p.severity_confidence !== undefined && p.severity_confidence !== null) ? p.severity_confidence : '—');
+  const nameZh = p.disaster_type || (curEl && curEl.zh) || p.element || '';
+  const verdict = '判定：' + (p.detected ? '发生 ' : '未发生 ') + nameZh +
+                  '，强度 ' + (p.severity || '—') + '；依据：' + (p.criterion || '—');
   out.innerHTML = `
+    <div style="border-left:4px solid #0f766e;background:#ecfdf5;padding:10px 12px;margin-bottom:10px">
+      <b>判定结论</b><br>${esc(verdict)}${ip ? '<br>物理强度：' + esc(ip.value) + ' ' + esc(ip.unit||'') + '（' + esc(ip.field||'') + '）' : ''}
+    </div>
     <div class="kv">
-      <div>元素</div><div>${esc(p.element || (curEl && curEl.name) || '')}<span class="pill">${esc(curEl && curEl.zh || '')}</span></div>
+      <div>灾种</div><div>${esc(p.element || (curEl && curEl.name) || '')}<span class="pill">${esc(curEl && curEl.zh || '')}</span></div>
       <div>检出</div><div>${p.detected ? '是' : '否'}</div>
-      <div>等级</div><div>${esc(p.severity)}</div>
+      <div>强度</div><div>${esc(p.severity)}</div>
+      <div>置信度</div><div>${esc(conf)}</div>
       <div>物理量</div><div>${esc(p.physical_quantity)}</div>
       <div>判据</div><div>${esc(p.criterion)}</div>
+      <div>物理强度</div><div>${ip ? esc(ip.value) + ' ' + esc(ip.unit||'') + '（' + esc(ip.field||'') + '）' : '—'}</div>
       <div>位置</div><div>${esc(where)}</div>
       <div>风险</div><div><span class="risk ${esc(rep.risk||'')}">${esc(rep.risk||'—')}</span></div>
     </div>
@@ -274,7 +285,17 @@ function render(d){
     <p class="muted">后端：${esc(rep.backend||'')}</p>
     ${loc.lat ? `<p><a target="_blank" href="https://www.openstreetmap.org/?mlat=${loc.lat}&mlon=${loc.lon}#map=9/${loc.lat}/${loc.lon}">在地图上查看</a></p>` : ''}
     <p><button style="background:#475569;padding:6px 10px;font-size:13px" onclick="downloadJSON()">导出结果 JSON</button></p>
-    <details style="margin-top:12px"><summary class="muted">原始 JSON</summary><pre id="rawjson">${esc(JSON.stringify(p,null,1))}</pre></details>`;
+    <details style="margin-top:12px"><summary class="muted">JSON 字段 → 判定依据</summary>
+      <div class="kv" style="margin-top:8px">
+        <div>detected</div><div>是否成灾</div>
+        <div>severity</div><div>强度等级</div>
+        <div>criterion</div><div>判定依据（物理阈值）</div>
+        <div>physical_quantity</div><div>物理量</div>
+        <div>intensity_physical</div><div>物理强度估计</div>
+        <div>confidence</div><div>置信度</div>
+      </div>
+      <pre id="rawjson">${esc(JSON.stringify(p,null,1))}</pre>
+    </details>`;
 }
 
 // LLM 配置
@@ -313,7 +334,7 @@ async function loadArtifacts(){
 async function loadStatus(){
   try {
     const d = await (await fetch('/api/status')).json();
-    $('status').innerHTML = '元素 <b>' + d.elements + '</b> · 模型 <b style="color:' + (d.model_loaded ? '#0f766e' : '#b45309') + '">'
+    $('status').innerHTML = '灾种 <b>' + d.elements + '</b> · 模型 <b style="color:' + (d.model_loaded ? '#0f766e' : '#b45309') + '">'
       + (d.model_loaded ? '已暖机（' + (d.current_element||'') + '）' : '未加载（首次推理约 1–2 分钟）') + '</b>'
       + ' · 缓存的挂件 ' + d.adapters_cached
       + (d.last_e2e ? (' · 端到端 <b style="color:' + (d.last_e2e.ok === d.last_e2e.total ? '#0f766e' : '#b45309') + '">' + d.last_e2e.ok + '/' + d.last_e2e.total + '</b>') : '');
@@ -321,8 +342,8 @@ async function loadStatus(){
 }
 
 $('goAgg').addEventListener('click', async () => {
-  if (!RECENT.length) { alert('先跑至少一个元素'); return; }
-  $('out').textContent = '汇总研判中…（' + RECENT.length + ' 个元素）';
+  if (!RECENT.length) { alert('先跑至少一个灾种'); return; }
+  $('out').textContent = '汇总研判中…（' + RECENT.length + ' 个灾种）';
   try {
     const r = await fetch('/api/report_aggregate', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -335,7 +356,7 @@ $('goAgg').addEventListener('click', async () => {
     const loc = rep.location || {};
     $('out').innerHTML = `
       <div class="kv">
-        <div>参与元素</div><div>${RECENT.map(x => esc(x.element)).join('、')}</div>
+        <div>参与灾种</div><div>${RECENT.map(x => esc(x.element)).join('、')}</div>
         <div>综合风险</div><div><span class="risk ${esc(rep.risk||'')}">${esc(rep.risk||'—')}</span></div>
         <div>位置</div><div>${esc(loc.province ? loc.province + (loc.city ? ' · ' + loc.city : '') : '—')}</div>
       </div>
