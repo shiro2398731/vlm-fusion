@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-全元素端到端自测：38 个元素各取一张样例，实际推理一遍，检查输出结构。
+全灾种端到端自测：38 个灾种各取一张样例，实际推理一遍，检查输出结构。
 
     .\venv\Scripts\python.exe scripts\e2e_all.py
     .\venv\Scripts\python.exe scripts\e2e_all.py --py http://127.0.0.1:8078 --backend template
@@ -22,7 +22,7 @@ LF_DATA = r"C:\vlmdisaster\LLaMA-Factory\data"
 
 
 def required_fields(el):
-    """按元素训练 prompt 里声明的字段来检查（不同元素 schema 不同）。"""
+    """按灾种训练 prompt 里声明的字段来检查（不同灾种 schema 不同）。"""
     for f in ("train_%s_json_val.json" % el, "train_%s_json.json" % el):
         p = os.path.join(LF_DATA, f)
         if not os.path.exists(p):
@@ -108,7 +108,7 @@ def main():
     print("报告：", report_path)
     bad = [r["element"] for r in rows if not r.get("ok")]
     if bad:
-        print("失败元素：", ", ".join(bad))
+        print("失败灾种：", ", ".join(bad))
         sys.exit(1)
 
 

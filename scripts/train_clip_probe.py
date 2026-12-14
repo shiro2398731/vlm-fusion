@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""为元素训练 CLIP 嵌入上的线性探针（语义支路）。"""
+"""为灾种训练 CLIP 嵌入上的线性探针（语义支路）。"""
 import json, os, sys
 sys.path.insert(0, r"C:\vlm-fusion")
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

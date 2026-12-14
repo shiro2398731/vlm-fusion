@@ -19,14 +19,14 @@ LF = r"C:\vlmdisaster\LLaMA-Factory\data"
 CFG = r"C:\vlm-fusion\configs\fusion_best.yaml"
 DOC = r"C:\vlm-fusion\docs\采集与渲染原理.md"
 
-# 从采集文档解析 元素 -> 数据源
+# 从采集文档解析 灾种 -> 数据源
 src = {}
 heading = ""
 for line in open(DOC, encoding="utf-8"):
     line = line.strip()
     if line.startswith("### "):
         heading = line[4:].strip()
-    elif "本仓库元素" in line and "：" in line:
+    elif "本仓库灾种" in line and "：" in line:
         els = line.split("：", 1)[1]
         for el in re.split(r"[、,，]", els):
             el = el.strip()
@@ -72,7 +72,7 @@ for el in els:
 csv_path = r"C:\vlm-fusion\docs\数据集说明.csv"
 with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
-    w.writerow(["元素", "类型", "数据源/产品", "物理量", "类别", "训练样本", "验证样本", "判据摘要"])
+    w.writerow(["灾种", "类型", "数据源/产品", "物理量", "类别", "训练样本", "验证样本", "判据摘要"])
     w.writerows(rows)
     w.writerow(["合计", "", "", "", "", total_tr, total_va, ""])
 
@@ -93,11 +93,11 @@ r.font.name = "微软雅黑"; r._element.rPr.rFonts.set(qn("w:eastAsia"), "微�
 t.paragraph_format.space_after = Pt(2)
 
 p = doc.add_paragraph()
-r = p.add_run("共 %d 个元素，训练 %d 张、验证 %d 张；按元素渲染指数图，标签由物理指数阈值生成。" % (len(els), total_tr, total_va))
+r = p.add_run("共 %d 个灾种，训练 %d 张、验证 %d 张；按灾种渲染指数图，标签由物理指数阈值生成。" % (len(els), total_tr, total_va))
 r.font.name = "微软雅黑"; r._element.rPr.rFonts.set(qn("w:eastAsia"), "微软雅黑"); r.font.size = Pt(8)
 p.paragraph_format.space_after = Pt(2)
 
-cols = ["元素", "类型", "数据源/产品", "物理量", "类别", "训练", "验证", "判据摘要"]
+cols = ["灾种", "类型", "数据源/产品", "物理量", "类别", "训练", "验证", "判据摘要"]
 tbl = doc.add_table(rows=1, cols=len(cols))
 tbl.style = "Table Grid"
 for i, c in enumerate(cols):
@@ -136,7 +136,7 @@ for i, v in enumerate(["合计", "", "", "", "", total_tr, total_va, ""]):
             rr.font.name = "微软雅黑"; rr._element.rPr.rFonts.set(qn("w:eastAsia"), "微软雅黑"); rr.font.size = Pt(7)
 
 p = doc.add_paragraph()
-r = p.add_run("注：训练/验证按图像随机划分；部分元素验证日期与训练重叠，泛化结论以日期独立 hold 为准。")
+r = p.add_run("注：训练/验证按图像随机划分；部分灾种验证日期与训练重叠，泛化结论以日期独立 hold 为准。")
 r.font.name = "微软雅黑"; r._element.rPr.rFonts.set(qn("w:eastAsia"), "微软雅黑"); r.font.size = Pt(7.5)
 p.paragraph_format.space_before = Pt(2)
 

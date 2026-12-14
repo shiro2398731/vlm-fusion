@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-MODVOLC 火山热异常渲染 → VLM 训练集（服务热红外 TIR 的"火山热异常"元素）。
+MODVOLC 火山热异常渲染 → VLM 训练集（服务热红外 TIR 的"火山热异常"灾种）。
 
 输入：data\raw\03_thermal_infrared\modvolc\<volcano_id>.txt（download_modvolc.py 产物）
       25 字段 ASCII，首行是记录数；字段 1=UNIX时间, 8=经度, 9=纬度, 23=Excess辐射, 24=温度K

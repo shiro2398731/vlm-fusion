@@ -4,7 +4,7 @@ r"""
 
 ## 分层
 
-  路由  router.py      源 → 候选元素；问题模板从训练数据读
+  路由  router.py      源 → 候选灾种；问题模板从训练数据读
   执行  vlm_runner.py  一个基座 + 多 adapter 热切换
   定位  geo.py         输入端 bbox/经纬度 → 地名（不从像素反推）
   研判  advisor.py     结构化 JSON + 地名 → 处置建议
@@ -20,7 +20,7 @@ r"""
   # 真跑
   .\venv\Scripts\python.exe src\agent\agent.py --image X.png --source TIR
 
-  # 指定元素 + 坐标
+  # 指定灾种 + 坐标
   .\venv\Scripts\python.exe src\agent\agent.py --image X.png --elements wildfire --bbox 103.5,30.0,104.7,31.0
 
   # 全链路自检（不加载模型，验证汇总/定位/研判三段）
@@ -59,14 +59,14 @@ def pick_targets(table, source="", elements=""):
                    if isinstance(elements, str) else list(elements))
         bad = [x for x in targets if x not in usable]
         if bad:
-            raise ValueError("这些元素没有可用 adapter: %s" % ", ".join(bad))
+            raise ValueError("这些灾种没有可用 adapter: %s" % ", ".join(bad))
         return targets, "手动指定"
     src = resolve_source(source)
     if not src:
         raise ValueError("必须给 source，或者用 elements 指定")
     targets = router.candidates(table, src)
     if not targets:
-        raise ValueError("源 %s 下没有可用元素" % src)
+        raise ValueError("源 %s 下没有可用灾种" % src)
     return targets, src
 
 

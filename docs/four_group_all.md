@@ -1,6 +1,6 @@
 # 四组对照全量汇总（三路向量默认开启）
 
-| 元素 | n | baseline | +视觉 | +语义 | +both | both-baseline |
+| 灾种 | n | baseline | +视觉 | +语义 | +both | both-baseline |
 |---|--:|--:|--:|--:|--:|--:|
 | sea_ice_amsr2 | 8 | 3/8 | 6/8 | 5/8 | 6/8 | +3 |
 | gpm_nt | 6 | 3/6 | 5/6 | 4/6 | 5/6 | +2 |
@@ -41,4 +41,4 @@
 | groundwater_grace | 4 | 4/4 | 4/4 | 2/4 | 2/4 | -2 |
 | ground_subsidence | 4 | 4/4 | 2/4 | 2/4 | 2/4 | -2 |
 
-合计（+both 对比 baseline）：升 14、平 20、降 4，共 38 元素
+合计（+both 对比 baseline）：升 14、平 20、降 4，共 38 灾种

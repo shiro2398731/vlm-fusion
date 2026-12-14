@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""元素级多模态管线：物理 + 视觉 + 语义 → 融合 → Qwen 判读。"""
+"""灾种级多模态管线：物理 + 视觉 + 语义 → 融合 → Qwen 判读。"""
 from __future__ import annotations
 
 import json
@@ -21,7 +21,7 @@ PROMPT_DIR = os.environ.get("VLM_LF_DATA", r"C:\vlmdisaster\LLaMA-Factory\data")
 
 
 def load_prompt(element: str) -> str:
-    """从元素训练集文件里取判读提示词（去掉 <image> 标记）。"""
+    """从灾种训练集文件里取判读提示词（去掉 <image> 标记）。"""
     path = os.path.join(PROMPT_DIR, "train_%s_json.json" % element)
     if os.path.exists(path):
         try:
@@ -55,7 +55,7 @@ def _composite(images: List[str]) -> str:
 class ElementPipeline:
     @classmethod
     def from_yaml(cls, path: str, element: str) -> "ElementPipeline":
-        """从 YAML 配置构造：文件里按元素分节。"""
+        """从 YAML 配置构造：文件里按灾种分节。"""
         import yaml
         cfg_all = yaml.safe_load(open(path, encoding="utf-8")) or {}
         if element not in cfg_all:
@@ -381,9 +381,9 @@ class ElementPipeline:
         return r.json()
 
     def _run_joint(self, api, element, image_path, bundle):
-        """联合 LoRA：融合分数 + 元素标签 → 单个多元素 adapter 判读。
+        """联合 LoRA：融合分数 + 灾种标签 → 单个多灾种 adapter 判读。
 
-        守卫：joint 输出不在该元素标签集，或与高置信 deep 冲突时，回退 deep。
+        守卫：joint 输出不在该灾种标签集，或与高置信 deep 冲突时，回退 deep。
         """
         pairs, top, conf, extra = self._deep_scores(element, image_path, getattr(bundle, "physical_stats", None))
         fc = dict(self.cfg.get("fusion") or {})

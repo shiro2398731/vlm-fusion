@@ -1,4 +1,4 @@
-# 逐元素取优：旧 deep / 原门控 / 调优门控
+# 逐灾种取优：旧 deep / 原门控 / 调优门控
 bloom_chla:
   enabled: true
   fusion:

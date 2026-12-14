@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-干旱 × NDVI 百分位（MODIS MOD13C2 月合成）二分类（新元素：drought_ndvi_clim）
+干旱 × NDVI 百分位（MODIS MOD13C2 月合成）二分类（新灾种：drought_ndvi_clim）
 
 不复用「距平」而是逐像元百分位：低百分位 = 植被长势显著偏差，干旱信号更稳定。
 """

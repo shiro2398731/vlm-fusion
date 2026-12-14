@@ -5,7 +5,7 @@ r"""
 ## 为什么不直接用 eval_single.py
 
 eval_single.py 一张一张喂，实测约 2 分钟/张，80 张要 2.5 小时。
-18 个元素要 45 小时，不可接受。
+18 个灾种要 45 小时，不可接受。
 
 本脚本只改一件事：把样本按 batch_size 打包生成，后端仍是一个基座 + 一个 adapter，
 贪心解码，结果与逐张推理一致。指标计算直接 import eval_single.metrics，保证口径不漂。
@@ -17,7 +17,7 @@ eval_single.py 一张一张喂，实测约 2 分钟/张，80 张要 2.5 小时�
 
 ## 注意
 
-- 结果按元素名合并写入 outputs\eval_batch_result.json（每跑完一个元素就落盘）
+- 结果按灾种名合并写入 outputs\eval_batch_result.json（每跑完一个灾种就落盘）
 - 不覆盖 eval_single_result.json
 - 训练和评估不能同时跑，8 GB 显存会 OOM
 """
@@ -191,7 +191,7 @@ def main():
 
     if done:
         print("\n" + "=" * 70)
-        print("%-22s %9s %9s %9s %8s" % ("元素", "detected", "severity", "数值MRE", "TP/FN"))
+        print("%-22s %9s %9s %9s %8s" % ("灾种", "detected", "severity", "数值MRE", "TP/FN"))
         print("-" * 70)
         for r in done:
             print("%-22s %8s %8s %8s %d/%d"

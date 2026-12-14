@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成各元素准确度附件（CSV + 单页 DOCX）。"""
+"""生成各灾种准确度附件（CSV + 单页 DOCX）。"""
 import csv
 import json
 import sys
@@ -57,10 +57,10 @@ for el in e230:
     rows.append([el, kind.get(el, "?"), o230, n230, acc(o230, n230), o445, n445, acc(o445, n445), o660, n660, acc(o660, n660)])
 rows.append(["合计", "", t230[0], t230[1], acc(*t230), t445[0], t445[1], acc(*t445), t660[0], t660[1], acc(*t660)])
 
-csv_path = r"C:\vlm-fusion\docs\各元素准确度.csv"
+csv_path = r"C:\vlm-fusion\docs\各灾种准确度.csv"
 with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
-    w.writerow(["元素", "类型", "230正确", "230总数", "230准确率", "445正确", "445总数", "445准确率", "660正确", "660总数", "660准确率"])
+    w.writerow(["灾种", "类型", "230正确", "230总数", "230准确率", "445正确", "445总数", "445准确率", "660正确", "660总数", "660准确率"])
     w.writerows(rows)
 
 doc = Document()
@@ -75,7 +75,7 @@ normal.font.size = Pt(7)
 normal.element.rPr.rFonts.set(qn("w:eastAsia"), "微软雅黑")
 
 title = doc.add_heading("", level=0)
-r = title.add_run("附件：各元素准确度表")
+r = title.add_run("附件：各灾种准确度表")
 r.font.name = "微软雅黑"
 r._element.rPr.rFonts.set(qn("w:eastAsia"), "微软雅黑")
 r.font.size = Pt(15)
@@ -83,13 +83,13 @@ r.font.bold = True
 title.paragraph_format.space_after = Pt(2)
 
 p = doc.add_paragraph()
-r = p.add_run("默认配置（206 版）：230 为实测；445/660 为 205 版全量结果 + 3 个变动元素差量对齐（haze、hurricane_rain、volcano_thermal）。")
+r = p.add_run("默认配置（206 版）：230 为实测；445/660 为 205 版全量结果 + 3 个变动灾种差量对齐（haze、hurricane_rain、volcano_thermal）。")
 r.font.name = "微软雅黑"
 r._element.rPr.rFonts.set(qn("w:eastAsia"), "微软雅黑")
 r.font.size = Pt(7)
 p.paragraph_format.space_after = Pt(2)
 
-cols = ["元素", "类型", "230 正确/总数", "230 准确率", "445 正确/总数", "445 准确率", "660 正确/总数", "660 准确率"]
+cols = ["灾种", "类型", "230 正确/总数", "230 准确率", "445 正确/总数", "445 准确率", "660 正确/总数", "660 准确率"]
 tbl = doc.add_table(rows=1, cols=len(cols))
 tbl.style = "Table Grid"
 hdr = tbl.rows[0].cells
@@ -126,7 +126,7 @@ r._element.rPr.rFonts.set(qn("w:eastAsia"), "微软雅黑")
 r.font.size = Pt(7)
 p.paragraph_format.space_before = Pt(2)
 
-docx_path = r"C:\vlmdisaster\v2交付\文档\附件_各元素准确度.docx"
+docx_path = r"C:\vlmdisaster\v2交付\文档\附件_各灾种准确度.docx"
 doc.save(docx_path)
 print("saved", csv_path, docx_path)
 print("totals", t230, t445, t660)

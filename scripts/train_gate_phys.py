@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """物理特征 + 门控对照：none / static / dynamic。
 
-物理向量 = 7 个数值字段（逐元素 z-score）+ 1 位“是否有物理量”掩码。
+物理向量 = 7 个数值字段（逐灾种 z-score）+ 1 位“是否有物理量”掩码。
 dynamic 模式加熵正则，抑制门控塌缩到单路。
 """
 import json

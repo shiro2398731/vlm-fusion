@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""日期干净元素的外部复核：baseline vs 32 元素配置（stack/规则）。"""
+"""日期干净灾种的外部复核：baseline vs 32 灾种配置（stack/规则）。"""
 import json, os, sys
 sys.path.insert(0, r"C:\vlm-fusion")
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

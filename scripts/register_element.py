@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-新元素一键注册：把渲染好的 train/_val JSON 变成「可以开训」的状态。
+新灾种一键注册：把渲染好的 train/_val JSON 变成「可以开训」的状态。
 
 做四件事（都可 --dry-run 预览）：
   1. 复制 train_<el>_json.json / _val.json 到 LLaMA-Factory/data
@@ -95,7 +95,7 @@ def main():
     if os.path.exists(target_yaml):
         shutil.copy2(target_yaml, target_yaml + ".bak_" + stamp())
     tpl = open(a.template, encoding="utf-8").read()
-    # 模板里的 dataset / eval / output 行替换成新元素
+    # 模板里的 dataset / eval / output 行替换成新灾种
     lines = []
     for line in tpl.splitlines():
         s = line.strip()

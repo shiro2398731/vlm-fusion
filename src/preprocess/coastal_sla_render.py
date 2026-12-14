@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-海岸高水位 × 测高（CMEMS L4 SLA 百分位）切窗 + 结构化 JSON（新元素：coastal_sla）
+海岸高水位 × 测高（CMEMS L4 SLA 百分位）切窗 + 结构化 JSON（新灾种：coastal_sla）
 
 物理链路
 --------

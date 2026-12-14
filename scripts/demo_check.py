@@ -41,7 +41,7 @@ def main():
         print("\n服务没起来：先运行 uvicorn scripts.serve:app --port 8078")
         sys.exit(1)
 
-    check("元素数 = 38", st.get("elements") == 38, str(st.get("elements")))
+    check("灾种数 = 38", st.get("elements") == 38, str(st.get("elements")))
 
     # 2. 目录与样例
     try:
@@ -57,7 +57,7 @@ def main():
                     total += 1
                     if s.get("tag") == "未见日期":
                         unseen += 1
-        check("所有元素都有样例图", not empty, "缺样例: %s" % empty[:5])
+        check("所有灾种都有样例图", not empty, "缺样例: %s" % empty[:5])
         check("样例含未见日期图", unseen > 0, "unseen=%d" % unseen)
         print("   样例总数 %d，其中未见日期 %d" % (total, unseen))
 

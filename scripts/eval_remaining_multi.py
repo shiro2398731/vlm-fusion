@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""用已训练的全元素 LoRA 评估剩余元素（融合开/关），逐元素落盘。"""
+"""用已训练的全灾种 LoRA 评估剩余灾种（融合开/关），逐灾种落盘。"""
 import json, os, sys, traceback
 sys.path.insert(0, r"C:\vlm-fusion")
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

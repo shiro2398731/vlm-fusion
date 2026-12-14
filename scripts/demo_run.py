@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-演示彩排：按三种采集方式各跑一个元素，确认整场演示顺畅。
+演示彩排：按三种采集方式各跑一个灾种，确认整场演示顺畅。
 
     .\venv\Scripts\python.exe scripts\demo_run.py
     .\venv\Scripts\python.exe scripts\demo_run.py --py http://127.0.0.1:8078 --backend llm
@@ -60,7 +60,7 @@ def main():
         results.append(p)
 
     if results:
-        print("\n=== 汇总研判（%d 个元素）" % len(results))
+        print("\n=== 汇总研判（%d 个灾种）" % len(results))
         r = requests.post(base + "/api/report_aggregate",
                           json={"items": results, "lat": 30.5, "lon": 114.3, "backend": a.backend},
                           timeout=180)

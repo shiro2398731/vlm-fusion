@@ -158,7 +158,7 @@ def _agg_prompt(items, loc):
     where = ""
     if loc and loc.get("province"):
         where = "位置约在%s%s。" % (loc["province"], ("·" + loc["city"]) if loc.get("city") else "")
-    return ("你是遥感灾害研判助手。下面是同一地区的多个遥感元素识别结果，"
+    return ("你是遥感灾害研判助手。下面是同一地区的多个遥感灾种识别结果，"
             "请综合判断该地区的主要灾害风险与次生风险，用中文写 150 字以内研判，"
             "并给出风险等级（低/中/高）与 3 条处置建议。只输出 JSON："
             '{"summary":"...","risk":"低|中|高","actions":["...","...","..."]}\n'
@@ -166,7 +166,7 @@ def _agg_prompt(items, loc):
 
 
 def aggregate_report(items, lat=None, lon=None, backend="template"):
-    """多元素汇总研判：把多个元素的结构化结果交给 LLM 综合评估。"""
+    """多灾种汇总研判：把多个灾种的结构化结果交给 LLM 综合评估。"""
     loc = geocode(lat, lon) if (lat is not None and lon is not None) else None
     detected = [p for p in items if p.get("detected")]
     if backend == "openai":
@@ -200,7 +200,7 @@ def _agg_template(items, loc):
     if loc and loc.get("province"):
         where = "（%s%s）" % (loc["province"], ("·" + loc["city"]) if loc.get("city") else "")
     if not det:
-        return {"summary": "本次 %d 个元素%s均未检出灾害信号。" % (len(items), where),
+        return {"summary": "本次 %d 个灾种%s均未检出灾害信号。" % (len(items), where),
                 "risk": "低", "actions": ["保持例行监测"], "location": loc,
                 "backend": "template", "n": len(items)}
     names = "、".join(sorted({ZH.get(p.get("disaster_type"), p.get("element", "")) for p in det}))
@@ -209,7 +209,7 @@ def _agg_template(items, loc):
     acts = []
     for p in det[:3]:
         acts += ACTIONS.get(p.get("disaster_type"), [])[:1]
-    return {"summary": "本次 %d 个元素%s检出 %s，需重点关注。" % (len(items), where, names),
+    return {"summary": "本次 %d 个灾种%s检出 %s，需重点关注。" % (len(items), where, names),
             "risk": risk, "actions": acts or ["结合现场资料复核"], "location": loc,
             "backend": "template", "n": len(items)}
 

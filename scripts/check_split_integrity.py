@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""检查每个元素训练集与测试集（val/hold）的图像与日期重叠，输出合法切分表。"""
+"""检查每个灾种训练集与测试集（val/hold）的图像与日期重叠，输出合法切分表。"""
 import glob, io, json, os, re, sys
 
 LF = r"C:\vlmdisaster\LLaMA-Factory\data"
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-els = sorted(json.load(open(os.path.join(LF, "..", "..", "处理方案", "元素能力_20261125.json"),
+els = sorted(json.load(open(os.path.join(LF, "..", "..", "处理方案", "灾种能力_20261125.json"),
                             encoding="utf-8")).keys())
 
 def load(name):

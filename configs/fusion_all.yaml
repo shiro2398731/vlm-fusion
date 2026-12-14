@@ -1,6 +1,6 @@
-# 全部元素默认配置（由脚本生成）
+# 全部灾种默认配置（由脚本生成）
 # 语义默认 CLIP 探针，视觉默认 ResNet50 探针，数值现算。
-# 逐元素开关见 fusion_selected.yaml；本文件用于完整链路默认跑通。
+# 逐灾种开关见 fusion_selected.yaml；本文件用于完整链路默认跑通。
 
 bloom_chla:
   numeric: {extractor: numeric}
@@ -496,4 +496,4 @@ wind_gale:
   eval: {backend: local}
   llm: {backend: local}
 
-# 元素数：38
+# 灾种数：38

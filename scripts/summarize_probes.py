@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""汇总 38 元素探针准确率与 baseline sev 的对照表。"""
+"""汇总 38 灾种探针准确率与 baseline sev 的对照表。"""
 import json, os, re, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -20,8 +20,8 @@ for path, kind in ((LOG_CLIP, "clip"), (LOG_RES, "resnet"), (LOG_DINO, "dinov2")
             acc.setdefault(m.group(1), {})[kind] = float(m.group(2))
 
 cap = json.load(open(CAP, encoding="utf-8"))
-lines = ["# 38 元素探针与 baseline 对照", "",
-         "| 元素 | baseline sev | CLIP 探针 | ResNet 探针 | DINOv2 探针 |",
+lines = ["# 38 灾种探针与 baseline 对照", "",
+         "| 灾种 | baseline sev | CLIP 探针 | ResNet 探针 | DINOv2 探针 |",
          "|---|--:|--:|--:|--:|"]
 rows = []
 for el in sorted(cap):
@@ -33,8 +33,8 @@ for el in sorted(cap):
         "%.1f%%" % a["clip"] if "clip" in a else "-",
         "%.1f%%" % a["resnet"] if "resnet" in a else "-",
         "%.1f%%" % a["dinov2"] if "dinov2" in a else "-"))
-lines += ["", "说明：baseline sev 为 vlm 同分布验证准确率；探针为该元素验证集上的准确率。",
-          "注意：多数元素的验证集与训练集同日期，探针数字不代表跨日期泛化。"]
+lines += ["", "说明：baseline sev 为 vlm 同分布验证准确率；探针为该灾种验证集上的准确率。",
+          "注意：多数灾种的验证集与训练集同日期，探针数字不代表跨日期泛化。"]
 open(OUT, "w", encoding="utf-8").write("\n".join(lines))
 print(open(OUT, encoding="utf-8").read()[:1500])
 print("saved", OUT)

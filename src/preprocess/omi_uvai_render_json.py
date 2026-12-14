@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-OMI 紫外气溶胶指数（UVAI）切窗 + 结构化 JSON（新元素：uvai_dust）
+OMI 紫外气溶胶指数（UVAI）切窗 + 结构化 JSON（新灾种：uvai_dust）
 
 物理链路
 --------

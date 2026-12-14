@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""合并全元素联合训练评估（22 + 13）并生成总表。"""
+"""合并全灾种联合训练评估（22 + 13）并生成总表。"""
 import glob, json, os, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import yaml
@@ -38,10 +38,10 @@ rows.sort(key=lambda x: -((x[1] or 0) - (x[2] or 0)))
 
 on_gt = sum(1 for r in rows if r[1] > r[2])
 on_ge = sum(1 for r in rows if r[4] is not None and r[1] * 100.0 / r[3] >= r[4] - 0.01)
-lines = ["# 全元素联合训练结果", "",
-         "训练：36 元素、每类 12 张、1256 步、1 epoch，单个 LoRA r=8。",
-         "评估：%d 个元素（每类 2 张），融合开/关消融。" % len(rows), "",
-         "| 元素 | 融合开 | 融合关 | n | baseline | deep val | 当前配置 |",
+lines = ["# 全灾种联合训练结果", "",
+         "训练：36 灾种、每类 12 张、1256 步、1 epoch，单个 LoRA r=8。",
+         "评估：%d 个灾种（每类 2 张），融合开/关消融。" % len(rows), "",
+         "| 灾种 | 融合开 | 融合关 | n | baseline | deep val | 当前配置 |",
          "|---|--:|--:|--:|--:|--:|:--:|"]
 for el, on, off, n0, bl, dp, md in rows:
     lines.append("| %s | %s | %s | %s | %s | %s | %s |" % (

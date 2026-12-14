@@ -5,7 +5,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 g = json.load(open(r"C:\vlm-fusion\outputs\probe_gains.json", encoding="utf-8"))
 rows = sorted(g.items(), key=lambda kv: -kv[1]["gap"])
-lines = ["# 候选融合元素（按探针相对 baseline sev 的增益排序）",
+lines = ["# 候选融合灾种（按探针相对 baseline sev 的增益排序）",
          "# 仅候选：需决策融合实测确认后才可开启", ""]
 n = 0
 for el, v in rows:

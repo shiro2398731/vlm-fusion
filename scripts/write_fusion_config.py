@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""由实测结果生成逐元素融合开关。"""
+"""由实测结果生成逐灾种融合开关。"""
 import glob, json, os, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -13,7 +13,7 @@ for f in glob.glob(os.path.join(D, "*_baseline.json")):
     el = os.path.basename(f)[:-len("_baseline.json")]
     base[el] = json.load(open(f, encoding="utf-8"))
 
-# 每种决策源都读，逐元素取 sev_ok 最高者
+# 每种决策源都读，逐灾种取 sev_ok 最高者
 best = {}
 for f in glob.glob(os.path.join(D, "*_decision_*.json")):
     name = os.path.basename(f)[:-5]
@@ -25,7 +25,7 @@ for f in glob.glob(os.path.join(D, "*_decision_*.json")):
 dec = {el: v["json"] for el, v in best.items()}
 DEC_SRC = {el: v["src"] for el, v in best.items()}
 
-lines = ["# 逐元素融合开关（由实测生成）",
+lines = ["# 逐灾种融合开关（由实测生成）",
          "# enabled: true → Qwen 判读 + 探针高置信覆盖（tau 0.6）；false → 保持 baseline",
          "",
          "defaults:",

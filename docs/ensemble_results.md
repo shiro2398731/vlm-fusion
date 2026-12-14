@@ -1,6 +1,6 @@
 # 深度融合 + 堆叠 集成评估
 
-| 元素 | deep | stack | ensemble | w_deep | n |
+| 灾种 | deep | stack | ensemble | w_deep | n |
 |---|--:|--:|--:|--:|--:|
 | coastal_nt | 6 | 6 | 6 | 0.0 | 6 |
 | coastal_sla | 6 | 6 | 6 | 0.0 | 8 |
@@ -38,6 +38,6 @@
 | wildfire_smoke | 7 | 7 | 7 | 0.0 | 8 |
 | wind_gale | 4 | 4 | 4 | 0.0 | 6 |
 
-共 35 元素；集成严格优于 deep/stack 的：0 个。
-结论：网格权重集成没有带来质量增益（多数元素 tie，两个变差），
+共 35 灾种；集成严格优于 deep/stack 的：0 个。
+结论：网格权重集成没有带来质量增益（多数灾种 tie，两个变差），
 不替换现有 deep/stack 配置；pipeline 已支持 fusion.mode:[ensemble] 备用。

@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 r"""
-路由表：遥感源 → 候选元素
+路由表：遥感源 → 候选灾种
 
 ## 为什么不用数据里的 source 字段
 
-各元素答案 JSON 里的 "source" 是答案模板里手写的，不可信：
+各灾种答案 JSON 里的 "source" 是答案模板里手写的，不可信：
   flare / cme 标成 OPT（其实是空间天气）
   geomagnetic 标成 MW
   hurricane_opt 标成 TIR（其实是光学）
@@ -12,8 +12,8 @@ r"""
 
 ## 采用的口径
 
-每个元素的图都躺在 datasets\<XX_源>\<子目录>\images 里，
-**图片实际所在的源目录**才是这个元素真实的遥感源。
+每个灾种的图都躺在 datasets\<XX_源>\<子目录>\images 里，
+**图片实际所在的源目录**才是这个灾种真实的遥感源。
 本模块直接读训练数据第一条的 image 路径推导，不手写。
 
 ## 缓存
@@ -51,7 +51,7 @@ CATEGORIES = {
     "12_space_weather": ("SPACE", "空间天气"),
 }
 
-# 元素 → 这个元素的图长什么样（界面和命令行都用它提示用户选择）
+# 灾种 → 这个灾种的图长什么样（界面和命令行都用它提示用户选择）
 NOTE = {
     "lst": "MODIS 地表温度昼夜图（区域），判寒潮/热浪",
     "drought_tir": "MODIS 昼夜地表温度（区域），判干旱",
@@ -118,7 +118,7 @@ LEGACY = {"gpm", "coastal_high_water"}
 
 
 def build():
-    """扫描全部已注册元素，产出 el -> 元信息"""
+    """扫描全部已注册灾种，产出 el -> 元信息"""
     info = json.load(open(INFO, encoding="utf-8"))
     table = {}
     for key in sorted(info):
@@ -152,8 +152,8 @@ def build():
 
 
 def load(rebuild=False):
-    # 缓存要能自动失效：dataset_info.json 比缓存新（新增了元素）就重建，
-    # 否则会出现「元素明明训好了，agent 却说没有可用 adapter」的错觉。
+    # 缓存要能自动失效：dataset_info.json 比缓存新（新增了灾种）就重建，
+    # 否则会出现「灾种明明训好了，agent 却说没有可用 adapter」的错觉。
     if not rebuild and os.path.exists(CACHE):
         try:
             if os.path.getmtime(CACHE) >= os.path.getmtime(INFO):
@@ -169,13 +169,13 @@ def load(rebuild=False):
 
 
 def available(table):
-    """只保留 adapter 真的存在的元素"""
+    """只保留 adapter 真的存在的灾种"""
     return {el: v for el, v in table.items()
             if os.path.exists(os.path.join(v["adapter"], "adapter_model.safetensors"))}
 
 
 def candidates(table, category):
-    """给定源代号，返回该源下的候选元素"""
+    """给定源代号，返回该源下的候选灾种"""
     return sorted(el for el, v in available(table).items() if v["category"] == category)
 
 
@@ -190,7 +190,7 @@ def main():
     table = load(rebuild="--rebuild" in sys.argv)
     usable = available(table)
     print("=" * 74)
-    print("  路由表：共 %d 个注册元素，其中 %d 个有 adapter" % (len(table), len(usable)))
+    print("  路由表：共 %d 个注册灾种，其中 %d 个有 adapter" % (len(table), len(usable)))
     print("=" * 74)
     for cat, els in categories_in_use(table).items():
         cn = next((v[1] for k, v in CATEGORIES.items() if v[0] == cat), cat)

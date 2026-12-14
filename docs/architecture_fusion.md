@@ -28,7 +28,7 @@
             └───────────────┬────────────────┘
                             ▼
                  ┌────────────────────────┐
-                 │ Qwen3-VL + 每元素挂件    │
+                 │ Qwen3-VL + 每灾种挂件    │
                  │ 输出结构化 JSON 判读     │
                  └────────────────────────┘
 ```
@@ -99,7 +99,7 @@ class Fusion(ABC):
     def compose(self, bundle: FeatureBundle) -> FusionInput: ...
 ```
 
-### 3.4 元素管线
+### 3.4 灾种管线
 
 ```python
 class ElementPipeline:
@@ -130,7 +130,7 @@ snow_fsc:
 
 ## 5. 评估口径
 
-每个元素固定四组对照：
+每个灾种固定四组对照：
 
 | 组 | 输入 |
 |---|---|
@@ -140,22 +140,22 @@ snow_fsc:
 | +视觉+语义 | 全部 |
 
 指标：det、sev、数值偏差；测试样本必须来自训练集之外的日期；
-每元素记录提升与上限，不把同日期样本当泛化证据。
+每灾种记录提升与上限，不把同日期样本当泛化证据。
 
 ## 6. 实现顺序
 
 1. 接口与骨架（本次）：`features/`、`fusion/`、`pipeline.py`、配置样例；`none` 提取器可复现 baseline
 2. 视觉：先接 ResNet50（torchvision 自带），再接 DINOv2
 3. 语义：接 CLIP（transformers 版），输出相似度
-4. v1 对照实验：snow_fsc 一个元素跑四组
+4. v1 对照实验：snow_fsc 一个灾种跑四组
 5. v2：projector + 额外 token，训练量最小化
-6. 扩展到 det 高的其他元素
+6. 扩展到 det 高的其他灾种
 
 ## 7. 已知约束
 
 - 8GB 显存，Qwen 4B 4bit 常驻约 3.5GB；CNN/CLIP 需冻结且分批
 - 不重训 Qwen 基线挂件，保证旧结果可比
-- 语义模型的类别文本必须与元素判据一致，否则相似度无意义
+- 语义模型的类别文本必须与灾种判据一致，否则相似度无意义
 
 ## 8. 实现状态（2026-11-27）
 
@@ -166,12 +166,12 @@ snow_fsc:
 | 语义支路 | 已实现：CLIP 嵌入 + 线性探针（验证 81.2%–99.6%） |
 | 文本级融合 | 已实现，但实测会拖累（模型跟文字走），默认关闭 |
 | 图像级融合 | 已实现（并排/叠加），实测破坏 Qwen 判读，默认关闭 |
-| 决策级融合 | 已实现：Qwen 判读 + 探针高置信覆盖（tau 0.6），9 元素 8 升 1 平 |
-| 逐元素开关 | `configs/fusion_selected.yaml`：仅对验证有增益的元素启用 |
-| 训练集外复核 | snow_fsc 外部 8 张：探针 6–7/8；baseline 8/8，故该元素关闭融合 |
+| 决策级融合 | 已实现：Qwen 判读 + 探针高置信覆盖（tau 0.6），9 灾种 8 升 1 平 |
+| 逐灾种开关 | `configs/fusion_selected.yaml`：仅对验证有增益的灾种启用 |
+| 训练集外复核 | snow_fsc 外部 8 张：探针 6–7/8；baseline 8/8，故该灾种关闭融合 |
 
 结论：老师要求的“深度网络补视觉特征 + 语义特征 + 大模型协同分类”，
-在当前算力下落地为“冻结深度网络嵌入 + 每元素轻量探针 + 决策级协同”，
+在当前算力下落地为“冻结深度网络嵌入 + 每灾种轻量探针 + 决策级协同”，
 不需要重训 Qwen，baseline 完全不动。
 
 后续：需要“特征接入模型内部”的端到端版本时，再训练 projector（8GB 可行但周期长）。
@@ -180,7 +180,7 @@ snow_fsc:
 
 | 组件 | 本地 | 远程 |
 |---|---|---|
-| 语义支路 | `clip_probe`：CLIP 嵌入 + 每元素线性探针 | `clip_api`：POST 图片 base64，返回 `{embedding}` 或 `{scores}` |
+| 语义支路 | `clip_probe`：CLIP 嵌入 + 每灾种线性探针 | `clip_api`：POST 图片 base64，返回 `{embedding}` 或 `{scores}` |
 | 判读 LLM | `llm.backend: local`：本机 serve 的 Qwen3-VL | `llm.backend: api`：OpenAI 兼容视觉接口，图片走 data URL |
 
 配置字段：`semantic.extractor`、`semantic.base_url/api_key/model`、

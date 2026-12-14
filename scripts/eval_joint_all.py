@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""用指定 LoRA adapter 评估全元素（融合开/关），逐元素落盘。
+"""用指定 LoRA adapter 评估全灾种（融合开/关），逐灾种落盘。
 
 环境变量：
   VLM_ADAPTER    adapter 目录（默认 outputs/lora_multi_element）
   VLM_EVAL_OUT   结果 json 路径
-  VLM_ELEMENTS   可选，空格分隔元素；默认所有有 deep net 的元素
+  VLM_ELEMENTS   可选，空格分隔灾种；默认所有有 deep net 的灾种
 """
 import glob, json, os, re, sys, traceback
 sys.path.insert(0, r"C:\vlm-fusion")

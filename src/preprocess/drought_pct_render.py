@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-渍涝 × 微波（SMAP 土壤湿度百分位）切窗 + 结构化 JSON（新元素：drought_pct）
+渍涝 × 微波（SMAP 土壤湿度百分位）切窗 + 结构化 JSON（新灾种：drought_pct）
 
 为什么用百分位
 --------------

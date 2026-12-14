@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-单独评估指定元素（修 adapter 命名冲突）
+单独评估指定灾种（修 adapter 命名冲突）
 
 ## 问题
 
@@ -204,7 +204,7 @@ def metrics(name, details):
     if spec and spec["nums"]:
         num_key = spec["nums"][0][1]
     else:
-        # 不在 SPECS 里的元素（新增的、手工构建的），从 gold 里取第一个数值字段，
+        # 不在 SPECS 里的灾种（新增的、手工构建的），从 gold 里取第一个数值字段，
         # 否则 MRE 永远是 None，等于放弃了防塌缩的唯一量化证据。
         for d in details:
             if not d["gold"]:
@@ -257,7 +257,7 @@ def main():
                   flush=True)
 
     print("\n" + "=" * 70)
-    print("%-20s %8s %8s %10s %s" % ("元素", "detected", "severity", "数值MRE", "TP/FN"))
+    print("%-20s %8s %8s %10s %s" % ("灾种", "detected", "severity", "数值MRE", "TP/FN"))
     print("-" * 70)
     for r in results:
         print("%-20s %7s %7s %9s %d/%d"

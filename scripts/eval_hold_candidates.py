@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""对未启用元素在 hold 集上测试“候选融合”，看是否漏开。"""
+"""对未启用灾种在 hold 集上测试“候选融合”，看是否漏开。"""
 import glob, json, os, sys
 sys.path.insert(0, r"C:\vlm-fusion")
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

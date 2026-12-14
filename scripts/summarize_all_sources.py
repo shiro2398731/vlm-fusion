@@ -18,7 +18,7 @@ clip = load("decision_semantic")
 dino = load("decision_dinov2")
 
 lines = ["# 决策融合三方对照", "",
-         "| 元素 | baseline | CLIP 决策 | DINOv2 决策 | 最优 |",
+         "| 灾种 | baseline | CLIP 决策 | DINOv2 决策 | 最优 |",
          "|---|--:|--:|--:|--:|"]
 up = tie = down = 0
 for el in sorted(base):
@@ -46,7 +46,7 @@ for el in sorted(base):
     row.append(("%s (%+d)" % (best[0], delta)) if delta else "baseline (0)")
     lines.append("| " + " | ".join(row) + " |")
 
-lines += ["", "合计（以最优探针计）：升 %d、平 %d、降 %d，共 %d 元素" % (up, tie, down, up + tie + down)]
+lines += ["", "合计（以最优探针计）：升 %d、平 %d、降 %d，共 %d 灾种" % (up, tie, down, up + tie + down)]
 open(OUT, "w", encoding="utf-8").write("\n".join(lines))
 print("saved", OUT)
 print("\n".join(lines[:12]))

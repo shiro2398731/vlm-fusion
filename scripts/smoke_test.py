@@ -23,15 +23,15 @@ def check(name, cond, detail=""):
 
 
 def main():
-    # 1. 附录 38 个元素，且 det 与评估结果一致
+    # 1. 附录 38 个灾种，且 det 与评估结果一致
     cap_path = os.path.join(ROOT, "elements_capability.json")
     if not os.path.exists(cap_path):
-        cap_path = os.path.join(ROOT, "处理方案", "元素能力_20261125.json")
+        cap_path = os.path.join(ROOT, "处理方案", "灾种能力_20261125.json")
     cap = json.load(open(cap_path, encoding="utf-8")) if os.path.exists(cap_path) else {}
     if cap:
         rows = {k: ("%.1f%%" % v["det"] if v.get("det") is not None else "—")
                 for k, v in cap.items()}
-    check("采用元素数 = 38", len(rows) == 38, "实际 %d" % len(rows))
+    check("采用灾种数 = 38", len(rows) == 38, "实际 %d" % len(rows))
 
     ev = {r["name"]: r for r in json.load(open(os.path.join(ROOT, "outputs", "eval_batch_result.json"),
                                                 encoding="utf-8"))}
@@ -48,7 +48,7 @@ def main():
             bad.append(k)
     check("附录 det 与评估结果一致", not bad, "不一致: %s" % bad[:5])
 
-    # 2. 每个采用元素都有 adapter
+    # 2. 每个采用灾种都有 adapter
     missing = [k for k in rows if not os.path.exists(
         os.path.join(ROOT, "outputs", "qwen3vl-lora-%s-json" % k, "adapter_config.json"))]
     check("38 个 adapter 齐全", not missing, "缺少: %s" % missing[:5])

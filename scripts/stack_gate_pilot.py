@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""stack 元素能否也接门控：三路探针分数 + 物理特征，门控 vs 逻辑回归。"""
+"""stack 灾种能否也接门控：三路探针分数 + 物理特征，门控 vs 逻辑回归。"""
 import json
 import os
 import sys

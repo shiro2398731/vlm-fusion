@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-积雪 × 微波（AMSR2 日积雪当量 SWE）切窗 + 结构化 JSON（新元素：snow_swe）
+积雪 × 微波（AMSR2 日积雪当量 SWE）切窗 + 结构化 JSON（新灾种：snow_swe）
 
 物理链路
 --------

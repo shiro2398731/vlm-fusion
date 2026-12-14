@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""逐元素在完整 val 上做 deep+stack 加权集成搜索。
+"""逐灾种在完整 val 上做 deep+stack 加权集成搜索。
 
 用法: python scripts/tune_ensemble_per_element.py green_tide [other...]
 """

@@ -2,8 +2,8 @@
 """带物理特征 + 自适应门控的深度融合网络训练（可断点续跑）。
 
 用法:
-  python scripts/train_fusion_gate.py            # 全部已训练元素
-  python scripts/train_fusion_gate.py <element>  # 单个元素
+  python scripts/train_fusion_gate.py            # 全部已训练灾种
+  python scripts/train_fusion_gate.py <element>  # 单个灾种
 环境变量: CAP(默认800) EPOCHS(60) GATE(dynamic) FORCE(1 重训已有)
 """
 import glob

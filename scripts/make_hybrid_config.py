@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""逐元素择优：旧 deep 网络 vs 门控网络，按验证集准确率选，生成 fusion_hybrid.yaml。"""
+"""逐灾种择优：旧 deep 网络 vs 门控网络，按验证集准确率选，生成 fusion_hybrid.yaml。"""
 import glob
 import json
 import os
@@ -47,6 +47,6 @@ for el, c in cfg.items():
         stats["old"] += 1
 
 open(OUT, "w", encoding="utf-8").write(
-    "# 逐元素择优：旧 deep / 门控网络按验证集选\n" +
+    "# 逐灾种择优：旧 deep / 门控网络按验证集选\n" +
     yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False))
 print("hybrid written:", OUT, stats)

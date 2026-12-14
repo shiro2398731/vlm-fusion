@@ -14,7 +14,7 @@ import numpy as np
 
 @dataclass
 class FeatureBundle:
-    """一个元素、一张图、一次判读所需的全部特征。"""
+    """一个灾种、一张图、一次判读所需的全部特征。"""
 
     element: str
     image_path: str

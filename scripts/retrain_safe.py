@@ -12,12 +12,12 @@ r"""
 
 ## 本脚本做的事
 
-1. 删掉整个 outputs\qwen3vl-lora-<元素>-json\（含 checkpoint，这是根因）
+1. 删掉整个 outputs\qwen3vl-lora-<灾种>-json\（含 checkpoint，这是根因）
 2. 跑 src\train.py <yaml>
 3. 只读**本次新增**的日志片段，检查：
    - 是否出现 "Resuming training from checkpoint"（出现即说明没删干净）
    - train_loss 是否为 0 / 缺失
-4. 逐元素给出 ✅/❌，最后汇总
+4. 逐灾种给出 ✅/❌，最后汇总
 
 ## 用法
 
@@ -79,7 +79,7 @@ def last_run_text(path):
 
 
 def verify(el, since=None):
-    """检查本元素最近一次运行是否真的训过（只看最后一段日志）"""
+    """检查本灾种最近一次运行是否真的训过（只看最后一段日志）"""
     p = paths(el)
     adapter = os.path.join(p["outdir"], "adapter_model.safetensors")
     if not os.path.exists(adapter):
@@ -142,7 +142,7 @@ def main():
 
     els = [x.strip() for x in a.elements.split(",") if x.strip()]
     print("=" * 74)
-    print("  安全重训：%d 个元素%s" % (len(els), "（dry-run）" if a.dry_run else ""))
+    print("  安全重训：%d 个灾种%s" % (len(els), "（dry-run）" if a.dry_run else ""))
     print("=" * 74)
 
     if a.verify_only:
@@ -163,7 +163,7 @@ def main():
         print("  %s %-20s %s" % ("✅" if ok else "❌", el, why))
     bad = [el for el, ok, _ in results if not ok]
     if bad and not a.dry_run:
-        print("\n  ⚠️ 这些元素没训好，别拿去评估：%s" % ", ".join(bad))
+        print("\n  ⚠️ 这些灾种没训好，别拿去评估：%s" % ", ".join(bad))
     return 0 if not bad else 1
 
 

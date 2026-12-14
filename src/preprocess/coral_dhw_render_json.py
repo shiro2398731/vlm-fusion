@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-珊瑚白化（DHW）切窗 + 结构化 JSON（新元素：coral_dhw）
+珊瑚白化（DHW）切窗 + 结构化 JSON（新灾种：coral_dhw）
 
 物理链路
 --------

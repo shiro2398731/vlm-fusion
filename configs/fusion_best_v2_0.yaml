@@ -1,4 +1,4 @@
-# 逐元素最优探针配置（由实测自动生成）
+# 逐灾种最优探针配置（由实测自动生成）
 # 默认 tau 0.6；enabled=false 表示保持 baseline
 
 bloom_chla:

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-洪水 × 降水（IMERG 3 天累计降水）切窗 + 结构化 JSON（新元素：flood_precip_global）
+洪水 × 降水（IMERG 3 天累计降水）切窗 + 结构化 JSON（新灾种：flood_precip_global）
 
 物理链路
 --------

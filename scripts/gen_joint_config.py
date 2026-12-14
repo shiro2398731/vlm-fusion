@@ -26,7 +26,7 @@ for el, r in ev.items():
 rows.sort(key=lambda x: -(x[1] - x[2]))
 
 lines = ["# joint vs deep（可选配置依据）", "",
-         "| 元素 | joint | deep val | 差 | 入可选配置 |", "|---|--:|--:|--:|:--:|"]
+         "| 灾种 | joint | deep val | 差 | 入可选配置 |", "|---|--:|--:|--:|:--:|"]
 entries = []
 for el, j, d in rows:
     take = j >= d - 1.0
@@ -34,7 +34,7 @@ for el, j, d in rows:
         entries.append(el)
     lines.append("| %s | %.1f%% | %.1f%% | %+.1f | %s |" % (
         el, j, d, j - d, "是" if take else "否"))
-lines += ["", "joint 不低于 deep-1.0 的元素写入 fusion_joint.yaml（共 %d 个）。" % len(entries)]
+lines += ["", "joint 不低于 deep-1.0 的灾种写入 fusion_joint.yaml（共 %d 个）。" % len(entries)]
 open(OUT_MD, "w", encoding="utf-8").write("\n".join(lines))
 
 cfg = ["# 自动生成：joint 可选配置（按 joint 评估 vs deep val 择优）",

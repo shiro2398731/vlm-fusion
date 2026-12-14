@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""为选定的 stack 元素训练并保存门控 stacker（三路探针分数 + 物理特征）。"""
+"""为选定的 stack 灾种训练并保存门控 stacker（三路探针分数 + 物理特征）。"""
 import json
 import os
 import sys

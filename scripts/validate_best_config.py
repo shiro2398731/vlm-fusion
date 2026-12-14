@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""验证 fusion_best.yaml 可执行：逐个启用元素跑一张样本。"""
+"""验证 fusion_best.yaml 可执行：逐个启用灾种跑一张样本。"""
 import json, os, sys
 sys.path.insert(0, r"C:\vlm-fusion")
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

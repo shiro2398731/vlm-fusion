@@ -1,4 +1,4 @@
-# 逐元素择优：旧 deep / 门控网络按验证集选
+# 逐灾种择优：旧 deep / 门控网络按验证集选
 bloom_chla:
   enabled: true
   fusion:

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""对门控退化的元素加强正则重训（复用 train_gate_tune 的函数与数据管线）。"""
+"""对门控退化的灾种加强正则重训（复用 train_gate_tune 的函数与数据管线）。"""
 import sys
 
 sys.path.insert(0, r"C:\vlm-fusion")

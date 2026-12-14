@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-滑坡 × 降水（IMERG 3 天累计）二分类（新元素：landslide_precip）
+滑坡 × 降水（IMERG 3 天累计）二分类（新灾种：landslide_precip）
 
 事件来源：ICIMOD HKH 滑坡目录（公开 ArcGIS，带 ev_date 与坐标）
 任务：severity none / landslide；detected 与 severity 一致。

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-叶绿素 a 切窗 + 结构化 JSON（新元素：bloom_chla）
+叶绿素 a 切窗 + 结构化 JSON（新灾种：bloom_chla）
 
 物理链路
 --------

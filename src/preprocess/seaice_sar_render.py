@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-海冰 × SAR（Sentinel-1 GRD VV）切窗 + 结构化 JSON（新元素：seaice_sar）
+海冰 × SAR（Sentinel-1 GRD VV）切窗 + 结构化 JSON（新灾种：seaice_sar）
 
 物理链路
 --------

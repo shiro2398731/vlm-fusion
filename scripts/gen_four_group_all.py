@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""汇总所有元素的四组对照（baseline/+视觉/+语义/+both）。"""
+"""汇总所有灾种的四组对照（baseline/+视觉/+语义/+both）。"""
 import glob, json, os, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -27,7 +27,7 @@ for f in glob.glob(os.path.join(D, "*_four_groups.json")):
 
 rows.sort(key=lambda r: -r[6])
 lines = ["# 四组对照全量汇总（三路向量默认开启）", "",
-         "| 元素 | n | baseline | +视觉 | +语义 | +both | both-baseline |",
+         "| 灾种 | n | baseline | +视觉 | +语义 | +both | both-baseline |",
          "|---|--:|--:|--:|--:|--:|--:|"]
 up = tie = down = 0
 for r in rows:
@@ -36,7 +36,7 @@ for r in rows:
     elif d == 0: tie += 1
     else: down += 1
     lines.append("| %s | %d | %s | %s | %s | %s | %+d |" % r[:7])
-lines += ["", "合计（+both 对比 baseline）：升 %d、平 %d、降 %d，共 %d 元素" % (
+lines += ["", "合计（+both 对比 baseline）：升 %d、平 %d、降 %d，共 %d 灾种" % (
     up, tie, down, len(rows))]
 open(OUT, "w", encoding="utf-8").write("\n".join(lines))
 print("saved", OUT, "elements", len(rows))

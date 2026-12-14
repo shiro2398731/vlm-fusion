@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""剩余 stack 元素门控择优：门控 vs 逻辑回归，只保存更好的。"""
+"""剩余 stack 灾种门控择优：门控 vs 逻辑回归，只保存更好的。"""
 import json
 import os
 import sys

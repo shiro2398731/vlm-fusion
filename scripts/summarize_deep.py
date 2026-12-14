@@ -25,13 +25,13 @@ for f in glob.glob(os.path.join(DOCS, "deep_*.json")):
 rows.sort(key=lambda r: -(r[1] or 0))
 
 lines = ["# 深度融合网络（三路嵌入）结果", "",
-         "| 元素 | deep val | stack val | baseline |", "|---|--:|--:|--:|"]
+         "| 灾种 | deep val | stack val | baseline |", "|---|--:|--:|--:|"]
 for el, a, s, bl in rows:
     lines.append("| %s | %.1f%% | %s | %s |" % (
         el, a, ("%.1f%%" % s) if s is not None else "-",
         ("%.1f%%" % bl) if bl is not None else "-"))
 lines.append("")
-lines.append("共 %d 个元素训练了深度融合网络。" % len(rows))
+lines.append("共 %d 个灾种训练了深度融合网络。" % len(rows))
 open(os.path.join(DOCS, "deep_results.md"), "w", encoding="utf-8").write("\n".join(lines))
 print("\n".join(lines[:6]))
 print("wrote docs/deep_results.md")

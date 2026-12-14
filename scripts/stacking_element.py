@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""通用特征层堆叠：三路探针分数 → 逻辑回归（逐元素）。"""
+"""通用特征层堆叠：三路探针分数 → 逻辑回归（逐灾种）。"""
 import json, os, sys
 sys.path.insert(0, r"C:\vlm-fusion")
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -7,7 +7,7 @@ import numpy as np
 
 VAL_DIR = r"C:\vlmdisaster\LLaMA-Factory\data"
 PROBES = r"C:\vlm-fusion\outputs\probes"
-CAP = r"C:\vlmdisaster\处理方案\元素能力_20261125.json"
+CAP = r"C:\vlmdisaster\处理方案\灾种能力_20261125.json"
 OUTDIR = r"C:\vlm-fusion\docs"
 STACK_DIR = r"C:\vlm-fusion\outputs\stackers"
 

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-AMSR2 海冰密集度 · 切窗 + 结构化 JSON（新元素：sea_ice_amsr2）
+AMSR2 海冰密集度 · 切窗 + 结构化 JSON（新灾种：sea_ice_amsr2）
 
 与旧版 seaice_amsr2_render.py 的区别
 ------------------------------------

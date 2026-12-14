@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""完整新链路冒烟测试：38 元素逐个走 物理→视觉→语义→融合→Qwen。"""
+"""完整新链路冒烟测试：38 灾种逐个走 物理→视觉→语义→融合→Qwen。"""
 import json, os, sys
 sys.path.insert(0, r"C:\vlm-fusion")
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

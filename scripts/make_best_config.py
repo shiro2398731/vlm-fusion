@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""逐元素取优：旧 deep / 原门控 / 调优门控，按验证集准确率选。"""
+"""逐灾种取优：旧 deep / 原门控 / 调优门控，按验证集准确率选。"""
 import glob
 import json
 import os
@@ -50,6 +50,6 @@ for el, c in cfg.items():
     stat[kind] += 1
 
 open(OUT, "w", encoding="utf-8").write(
-    "# 逐元素取优：旧 deep / 原门控 / 调优门控\n" +
+    "# 逐灾种取优：旧 deep / 原门控 / 调优门控\n" +
     yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False))
 print("best config ->", OUT, stat)

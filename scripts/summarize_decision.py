@@ -12,8 +12,8 @@ for f in glob.glob(os.path.join(D, "*_decision_semantic.json")):
     el = os.path.basename(f)[:-len("_decision_semantic.json")]
     rows.setdefault(el, {})["dec"] = json.load(open(f, encoding="utf-8"))
 
-out = ["# 决策融合逐元素汇总", "",
-       "| 元素 | baseline sev | 决策融合 | 变化 |", "|---|--:|--:|--:|"]
+out = ["# 决策融合逐灾种汇总", "",
+       "| 灾种 | baseline sev | 决策融合 | 变化 |", "|---|--:|--:|--:|"]
 up = tie = down = 0
 for el in sorted(rows):
     r = rows[el]
@@ -32,7 +32,7 @@ for el in sorted(rows):
     out.append("| %s | %d/%d | %d/%d | %+d |" % (
         el, b["sev_ok"], b["n"], d["sev_ok"], d["n"], delta))
 out.append("")
-out.append("合计：升 %d，平 %d，降 %d（共 %d 个元素）" % (up, tie, down, up + tie + down))
+out.append("合计：升 %d，平 %d，降 %d（共 %d 个灾种）" % (up, tie, down, up + tie + down))
 p = r"C:\vlm-fusion\docs\decision_summary.md"
 open(p, "w", encoding="utf-8").write("\n".join(out))
 print("\n".join(out))

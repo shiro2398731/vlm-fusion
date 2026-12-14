@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-渲染 Sentinel-2 光学真彩样本（服务 光学VNIR 源的多个元素：灾后评估类）。
+渲染 Sentinel-2 光学真彩样本（服务 光学VNIR 源的多个灾种：灾后评估类）。
 
 数据：S2 L1C SAFE（zip），用官方合成好的 TCI.jp2（True Color Image，10980x10980 RGB）。
 逻辑：

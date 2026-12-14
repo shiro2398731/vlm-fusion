@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-冰盖消融 × GRACE（JPL mascon 陆地水当量异常百分位）二分类（新元素：ice_loss_grace_dt）
+冰盖消融 × GRACE（JPL mascon 陆地水当量异常百分位）二分类（新灾种：ice_loss_grace_dt）
 
 区域：格陵兰（lat 60–84, lon -75…-10）
 逐像元百分位（近 120 个月）：低百分位 = 质量异常偏低（冰/水质量亏损）。

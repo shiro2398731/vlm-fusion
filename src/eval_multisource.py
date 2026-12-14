@@ -29,7 +29,7 @@ if sys.stdout and hasattr(sys.stdout, "reconfigure"):
 BASE_MODEL = "C:/vlmdisaster/models/Qwen3-VL-4B/models/Qwen--Qwen3-VL-4B-Instruct/snapshots/master"
 VAL_JSON = r"C:\vlmdisaster\LLaMA-Factory\data\disaster_multisource_val.json"
 
-# 元素目录已改名（加 `)` 与 `★**` 前缀，用于演示定位），但 val json 里的旧路径没跟着改。
+# 灾种目录已改名（加 `)` 与 `★**` 前缀，用于演示定位），但 val json 里的旧路径没跟着改。
 # 这里做旧→新路径重映射，保证验收脚本在新目录结构下仍能读到图。
 _PATH_REMAP = [
     ("datasets\\03_thermal_infrared\\wildfire\\", "datasets\\03_thermal_infrared)\\★热红外_野火\\"),

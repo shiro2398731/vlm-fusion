@@ -86,7 +86,7 @@ class VLMRunner:
         from qwen_vl_utils import process_vision_info
 
         if element not in self.names:
-            raise KeyError("未加载的元素: %s" % element)
+            raise KeyError("未加载的灾种: %s" % element)
         if not os.path.exists(image_path):
             raise FileNotFoundError(image_path)
 

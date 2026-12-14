@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""为所有有探针的元素生成默认融合配置（CLIP 为默认语义模型）。"""
+"""为所有有探针的灾种生成默认融合配置（CLIP 为默认语义模型）。"""
 import glob, json, os, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -8,9 +8,9 @@ PROBES = r"C:\vlm-fusion\outputs\probes"
 OUT = r"C:\vlm-fusion\configs\fusion_all.yaml"
 
 cap = json.load(open(CAP, encoding="utf-8"))
-lines = ["# 全部元素默认配置（由脚本生成）",
+lines = ["# 全部灾种默认配置（由脚本生成）",
          "# 语义默认 CLIP 探针，视觉默认 ResNet50 探针，数值现算。",
-         "# 逐元素开关见 fusion_selected.yaml；本文件用于完整链路默认跑通。",
+         "# 逐灾种开关见 fusion_selected.yaml；本文件用于完整链路默认跑通。",
          ""]
 n = 0
 for el in sorted(cap):
@@ -32,6 +32,6 @@ for el in sorted(cap):
     lines.append("  eval: {backend: local}")
     lines.append("  llm: {backend: local}")
     lines.append("")
-lines.append("# 元素数：%d" % n)
+lines.append("# 灾种数：%d" % n)
 open(OUT, "w", encoding="utf-8").write("\n".join(lines))
 print("wrote", OUT, "elements", n)

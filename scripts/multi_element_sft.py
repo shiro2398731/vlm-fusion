@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""多元素联合训练：元素标签 + 图 + 深度融合分数 → 单个 LoRA。"""
+"""多灾种联合训练：灾种标签 + 图 + 深度融合分数 → 单个 LoRA。"""
 import gc, json, os, sys, traceback
 sys.path.insert(0, r"C:\vlm-fusion")
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成全元素总矩阵：baseline / 三种探针 / 最优决策 / 是否启用。"""
+"""生成全灾种总矩阵：baseline / 三种探针 / 最优决策 / 是否启用。"""
 import glob, json, os, re, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -41,8 +41,8 @@ for f in glob.glob(os.path.join(D, "*_decision_*.json")):
     if cur is None or j["sev_ok"] > cur["sev_ok"]:
         dec[el] = j
 
-lines = ["# 全元素矩阵（baseline / 探针 / 决策融合）", "",
-         "| 元素 | baseline sev | CLIP | ResNet | DINOv2 | 最优决策 | 启用 |",
+lines = ["# 全灾种矩阵（baseline / 探针 / 决策融合）", "",
+         "| 灾种 | baseline sev | CLIP | ResNet | DINOv2 | 最优决策 | 启用 |",
          "|---|--:|--:|--:|--:|--:|:--:|"]
 for el in sorted(cap):
     a = acc.get(el, {})
@@ -58,7 +58,7 @@ for el in sorted(cap):
         "%.1f%%" % a["dinov2"] if "dinov2" in a else "-",
         "%d/%d" % (d["sev_ok"], d["n"]) if d else "-",
         en))
-lines += ["", "说明：baseline 为同分布验证 sev；探针为各元素验证集准确率；",
+lines += ["", "说明：baseline 为同分布验证 sev；探针为各灾种验证集准确率；",
           "最优决策为 2 张/类样本上的 sev；启用状态来自 fusion_best.yaml。"]
 open(OUT, "w", encoding="utf-8").write("\n".join(lines))
 print("saved", OUT, "rows", len(cap))

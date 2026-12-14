@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-MODIS NDVI 切窗 + 结构化 JSON（新元素：drought_ndvi）
+MODIS NDVI 切窗 + 结构化 JSON（新灾种：drought_ndvi）
 
 物理链路
 --------
@@ -18,7 +18,7 @@ MODIS NDVI 切窗 + 结构化 JSON（新元素：drought_ndvi）
 
 注意
 ----
-  SPEIbase v2.9 覆盖 1901–2022，所以本元素先用 2020–2022 共 36 个月；
+  SPEIbase v2.9 覆盖 1901–2022，所以本灾种先用 2020–2022 共 36 个月；
   补到 v2.11 后可扩到 2024。
 
 用法

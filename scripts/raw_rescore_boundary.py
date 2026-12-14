@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""按边界窗口径重算原始链路各元素的一致率。"""
+"""按边界窗口径重算原始链路各灾种的一致率。"""
 import glob, json, os, sys
 
 ROOT = r"C:\vlmdisaster"

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-火烧迹地 × 光学（Sentinel-2 L1C NBR）二分类（新元素：burn_scar_s2）
+火烧迹地 × 光学（Sentinel-2 L1C NBR）二分类（新灾种：burn_scar_s2）
 
 NBR = (B08 − B12) / (B08 + B12)；烧毁区 NBR 显著低（近红外降、短波红外升）。
 标签：none / burned；窗口平均 NBR < 0.10 记 burned（样本取自 2025 年北方火场灾后影像）。

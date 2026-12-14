@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""演示脚本：对若干元素各取 hold 图，跑 基线 vs 融合，输出对照 JSON + HTML。
+"""演示脚本：对若干灾种各取 hold 图，跑 基线 vs 融合，输出对照 JSON + HTML。
 
 用法: python scripts/run_demo.py
 服务需在 8078 运行（/api/predict）。
@@ -54,7 +54,7 @@ def main():
     json.dump(out, open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     html = ["<html><meta charset='utf-8'><body>",
             "<h2>v2 演示结果（基线 vs 融合）</h2>",
-            "<table border='1' cellpadding='6'><tr><th>元素</th><th>模式</th><th>真值</th>"
+            "<table border='1' cellpadding='6'><tr><th>灾种</th><th>模式</th><th>真值</th>"
             "<th>基线</th><th>融合</th><th>来源</th><th>图</th></tr>"]
     for x in out:
         html.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td>"

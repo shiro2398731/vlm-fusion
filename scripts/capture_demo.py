@@ -30,7 +30,7 @@ with sync_playwright() as p:
     card = pg.locator(".el").first
     card.click()
     pg.wait_for_timeout(500)
-    pg.screenshot(path=os.path.join(OUT, "02_选择元素.png"))
+    pg.screenshot(path=os.path.join(OUT, "02_选择灾种.png"))
 
     pg.set_input_files("#file", VAL_IMG)
     pg.wait_for_timeout(500)

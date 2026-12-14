@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""清单第2项：融合层向量 → token 注入 Qwen + LoRA 联合训练（多元素）。
+"""清单第2项：融合层向量 → token 注入 Qwen + LoRA 联合训练（多灾种）。
 
-阶段：A 逐元素用 DeepFusion 取 fused 向量（缓存）；B 多元素混合训练 LoRA+projector；
+阶段：A 逐灾种用 DeepFusion 取 fused 向量（缓存）；B 多灾种混合训练 LoRA+projector；
 评估：均衡 hold，token 真实/全零/随机/无 token 四条件消融。
 """
 import gc, json, os, random, sys, traceback

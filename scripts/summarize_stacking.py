@@ -19,11 +19,11 @@ for f in glob.glob(r"C:\vlm-fusion\docs\stacking_*.json"):
 
 rows.sort(key=lambda r: -r[4])
 lines = ["# 全量特征层堆叠结果", "",
-         "| 元素 | val n | 堆叠 | baseline | 提升 | stacker |", "|---|--:|--:|--:|--:|:--:|"]
+         "| 灾种 | val n | 堆叠 | baseline | 提升 | stacker |", "|---|--:|--:|--:|--:|:--:|"]
 for el, n, acc, bl, d, stk in rows:
     lines.append("| %s | %s | %.1f%% | %.1f | %+.1f | %s |" % (el, n, acc, bl, d, "有" if stk else "-"))
 lines.append("")
-lines.append("共 %d 个元素；stacker 已生成 %d 个。" % (len(rows), sum(1 for r in rows if r[5])))
+lines.append("共 %d 个灾种；stacker 已生成 %d 个。" % (len(rows), sum(1 for r in rows if r[5])))
 open(r"C:\vlm-fusion\docs\stacking_all.md", "w", encoding="utf-8").write("\n".join(lines))
 print("\n".join(lines[-4:]))
 print("wrote docs/stacking_all.md")

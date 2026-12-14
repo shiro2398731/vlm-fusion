@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 r"""
-质量审计 v2：按每个元素的 prompt 自身定义检查（不再用通用假设）。
+质量审计 v2：按每个灾种的 prompt 自身定义检查（不再用通用假设）。
 
 修正 v1 的两个误报来源：
   1. 字段完整率：用 prompt 里列出的字段，而不是 gold 的全部字段（gold 常带 *_unit 附加项）
-  2. det/sev 自洽：每个元素的「无灾」类名不同（neutral/stable/quiet/blue/land/dry…），
+  2. det/sev 自洽：每个灾种的「无灾」类名不同（neutral/stable/quiet/blue/land/dry…），
      从 gold 里按 detected=False 的主导值自动识别，不再只认 none/normal
 
 用法：
@@ -258,7 +258,7 @@ def main():
     a = ap.parse_args()
 
     els = a.elements.split(",") if a.elements else adopted_elements()
-    print("审计 %d 个元素，每个 %d 张" % (len(els), a.limit))
+    print("审计 %d 个灾种，每个 %d 张" % (len(els), a.limit))
 
     results = []
     for i, e in enumerate(els, 1):
@@ -271,9 +271,9 @@ def main():
         results.append(r)
         json.dump(results, open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-    lines = ["# 质量审计 v2（%d 个采用元素，每元素 %d 张）" % (len(els), a.limit), "",
+    lines = ["# 质量审计 v2（%d 个采用灾种，每灾种 %d 张）" % (len(els), a.limit), "",
              "> 判定：解析≥98%、字段（按 prompt）≥95%、不塌缩（单类≤85%）、det/sev 自洽≥90%、数值在 gold 30% 缓冲内、数值相关 r≥0.3、det≥70%", "",
-             "| 元素 | n | det | sev | MRE | 解析 | 字段 | 单类 | 自洽 | 数值r | 判定 |",
+             "| 灾种 | n | det | sev | MRE | 解析 | 字段 | 单类 | 自洽 | 数值r | 判定 |",
              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for r in results:
         if "error" in r:

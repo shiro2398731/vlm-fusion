@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""逐元素训练深度融合网络：三路嵌入 → DeepFusion，保存 pt + val 准确率。"""
+"""逐灾种训练深度融合网络：三路嵌入 → DeepFusion，保存 pt + val 准确率。"""
 import json, os, sys
 sys.path.insert(0, r"C:\vlm-fusion")
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

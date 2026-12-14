@@ -1,6 +1,6 @@
 # 大训练（50/class ×1 轮，lr1e-4）联合 LoRA 评估
 
-| 元素 | big2 开 | big2 关 | n | 旧开 | baseline |
+| 灾种 | big2 开 | big2 关 | n | 旧开 | baseline |
 |---|--:|--:|--:|--:|--:|
 | uvai_dust | 8 | 4 | 8 | 8 | 62.5 |
 | snowstorm | 7 | 5 | 8 | 7 | 87.5 |

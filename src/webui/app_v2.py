@@ -59,7 +59,7 @@ def source_choices():
 
 
 def element_choices():
-    """(显示名, 元素名) —— 显示名带上「这张图长什么样」，方便用户选择"""
+    """(显示名, 灾种名) —— 显示名带上「这张图长什么样」，方便用户选择"""
     table = router.load()
     out = []
     for el in sorted(router.available(table)):
@@ -95,7 +95,7 @@ def build():
     with gr.Blocks(title="多源遥感灾害识别") as demo:
         gr.Markdown(
             "## 多源遥感灾害识别 · 智能体\n"
-            "上传影像 → 选遥感源 → 自动选出该源下的候选元素，逐个判识 → 定位 → 处置建议\n\n"
+            "上传影像 → 选遥感源 → 自动选出该源下的候选灾种，逐个判识 → 定位 → 处置建议\n\n"
             "> 没有显卡时勾选「模拟结果」，可以走完整条链路验证接线。")
 
         with gr.Row():
@@ -104,7 +104,7 @@ def build():
                 src = gr.Dropdown(choices=source_choices(), value=source_choices()[0],
                                   label="遥感源")
                 els = gr.CheckboxGroup(choices=element_choices(), value=[],
-                                       label="指定元素（留空则按源自动路由）")
+                                       label="指定灾种（留空则按源自动路由）")
                 with gr.Row():
                     lat = gr.Textbox(label="纬度（可选）", placeholder="30.5")
                     lon = gr.Textbox(label="经度（可选）", placeholder="104.1")

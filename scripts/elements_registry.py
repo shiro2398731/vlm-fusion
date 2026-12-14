@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""采用元素注册表：统一读根目录的 elements_capability.json。"""
+"""采用灾种注册表：统一读根目录的 elements_capability.json。"""
 import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAP = os.path.join(ROOT, "elements_capability.json")
-CAP_OLD = os.path.join(ROOT, "处理方案", "元素能力_20261125.json")
+CAP_OLD = os.path.join(ROOT, "处理方案", "灾种能力_20261125.json")
 
 
 def _cap_path():
@@ -13,7 +13,7 @@ def _cap_path():
 
 
 def adopted():
-    """返回 38 个采用元素 id（排序）。"""
+    """返回 38 个采用灾种 id（排序）。"""
     if not os.path.exists(_cap_path()):
         return []
     try:
@@ -23,7 +23,7 @@ def adopted():
 
 
 def meta():
-    """返回 {元素: (中文名, 源)}。"""
+    """返回 {灾种: (中文名, 源)}。"""
     out = {}
     if not os.path.exists(_cap_path()):
         return out

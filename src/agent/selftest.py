@@ -5,7 +5,7 @@ r"""
 ## 检查什么
 
 对每个源：
-  1. 路由是否选出了正确的候选元素
+  1. 路由是否选出了正确的候选灾种
   2. 判识结果能否汇总（用 mock 结果代替真实推理）
   3. 定位能否从 bbox 算出中心点
   4. 报告能否渲染
@@ -30,7 +30,7 @@ BBOX = "103.5,30.0,104.7,31.0"      # 成都附近，只为验证中心点计算
 
 
 def sample_image(el):
-    """取该元素训练集第一条的图片路径"""
+    """取该灾种训练集第一条的图片路径"""
     info = json.load(open(router.INFO, encoding="utf-8"))
     key = "disaster_%s_json" % el
     if key not in info:

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""对强度回归里不稳/弱相关的元素做修正：字段覆盖 + 特征标准化 + 3 种子平均。"""
+"""对强度回归里不稳/弱相关的灾种做修正：字段覆盖 + 特征标准化 + 3 种子平均。"""
 import json
 import os
 import sys
@@ -14,7 +14,7 @@ VAL_DIR = r"C:\vlmdisaster\LLaMA-Factory\data"
 NET_DIR = r"C:\vlm-fusion\outputs\fusion_nets"
 OUT = r"C:\vlm-fusion\docs\intensity_fixed.json"
 
-# 元素 → 更合适的物理量字段
+# 灾种 → 更合适的物理量字段
 FIELD = {
     "gpm_nt": "mean_mm",
     "marine_heatwave": "area_frac",

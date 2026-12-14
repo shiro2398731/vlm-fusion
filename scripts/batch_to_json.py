@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-批量把元素转成结构化 JSON 输出（修正版）
+批量把灾种转成结构化 JSON 输出（修正版）
 
 ## 2026-11-10 修正
 
@@ -9,7 +9,7 @@ r"""
 
 ## 原则
 
-- 每个元素的判据和物理量都不同，全部从数据集已有的字段里取
+- 每个灾种的判据和物理量都不同，全部从数据集已有的字段里取
 - **不凭空生成任何数值**，数值字段原样搬运
 - detected 的判定严格按真实标签，不硬凑正负比例
 """
@@ -26,7 +26,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 LF_DATA = r"C:\vlmdisaster\LLaMA-Factory\data"
 INFO = os.path.join(LF_DATA, "dataset_info.json")
 
-# 每个元素：
+# 每个灾种：
 #   key    数据集 key
 #   out    输出文件名前缀
 #   dtype  灾害类型（进 JSON）
@@ -307,7 +307,7 @@ def main():
             print('%-18s %-34s %-26s %s'
                   % (s['out'], s['key'], s['dtype'], s['src']))
         print('-' * 88)
-        print('共 %d 个元素' % len(SPECS))
+        print('共 %d 个灾种' % len(SPECS))
         return
 
     todo = SPECS
@@ -316,7 +316,7 @@ def main():
         todo = [s for s in SPECS if s['out'] in keys]
 
     print('=' * 88)
-    print('  批量转结构化 JSON：%d 个元素' % len(todo))
+    print('  批量转结构化 JSON：%d 个灾种' % len(todo))
     print('  正类集合按真实 label 分布写，数值原样搬运')
     print('=' * 88)
 
@@ -330,7 +330,7 @@ def main():
             print('  ✗ %s 失败: %s' % (s['out'], str(e)[:100]))
 
     print('\n' + '=' * 88)
-    print('完成 %d 个元素' % len(results))
+    print('完成 %d 个灾种' % len(results))
     if not args.dry_run:
         print('下一步：注册到 dataset_info.json，再批量训练。')
 

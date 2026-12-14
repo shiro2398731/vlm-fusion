@@ -100,7 +100,7 @@ def status_md():
 def run_predict(group_label, element_label, sample_label, upload_file):
     el = element_label.split("（")[-1].rstrip("）")
     if not el:
-        return None, "先选元素", status_md()
+        return None, "先选灾种", status_md()
     try:
         if upload_file:
             data = open(upload_file, "rb").read()
@@ -129,7 +129,7 @@ def run_predict(group_label, element_label, sample_label, upload_file):
             for k in ("risk", "advice", "suggestion", "detail"):
                 if rep.get(k):
                     md += "- **%s**：%s\n" % (k, rep[k])
-        md += "\n已识别元素：%d 个（可点「汇总研判」）" % len(STATE)
+        md += "\n已识别灾种：%d 个（可点「汇总研判」）" % len(STATE)
         return pred, md, status_md()
     except Exception as e:
         return None, "请求失败：%s" % e, status_md()
@@ -137,7 +137,7 @@ def run_predict(group_label, element_label, sample_label, upload_file):
 
 def run_aggregate():
     if not STATE:
-        return "还没有识别结果，先跑一个元素", status_md()
+        return "还没有识别结果，先跑一个灾种", status_md()
     items = []
     for el, p in STATE.items():
         q = dict(p)
@@ -177,7 +177,7 @@ def build():
             with gr.Column(scale=1):
                 g = gr.Dropdown(choices=group_choices(), value=(group_choices() or [None])[0],
                                 label="采集方式")
-                el = gr.Dropdown(choices=element_choices(g.value), value=None, label="元素")
+                el = gr.Dropdown(choices=element_choices(g.value), value=None, label="灾种")
                 samp = gr.Dropdown(choices=[], value=None, label="样例（训练集之外优先）")
                 up = gr.Image(type="filepath", label="或上传渲染图", height=220)
                 with gr.Row():

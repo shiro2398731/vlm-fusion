@@ -18,7 +18,7 @@ PROMPT = """你是遥感灾害判读的评审。比较标准答案与模型判�
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=r"C:\vlm-fusion\configs\llm_eval.example.yaml")
-    ap.add_argument("--input", required=True, help="JSON 列表，元素含 truth/pred")
+    ap.add_argument("--input", required=True, help="JSON 列表，灾种含 truth/pred")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 

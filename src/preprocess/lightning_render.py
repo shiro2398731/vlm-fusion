@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-闪电（GOES GLM 全球雷暴小时数）—— 源 10 第一个元素
+闪电（GOES GLM 全球雷暴小时数）—— 源 10 第一个灾种
 
 数据：glmhth（0.05°，24 小时，thunder_hours）
 双产品：

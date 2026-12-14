@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-CMEMS 风场 · 切窗 + 结构化 JSON（新元素：wind_gale_json）
+CMEMS 风场 · 切窗 + 结构化 JSON（新灾种：wind_gale_json）
 
 与旧版 wind_gale_render.py 的区别
 --------------------------------

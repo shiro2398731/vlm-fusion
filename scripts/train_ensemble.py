@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""deep + stack 概率集成：逐元素在 val 上比较 deep / stack / ensemble。"""
+"""deep + stack 概率集成：逐灾种在 val 上比较 deep / stack / ensemble。"""
 import glob, json, os, sys
 sys.path.insert(0, r"C:\vlm-fusion")
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

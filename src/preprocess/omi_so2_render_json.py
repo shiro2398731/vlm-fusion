@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-OMI SO2 切窗 + 结构化 JSON（新元素：volcano_so2）
+OMI SO2 切窗 + 结构化 JSON（新灾种：volcano_so2）
 
 物理链路
 --------

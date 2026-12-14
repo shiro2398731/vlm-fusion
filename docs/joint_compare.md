@@ -1,6 +1,6 @@
 # joint vs deep（可选配置依据）
 
-| 元素 | joint | deep val | 差 | 入可选配置 |
+| 灾种 | joint | deep val | 差 | 入可选配置 |
 |---|--:|--:|--:|:--:|
 | waterlogging_pct | 83.3% | 75.0% | +8.3 | 是 |
 | earthquake_def | 100.0% | 91.7% | +8.3 | 是 |
@@ -38,4 +38,4 @@
 | flood_precip_global | 25.0% | 95.3% | -70.3 | 否 |
 | wildfire | 0.0% | 100.0% | -100.0 | 否 |
 
-joint 不低于 deep-1.0 的元素写入 fusion_joint.yaml（共 18 个）。
+joint 不低于 deep-1.0 的灾种写入 fusion_joint.yaml（共 18 个）。

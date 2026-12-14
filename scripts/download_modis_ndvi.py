@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-MOD13C2 NDVI 月产品下载器 —— 干旱×光学元素用
+MOD13C2 NDVI 月产品下载器 —— 干旱×光学灾种用
 
 产品：MODIS/Terra Vegetation Indices Monthly L3 Global 0.05Deg CMG（MOD13C2 v061）
       全球 0.05° 月合成，约 90 MB/月

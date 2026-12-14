@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-台风 × ASCAT 微波风场 切窗管线（新元素：hurricane_scat）
+台风 × ASCAT 微波风场 切窗管线（新灾种：hurricane_scat）
 
 物理链路
 --------

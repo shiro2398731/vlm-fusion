@@ -1,6 +1,6 @@
-# 全元素矩阵（baseline / 探针 / 决策融合）
+# 全灾种矩阵（baseline / 探针 / 决策融合）
 
-| 元素 | baseline sev | CLIP | ResNet | DINOv2 | 最优决策 | 启用 |
+| 灾种 | baseline sev | CLIP | ResNet | DINOv2 | 最优决策 | 启用 |
 |---|--:|--:|--:|--:|--:|:--:|
 | bloom_chla | 4/6 | 95.2% | 96.8% | 96.8% | 4/6 |  |
 | coastal_nt | 5/6 | 99.7% | 99.7% | 99.9% | 6/6 | ✓ |
@@ -41,5 +41,5 @@
 | wildfire_smoke | 3/8 | 96.3% | 92.7% | 92.7% | 6/8 | ✓ |
 | wind_gale | 3/6 | 76.9% | 79.5% | 73.1% | 5/6 | ✓ |
 
-说明：baseline 为同分布验证 sev；探针为各元素验证集准确率；
+说明：baseline 为同分布验证 sev；探针为各灾种验证集准确率；
 最优决策为 2 张/类样本上的 sev；启用状态来自 fusion_best.yaml。

@@ -1,4 +1,4 @@
-# 候选融合元素（按探针相对 baseline sev 的增益排序）
+# 候选融合灾种（按探针相对 baseline sev 的增益排序）
 # 仅候选：需决策融合实测确认后才可开启
 
 snow_fsc               gap=+34.5  baseline_sev= 58.6  best_probe= 93.1 (clip)

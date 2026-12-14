@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-野火烟羽：FIRMS 火点 + OMI UVAI 切窗（新元素：wildfire_smoke）
+野火烟羽：FIRMS 火点 + OMI UVAI 切窗（新灾种：wildfire_smoke）
 
 物理链路
 --------

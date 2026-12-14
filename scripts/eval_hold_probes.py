@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""日期干净元素的 hold 集外部验证：探针在训练集外日期上的准确率。"""
+"""日期干净灾种的 hold 集外部验证：探针在训练集外日期上的准确率。"""
 import json, os, sys
 sys.path.insert(0, r"C:\vlm-fusion")
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

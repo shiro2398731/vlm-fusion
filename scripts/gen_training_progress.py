@@ -31,8 +31,8 @@ def count(path):
     except Exception:
         return 0
 
-lines = ["# 训练数据与模型进度（38 元素）", "",
-         "| 元素 | 训练样本 | 验证样本 | hold样本 | CLIP探针 | ResNet探针 | DINOv2探针 | LoRA挂件 | 融合 |",
+lines = ["# 训练数据与模型进度（38 灾种）", "",
+         "| 灾种 | 训练样本 | 验证样本 | hold样本 | CLIP探针 | ResNet探针 | DINOv2探针 | LoRA挂件 | 融合 |",
          "|---|--:|--:|--:|--:|--:|--:|:--:|:--:|"]
 for el in sorted(cap):
     tr = count(os.path.join(DATA, "train_%s_json.json" % el))
@@ -50,7 +50,7 @@ for el in sorted(cap):
         lora, fused))
 lines += ["", "说明：",
           "- 训练/验证样本数为 LLaMA-Factory data 中记录条数",
-          "- 探针准确率为各元素验证集（多数与训练同日期）",
+          "- 探针准确率为各灾种验证集（多数与训练同日期）",
           "- LoRA 挂件为 vlm 基线训练产物（本仓库未重训）",
           "- 融合开/关来自 fusion_best.yaml"]
 open(OUT, "w", encoding="utf-8").write("\n".join(lines))

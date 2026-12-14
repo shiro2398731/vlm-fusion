@@ -1,4 +1,4 @@
-# 逐元素融合开关（由实测生成）
+# 逐灾种融合开关（由实测生成）
 # enabled: true → Qwen 判读 + 探针高置信覆盖（tau 0.6）；false → 保持 baseline
 
 defaults:

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-渲染 MOD08 气溶胶光学厚度（AOD）样本（服务"雾_霾 / 沙尘暴"元素，源 11 大气成分）。
+渲染 MOD08 气溶胶光学厚度（AOD）样本（服务"雾_霾 / 沙尘暴"灾种，源 11 大气成分）。
 
 数据：MOD08_D3 (HDF4)，AOD_550_Dark_Target_Deep_Blue_Combined_Mean，180x360 全球 1°网格，
       scale_factor=0.001，真实 AOD = 原始值 * 0.001。

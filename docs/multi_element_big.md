@@ -1,6 +1,6 @@
 # 扩训版（20/class ×2 轮）联合 LoRA 评估
 
-| 元素 | big 开 | big 关 | n | 旧开 | baseline |
+| 灾种 | big 开 | big 关 | n | 旧开 | baseline |
 |---|--:|--:|--:|--:|--:|
 | uvai_dust | 8 | 5 | 8 | 8 | 62.5 |
 | snowstorm | 7 | 4 | 8 | 7 | 87.5 |

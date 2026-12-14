@@ -14,8 +14,8 @@
 1. 取每样本 CLIP/ResNet 向量（已有探针，向量现成）
 2. projector：Linear(d, k*H) → 展成 k 个 token（H 为 Qwen 隐藏维度）
 3. 在语言模型 embedding 层前拼接 k 个投影 token（hooks 或 inputs_embeds）
-4. 冻结 Qwen 与 LoRA，只训练 projector（每元素几百条样本）
-5. 用 teacher forcing 在元素训练 JSON 上做 SFT 式损失
+4. 冻结 Qwen 与 LoRA，只训练 projector（每灾种几百条样本）
+5. 用 teacher forcing 在灾种训练 JSON 上做 SFT 式损失
 6. 验证：同分布 + hold/外部日期，与决策级融合对比
 
 ## 风险
@@ -30,7 +30,7 @@
 - 对该第二份模型做一次前向+反向（文本样本）：峰值显存 5.28GB，
   同时服务在跑时 free 变成 0.00GB，处于临界
 - 结论：**projector 训练必须先停 8078 服务**；单独运行时 5.28GB 峰值在 8GB 内可行
-- 训练链路仍未实现，预计单元素（coral）原型需要：
+- 训练链路仍未实现，预计单灾种（coral）原型需要：
   停服 → 加载 4bit → 构造 projector 与 token 拼接 → 数十步 SFT → 恢复服务
 
 ## 原型结果（2026-11-29 凌晨）
@@ -111,7 +111,7 @@
 下一步（工程选项）：
 1. 层内门控 adapter：在若干 Transformer 层对特征 token 做 cross-attention，而不是前缀拼接
 2. 把特征变成“真实文本”（探针概率/统计量）——已证明文本级弱，但可作为兜底
-3. 维持决策级融合（当前部署，24 元素 76→125）
+3. 维持决策级融合（当前部署，24 灾种 76→125）
 
 当前部署不变。
 

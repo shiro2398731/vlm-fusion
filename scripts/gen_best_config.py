@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成逐元素“最优探针”可执行配置（fusion_best.yaml）。"""
+"""生成逐灾种“最优探针”可执行配置（fusion_best.yaml）。"""
 import glob, json, os, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -7,7 +7,7 @@ D = r"C:\vlm-fusion\outputs\four_groups"
 P = r"C:\vlm-fusion\outputs\probes"
 OUT = r"C:\vlm-fusion\configs\fusion_best.yaml"
 
-# 数值规则元素：不走探针，直接用物理统计量判级
+# 数值规则灾种：不走探针，直接用物理统计量判级
 FORCE_RULES = {
     "ground_subsidence": '{field: median_mm, abs: true, bands: [{max: 5.0, label: stable}, {label: subsidence}]}',
     "groundwater_overuse": ('{field: median_mm, abs: true, bands: '
@@ -15,15 +15,15 @@ FORCE_RULES = {
                             '{label: obvious_subsidence}]}'),
 }
 
-# 特征层堆叠元素：三路探针分数 → 逻辑回归
-# 手动基线集合；生成时会再自动补充“stacking val > baseline”的元素
+# 特征层堆叠灾种：三路探针分数 → 逻辑回归
+# 手动基线集合；生成时会再自动补充“stacking val > baseline”的灾种
 STACK_ELS = {"coral_dhw", "bloom_chla", "sea_ice_amsr2", "wildfire", "uvai_dust",
              "wave", "haze", "wind_gale", "flood_water"}
 STACK_DIR = r"C:\vlm-fusion\outputs\stackers"
 NET_DIR = r"C:\vlm-fusion\outputs\fusion_nets"
 DOCS = r"C:\vlm-fusion\docs"
 
-# 深度融合网络元素：按 deep val 与 stack val 择优
+# 深度融合网络灾种：按 deep val 与 stack val 择优
 STACK_ACC = {}
 for f in glob.glob(os.path.join(DOCS, "stacking_*.json")):
     try:
@@ -87,7 +87,7 @@ for el, acc in DEEP_ACC.items():
     if acc > bl + 0.05 and acc >= STACK_ACC.get(el, -1) - 0.05:
         DEEP_ELS.add(el)
 
-lines = ["# 逐元素最优探针配置（由实测自动生成）",
+lines = ["# 逐灾种最优探针配置（由实测自动生成）",
          "# 默认 tau 0.6；enabled=false 表示保持 baseline",
          ""]
 n_enabled = 0

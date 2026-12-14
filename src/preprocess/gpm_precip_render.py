@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-渲染 GPM IMERG 降水图（服务"洪水/台风/龙卷风"元素，源 6 雷达降水）。
+渲染 GPM IMERG 降水图（服务"洪水/台风/龙卷风"灾种，源 6 雷达降水）。
 
 输入：data\raw\06_radar_precipitation\gpm\3B-HHR-L*.HDF5（半小时，一天 48 个）
 输出：datasets\06_radar_precipitation\<element>\images\*.png
@@ -11,8 +11,8 @@ r"""
   2. 按地理块切窗，每窗渲一张降水图
   3. 标签：窗内累积降水强度分级（dry / moderate_rain / heavy_rain）
 
-元素映射：GPM 数据同时服务 洪水/洪涝、飓风/台风、龙卷风——统一按"强降水"渲染，
-         三个元素共用同一批图（标签按降水强度，不细分灾害类型）。
+灾种映射：GPM 数据同时服务 洪水/洪涝、飓风/台风、龙卷风——统一按"强降水"渲染，
+         三个灾种共用同一批图（标签按降水强度，不细分灾害类型）。
 """
 import os
 import re

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-热浪 × TIR（MODIS MOD11C3 月 LST 百分位）二分类（新元素：heatwave_lst）
+热浪 × TIR（MODIS MOD11C3 月 LST 百分位）二分类（新灾种：heatwave_lst）
 
 逐像元百分位（36 个月）：高百分位 = 地表温度异常偏高（热浪）。
 """

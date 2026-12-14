@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-地下水 × GRACE-DA（GRACEDADM_CLSM025GL_7D，7 天 0.25°）二分类（新元素：drought_grace）
+地下水 × GRACE-DA（GRACEDADM_CLSM025GL_7D，7 天 0.25°）二分类（新灾种：drought_grace）
 
 物理链路：GRACE/GRACE-FO 重力 → 陆地水储量同化 → 地下水储量 gws_inst（mm）
 任务：severity none / depleted；detected 与 severity 一致；窗口取 gws 的逐像元百分位。

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-干旱 × 微波（SMAP L3 土壤湿度）切窗 + 结构化 JSON（新元素：waterlogging_smap）
+干旱 × 微波（SMAP L3 土壤湿度）切窗 + 结构化 JSON（新灾种：waterlogging_smap）
 
 物理链路
 --------

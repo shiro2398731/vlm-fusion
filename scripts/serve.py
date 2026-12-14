@@ -3,15 +3,15 @@ r"""
 遥感灾害识别服务（FastAPI）
 
 功能：
-    GET  /                    简单前端（上传图 → 选元素 → 判定 + 研判）
-    GET  /api/elements        可用元素（有 adapter 的）
-    POST /api/predict         上传图片 + 元素 + 可选经纬度 → 结构化判定 + 研判文字
+    GET  /                    简单前端（上传图 → 选灾种 → 判定 + 研判）
+    GET  /api/elements        可用灾种（有 adapter 的）
+    POST /api/predict         上传图片 + 灾种 + 可选经纬度 → 结构化判定 + 研判文字
 
 启动：
     .\venv\Scripts\python.exe -m uvicorn scripts.serve:app --host 127.0.0.1 --port 8000
 
 说明：
-    - 基座 4bit 懒加载一次，adapter 按元素缓存
+    - 基座 4bit 懒加载一次，adapter 按灾种缓存
     - 同一进程串行推理（GPU 8GB，不并发）
 """
 import glob
@@ -47,7 +47,7 @@ def _apply_fusion(element, image_path, pred, stats=None):
     with _PIPE_LOCK:
         pipe = _PIPE_CACHE.get(element)
         if pipe is None:
-            # 只保留最近一个元素的 pipeline，避免编码器逐元素累积占满显存
+            # 只保留最近一个灾种的 pipeline，避免编码器逐灾种累积占满显存
             if _PIPE_CACHE:
                 _PIPE_CACHE.clear()
                 try:
@@ -124,8 +124,8 @@ _state = {"base": None, "proc": None, "adapters": {}, "current": None}
 
 
 def adopted_elements():
-    """只暴露附录里采用的元素（去掉 holdout / 失败尝试的 adapter）。"""
-    p = r"C:\vlmdisaster\处理方案\论文附录_元素总表_20261117.md"
+    """只暴露附录里采用的灾种（去掉 holdout / 失败尝试的 adapter）。"""
+    p = r"C:\vlmdisaster\处理方案\论文附录_灾种总表_20261117.md"
     if not os.path.exists(p):
         return set()
     txt = open(p, encoding="utf-8").read()
@@ -249,7 +249,7 @@ def predict(name, img_path, extra_text=""):
 
 
 def predict_joint(element, img_path, extra_text=""):
-    """联合 LoRA：一个 adapter 覆盖多元素，元素标签进 prompt。"""
+    """联合 LoRA：一个 adapter 覆盖多灾种，灾种标签进 prompt。"""
     model, proc = use_adapter("joint")
     prompt = "[element: %s] " % element + prompt_of(element)
     return _run_predict(model, proc, prompt, img_path, extra_text, rep_penalty=1.0,
@@ -330,7 +330,7 @@ def _samples(el, k=3):
 
 @app.get("/api/route")
 def api_route(name: str = ""):
-    """按文件名/产品名推荐元素（规则路由，供前端自动选中）。"""
+    """按文件名/产品名推荐灾种（规则路由，供前端自动选中）。"""
     n = (name or "").lower()
     rules = [
         ("ndwi", "flood_opt"), ("drg_", "drought_grace"), ("active_fire", "wildfire"),
@@ -506,7 +506,7 @@ async def api_llm_test():
 
 @app.post("/api/report_aggregate")
 async def api_report_aggregate(payload: dict):
-    """多元素汇总研判：{items:[pred...], lat?, lon?, backend?}"""
+    """多灾种汇总研判：{items:[pred...], lat?, lon?, backend?}"""
     items = (payload or {}).get("items") or []
     if not items:
         return JSONResponse({"error": "items 为空"}, status_code=400)

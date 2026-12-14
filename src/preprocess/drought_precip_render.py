@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-干旱 × 降水（CHIRPS）切窗 + 结构化 JSON（新元素：drought_precip）
+干旱 × 降水（CHIRPS）切窗 + 结构化 JSON（新灾种：drought_precip）
 
 物理链路
 --------

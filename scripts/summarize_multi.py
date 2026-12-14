@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""汇总全元素联合训练结果：fusion on/off vs baseline/deep。"""
+"""汇总全灾种联合训练结果：fusion on/off vs baseline/deep。"""
 import glob, json, os, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -31,9 +31,9 @@ for el, r in ev.items():
                  deep.get(el), mode.get(el, "-")))
 rows.sort(key=lambda x: -((x[1] or 0) - (x[2] or 0)))
 
-lines = ["# 全元素联合训练结果", "",
+lines = ["# 全灾种联合训练结果", "",
          "训练样本 %d，步数 %d。" % (j.get("train_n"), j.get("steps")), "",
-         "| 元素 | 融合开 | 融合关 | n | baseline | deep val | 当前配置 |",
+         "| 灾种 | 融合开 | 融合关 | n | baseline | deep val | 当前配置 |",
          "|---|--:|--:|--:|--:|--:|:--:|"]
 on_ge = on_gt = 0
 for el, on, off, n, bl, dp, md in rows:

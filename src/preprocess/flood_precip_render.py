@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""
 洪水 × 降水（CHIRPS 月降水 + GDACS 洪水事件）切窗 + 结构化 JSON
-（新元素：flood_precip）
+（新灾种：flood_precip）
 
 物理链路
 --------

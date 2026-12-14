@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-OMI SO2 日网格（OMSO2e v004）下载器 —— 火山 SO2 元素用
+OMI SO2 日网格（OMSO2e v004）下载器 —— 火山 SO2 灾种用
 
 产品：OMI/Aura Sulfur Dioxide Daily L3 1 day Best Pixel 0.25° V4（OMSO2e）
       全球日网格，约 2.9 MB/天
