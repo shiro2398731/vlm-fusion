@@ -1,0 +1,40 @@
+﻿元素,类型,数据源/产品,物理量,类别,训练样本,验证样本,判据摘要
+bloom_chla,deep,OPT,chlorophyll_a,heavy、moderate、none,898,62,window P90 chlorophyll-a >= 5 mg/m
+coastal_nt,stack,ALT,sea_level_anomaly,elevated、high_water、normal,9000,1500,altimetry sea level anomaly; max S
+coastal_sla,deep,ALT,sea_level_anomaly_percentile,heavy、light、moderate、none,1057,94,SLA percentile >= 90 = unusually h
+coral_dhw,stack,TIR,degree_heating_weeks,alert1、alert2、none,532,88,DHW >= 4 degC-weeks = NOAA CRW Ble
+drought_grace,deep,GRACE,soil_moisture_percentile,drought、none,581,140,root-zone soil moisture percentile
+drought_ndvi_clim,stack,OPT,ndvi_percentile,drought、none,600,120,NDVI percentile <= 10 = vegetation
+earthquake_def,stack,SAR,los_displacement,obvious_deform、slight_deform、stable,378,108,InSAR LOS displacement: |median| a
+enso,deep,MW,nino34_sst_anomaly,el_nino、la_nina、neutral,1608,219,Nino3.4 SST anomaly: above +0.5 El
+flare,rule,OPT,xrs_b_flux,c_flare、m_flare、quiet、x_flare,1920,251,"GOES XRS-B peak flux: C 1e-6, M 1e"
+flood_opt,deep,OPT,water_fraction,flood、normal、waterlogging,1866,253,optical water index fraction above
+flood_precip_global,deep,PRECIP,cum3_precipitation,heavy、light、moderate、none,215,64,5-day accumulated precipitation >=
+flood_water,deep,SAR,backscatter_dark_fraction,land、water,463,63,SAR dark fraction level by thresho
+geomagnetic,deep,MW,dst_index,extreme_storm、moderate_storm、quiet、severe_storm、weak_storm,261,35,"Dst below -30 weak, below -50 mode"
+gpm_nt,deep,PRECIP,precipitation_accumulation,dry、heavy_rain、moderate_rain,1769,241,24-hour accumulation above 50 mm i
+green_tide,deep,OPT,floating_algae_index,clean_water、green_tide、patchy,365,49,FAI above-threshold fraction; clea
+ground_subsidence,rule,SAR,los_displacement,stable、subsidence,1500,2000,InSAR LOS displacement; |median| a
+groundwater_grace,stack,GRACE,groundwater_percentile,depleted、none,679,160,groundwater storage percentile <= 
+groundwater_overuse,rule,SAR,los_displacement,obvious_subsidence、slight_subsidence、stable,4230,576,InSAR subsidence: median above 6.5
+haze,stack,OPT,aerosol_optical_depth,clear、haze、severe_haze,1727,235,"MODIS AOD; haze above 0.15, clear "
+heatwave_lst,deep,TIR,lst_percentile,heatwave、none,275,69,LST percentile >= 90 = unusually h
+hurricane_opt,deep,TIR,brightness_temperature,developing、mature、weak,262,35,fraction of cloud tops at or below
+hurricane_rain,stack,PRECIP,daily_precipitation,extreme_rainstorm、heavy_rainstorm、normal、rainstorm,1594,217,CMA rainfall: above 45 mm/day rain
+iod,deep,MW,dipole_mode_index,negative_iod、neutral_iod、positive_iod,1608,219,Dipole Mode Index: positive above 
+marine_heatwave,deep,MW,sst_anomaly_area,marine_heatwave、normal,1608,219,marine heatwave: SST anomaly above
+sanddust,deep,OPT,aerosol_optical_depth,clear、dust、dust_storm,444,60,"MODIS AOD; clear below 0.19, dust "
+sea_ice_amsr2,stack,MW,sea_ice_concentration,heavy、light、moderate、none,509,132,ice zone defined by WMO/OSI SAF 15
+sea_ice_s2_arctic,deep,OPT,ndsi,ice、open_water,240,27,NDSI >= 0.4 indicates ice (Hall et
+snow_fsc,stack,OPT,fractional_snow_cover,light、moderate、no_snow,213,29,NDSI-based fractional snow cover; 
+snow_swe,deep,MW,swe_mm,heavy、light、moderate、none,587,75,mean SWE >= 15 mm indicates snow c
+snowstorm,deep,OPT,snow_depth,light、moderate、no_disaster、severe,1200,1216,GB/T 20482-2017 pastoral snow disa
+uvai_dust,deep,ATM,uv_aerosol_index,heavy、light、moderate、none,815,97,UVAI >= 1.0 indicates absorbing ae
+volcano_so2,deep,ATM,so2_column,heavy、light、moderate、none,723,76,volcanic SO2 event from MSVOLSO2L4
+volcano_thermal,stack,TIR,brightness_temperature_hotspot,no、yes,555,75,brightness-temperature hot pixels:
+waterlogging_pct,stack,MW,sm_percentile,light、moderate、none,604,80,soil moisture percentile >= 80 = u
+wave,deep,ALT,significant_wave_height,blue、calm、orange、red、yellow,212,28,"GB/T wave level: red>=6.0, orange "
+wildfire,deep,TIR,hotspot_count,active_fire、no_active_fire,7758,60,
+wildfire_smoke,stack,ATM,uv_aerosol_index,heavy、light、moderate、none,739,82,fire detections from FIRMS (confid
+wind_gale,stack,SCAT,wind_speed_10m,gale、normal、storm,640,78,Beaufort scale: gale >= 17.2 m/s (
+合计,,,,,50235,9132,
