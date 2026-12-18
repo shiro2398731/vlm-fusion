@@ -261,10 +261,11 @@ function render(d){
   const where = loc.province ? (loc.province + (loc.city ? ' · ' + loc.city : '')) : '—';
   const ip = p.intensity_physical || null;
   const conf = (p.confidence !== undefined && p.confidence !== null) ? p.confidence
-             : ((p.severity_confidence !== undefined && p.severity_confidence !== null) ? p.severity_confidence : '—');
+             : ((p.severity_confidence !== undefined && p.severity_confidence !== null) ? p.severity_confidence
+             : ((p.deep_conf !== undefined && p.deep_conf !== null) ? p.deep_conf : '—'));
   const nameZh = p.disaster_type || (curEl && curEl.zh) || p.element || '';
   const verdict = '判定：' + (p.detected ? '发生 ' : '未发生 ') + nameZh +
-                  '，强度 ' + (p.severity || '—') + '；依据：' + (p.criterion || '—');
+                  '，强度 ' + (p.severity || '—') + '；置信度 ' + conf + '；依据：' + (p.criterion || '—');
   out.innerHTML = `
     <div style="border-left:4px solid #0f766e;background:#ecfdf5;padding:10px 12px;margin-bottom:10px">
       <b>判定结论</b><br>${esc(verdict)}${ip ? '<br>物理强度：' + esc(ip.value) + ' ' + esc(ip.unit||'') + '（' + esc(ip.field||'') + '）' : ''}
@@ -273,6 +274,7 @@ function render(d){
       <div>灾种</div><div>${esc(p.element || (curEl && curEl.name) || '')}<span class="pill">${esc(curEl && curEl.zh || '')}</span></div>
       <div>检出</div><div>${p.detected ? '是' : '否'}</div>
       <div>强度</div><div>${esc(p.severity)}</div>
+      <div>判定来源</div><div>${esc(p.severity_source || '—')}${p.base_severity ? '（基座原判：' + esc(p.base_severity) + '）' : ''}</div>
       <div>置信度</div><div>${esc(conf)}</div>
       <div>物理量</div><div>${esc(p.physical_quantity)}</div>
       <div>判据</div><div>${esc(p.criterion)}</div>
